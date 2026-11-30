@@ -270,6 +270,7 @@ D. 巨集排程器
           <button id="onlyUnmatched" class="text-button" type="button" aria-pressed="false" hidden>只看未收錄</button>
         </div>
         <p id="responseSummary" class="notice" role="status" hidden></p>
+        <div id="sourceErrorNotice" class="notice source-error-notice" role="alert" hidden></div>
         <div id="resultImageHelp" class="notice" role="status" hidden>
           <p>部分題目缺少題圖，補上圖片後才能完整比對。</p>
           <button id="completeResultImages" type="button" class="button secondary">補上題圖並重新查題</button>
@@ -294,6 +295,7 @@ D. 巨集排程器
               <option value="all">全部結果</option>
               <option value="matched">已收錄</option>
               <option value="unmatched">未收錄</option>
+              <option value="invalid">無法作答</option>
             </select></label
           >
           <div class="actions">

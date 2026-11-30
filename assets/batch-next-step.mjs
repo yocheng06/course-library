@@ -1,6 +1,6 @@
 // Guidance only: never changes matching, candidate answers, or publication state.
 export function resultNextStep(row, {coverage=true, unit='all', otherCourse=false}={}) {
-  if(row.status==='matched')return null;
+  if(row.status==='matched'||row.status==='invalid')return null;
   if(!coverage)return {kind:'sync',title:'同步未完成',hint:'最新題庫尚未確認，先重新同步再查題。',action:'retry',label:'重新同步並查題'};
   const reason=String(row.reason||'');
   if(/題庫端題圖尚未讀取成功/.test(reason))return {kind:'sync',title:'題圖同步未完成',hint:'本機題圖已保留，重新同步後再確認。',action:'retry',label:'重新同步並查題'};

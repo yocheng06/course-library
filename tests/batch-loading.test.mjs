@@ -415,7 +415,7 @@ test('binary lookup counts, filters, copies and stages incomplete matches withou
  const storage=new Map();const ui=await page(async url=>String(url).startsWith('assets/')?{ok:true,json:async()=>structuredClone(base)}:response([]),{storage});await tick();
  ui.$('batchText').value='1. '+stem+'\nA. 短程排程器\nB. 長程排程器\n\n2. '+stem+'\nA. 短程排程器\nB. 不同選項\n\n3. 未知測試題目？\nA. 第一選項\nB. 第二選項';
  ui.fire('batchForm','submit');assert.match(ui.$('resultCount').textContent,/已收錄 1・未收錄 2/);assert.doesNotMatch(ui.$('resultCount').textContent,/需確認|待核對/);
- assert.deepEqual([...ui.$('resultFilter').options].map(o=>o.value),['all','matched','unmatched']);
+ assert.deepEqual([...ui.$('resultFilter').options].map(o=>o.value),['all','matched','unmatched','invalid']);
  ui.$('resultFilter').value='unmatched';ui.fire('resultFilter','change');assert.equal(ui.$('resultRows').querySelectorAll('tr').length,2);assert.match(ui.$('resultRows').textContent,/選項不同/);assert.equal(ui.$('resultRows').querySelectorAll('.source-links a').length,1);
  ui.fire('copyAnswers','click');await tick();assert.match(ui.copied[0],/2｜尚無可確認答案｜未收錄/);assert.doesNotMatch(ui.copied[0],/需確認|待核對/);
  ui.fire('transferUnmatched','click');const draft=JSON.parse(storage.get('course-library.submission-inbox.v1'));assert.equal(draft.items.length,2);assert.ok(draft.items.every(q=>q.answer===''));assert.equal(draft.items[0].optionsText,'短程排程器\n不同選項');
@@ -425,4 +425,25 @@ test('treasure is selectable before any import and its public questions are sear
  const local=structuredClone(base);local.courses.os.units.push({id:'treasure',name:'挖寶單元'});
  const ui=await page(async url=>String(url).startsWith('assets/')?{ok:true,json:async()=>local}:response([{unit:'treasure',question:{id:'community-00000000-0000-4000-8000-000000000088-1',stem:'挖寶測試題目？',options:['Alpha','Beta'],answer:'A',answerProvided:true}}]));await tick();
  assert.equal([...ui.$('unit').options].find(o=>o.value==='treasure').textContent,'挖寶單元');ui.$('unit').value='treasure';ui.fire('unit','change');ui.$('batchText').value='1. 挖寶測試題目？\nA. Alpha\nB. Beta';ui.fire('batchForm','submit');assert.match(ui.$('resultCount').textContent,/已收錄 1・未收錄 0/);assert.match(ui.$('resultRows').textContent,/A. Alpha/);
+});
+
+
+test('malformed source question stays in its row, notice, copied answers and filter without draft transfer',async()=>{
+ const ui=await page(async url=>String(url).startsWith('assets/')?{ok:true,json:async()=>structuredClone(base)}:response([]));await tick();
+ const valid=n=>`${n}. ${stem}\nA. 短程排程器\nB. 長程排程器`;
+ ui.$('batchText').value=valid(16)+'\n\n17. 原題無輸入欄位 [1]\n[原檔缺少作答欄位]\n\n'+valid(18);
+ ui.fire('batchForm','submit');
+ assert.match(ui.$('resultCount').textContent,/共 3 題.*已收錄 2.*無法作答 1/);
+ const rows=ui.$('resultRows').querySelectorAll('tr');assert.equal(rows.length,3);
+ assert.equal(rows[1].querySelector('th').textContent,'17');assert(rows[1].classList.contains('source-error-row'));
+ assert.match(rows[1].textContent,/原檔缺少作答欄位/);assert(rows[1].querySelector('details').hasAttribute('open'));
+ assert.equal(rows[2].querySelector('th').textContent,'18');assert(ui.$('transferUnmatched').disabled);
+ assert(!ui.$('sourceErrorNotice').hidden);assert.match(ui.$('sourceErrorNotice').textContent,/查看第 17 題/);
+ ui.fire('copyAnswers','click');await tick();
+ assert.match(ui.copied[0],/16｜[^\n]+\n17｜⚠ 原檔缺少作答欄位，無法作答｜無法作答\n18｜/);
+ ui.$('resultFilter').value='matched';ui.fire('resultFilter','change');assert.equal(ui.$('resultRows').querySelectorAll('tr').length,2);
+ ui.$('sourceErrorNotice').querySelector('button').dispatchEvent(new ui.context.Event('click',{bubbles:true}));
+ assert.equal(ui.$('resultFilter').value,'all');assert.equal(ui.$('resultRows').querySelectorAll('tr').length,3);
+ ui.$('resultFilter').value='invalid';ui.fire('resultFilter','change');assert.equal(ui.$('resultRows').querySelectorAll('tr').length,1);
+ ui.$('answerMode').value='check';ui.fire('answerMode','change');assert.match(ui.$('resultRows').textContent,/原檔缺少作答欄位/);
 });

@@ -361,6 +361,10 @@ export function parseQuestions(text) {
   function append(raw) {
     let line = raw.trim();
     if (!line || /^```(?:\w+)?$/.test(line) || /^[-*_]{3,}$/.test(line)) return;
+    if (line === '[原檔缺少作答欄位]') {
+      current.sourceError = 'missing-answer-control';
+      return;
+    }
     if (line === '[選項未轉錄]') {
       current.expectsOptions = true;
       current.missingOptionContent = true;
@@ -832,6 +836,10 @@ function imageHashKey(hashes) {
   return Array.isArray(hashes) && hashes.length>0 && hashes.length<=8 && hashes.every(h=>/^[a-f0-9]{64}$/.test(h)) ? JSON.stringify(hashes) : null;
 }
 export function matchQuestion(question, index, { course, unit = "all", completeOnly = false } = {}) {
+  if (question.sourceError === 'missing-answer-control') return {
+    status:'invalid',answer:'',references:[],conditions:[],
+    reason:'原檔缺少作答欄位，無法作答。請核對原頁面；此題保留原題號，後續答案不往前遞補。',
+  };
   const imageKey = imageHashKey(question.imageHashes);
   const imageMatches = entry => Boolean(imageKey && imageHashKey(entry.imageHashes) === imageKey && entry.imageType && entry.imageType === imageQuestionType(question.type,question.options,null));
   if (imageKey) {
@@ -1101,7 +1109,7 @@ export function matchQuestions(questions, index, scope) {
 // Public batch lookup has exactly two outcomes; internal candidate matching stays reusable.
 export function matchRecordedQuestions(questions, index, scope) {
   return matchQuestions(questions,index,{...scope,completeOnly:true}).map(row => {
-    if (row.status === 'matched') return row;
+    if (row.status === 'matched' || row.status === 'invalid') return row;
     return {...row,status:'unmatched',answer:'',choiceKey:null,conditions:[],outsideScope:false};
   });
 }
@@ -1109,7 +1117,7 @@ export function matchRecordedQuestions(questions, index, scope) {
 export function formatQuestions(questions) {
   return questions
     .map((q) =>
-      `${q.number}. ${q.type ? "【" + q.type + "】" : ""}${q.stem}\n${q.options.map((o) => `${o.label}. ${o.text}`).join("\n")}`.trim(),
+      `${q.number}. ${q.type ? "【" + q.type + "】" : ""}${q.stem}\n${q.sourceError === 'missing-answer-control' ? '[原檔缺少作答欄位]\n' : ''}${q.options.map((o) => `${o.label}. ${o.text}`).join("\n")}`.trim(),
     )
     .join("\n\n");
 }

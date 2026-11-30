@@ -492,3 +492,9 @@ button:disabled {
     min-width: 0;
   }
 }
+
+/* Keep malformed source questions visible without shifting the answer rows. */
+.source-error-row > th, .source-error-row > td { background: #fff0ed; color: #842d20; }
+.source-error-message { display: block; line-height: 1.6; }
+.source-error-notice { border-left: 4px solid #b63d2d; }
+[data-theme="dark"] .source-error-row > th, [data-theme="dark"] .source-error-row > td { background: #40251f!important; color: #ffdbd3!important; }

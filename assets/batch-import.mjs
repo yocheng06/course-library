@@ -871,24 +871,22 @@ function htmlQuestions(raw, doc, warnings, metadata) {
           const inputs = [...child.querySelectorAll('input[type="radio"],input[type="checkbox"],input.text-answer')];
           const types = new Set(inputs.map((input) => input.type));
           const inferredTextAnswer = !inputs.length && /_{3,}|\[__\d+__\]/.test(prompt);
-          if (!inputs.length && !inferredTextAnswer) {
-            warnings.push(`已跳過原第 ${number} 題：沒有可辨識的作答欄位；其餘題目照常查詢。`);
-            continue;
-          }
+          const missingControl = !inputs.length && !inferredTextAnswer;
+          if (missingControl)
+            warnings.push(`原第 ${number} 題缺少作答欄位，已保留在答案總表並標示無法作答。`);
           if (types.size > 1)
             fail(`第 ${number} 題的作答欄位無法辨識，沒有匯入任何題目。`);
-          const inputType = inferredTextAnswer ? "text" : [...types][0];
+          const inputType = inferredTextAnswer || missingControl ? "text" : [...types][0];
           if (inputType !== "text" && (options.length !== inputs.length || options.length < 2 || options.length > 8))
             fail(`第 ${number} 題的選項格式無法辨識，沒有匯入任何題目。`);
           responses.push(savedResponses.get(child));
           imageSources.push([...(shared?.querySelectorAll("img") || []),...child.querySelectorAll("img")].map(image=>image.getAttribute("src") || ""));
           const stem = [context, prompt].filter(Boolean).join("\n\n");
           imported.push(
-            `${number}. 【${inputType === "radio" ? "單選題" : inputType === "checkbox" ? "多選題" : "填空題"}】${stem}${options.length ? `\n${options.map((option, index) => `${LETTERS[index]}. ${option}`).join("\n")}` : ""}`,
+            `${number}. 【${inputType === "radio" ? "單選題" : inputType === "checkbox" ? "多選題" : "填空題"}】${stem}${missingControl ? '\n[原檔缺少作答欄位]' : ''}${options.length ? `\n${options.map((option, index) => `${LETTERS[index]}. ${option}`).join("\n")}` : ""}`,
           );
         }
       }
-      if (!imported.length) fail("所有題目都沒有可辨識的作答欄位，沒有匯入任何題目。請確認檔案是否完整。");
       return parseQuestions(imported.join("\n\n")).map((q,i)=>({...q,imageSources:imageSources[i],savedResponse:responses[i]}));
     }
   }
