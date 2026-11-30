@@ -833,6 +833,7 @@ function htmlQuestions(raw, doc, warnings, metadata) {
     );
     if (topLevelBlocks.length) {
       const imported = [], imageSources = [], responses = [];
+      let originalPosition = 0;
       for (const block of topLevelBlocks) {
         const grouped = block.classList.contains("group-block");
         const shared = grouped ? block.querySelector(".group-stem") : null;
@@ -843,7 +844,10 @@ function htmlQuestions(raw, doc, warnings, metadata) {
           fail("挑戰模式題組找不到小題，請確認 HTML 檔案完整。沒有匯入任何題目。");
         const context = shared ? text(shared).replace(/\n{3,}/g, "\n\n").trim() : "";
         for (const child of children) {
-          responses.push(savedResponses.get(child));
+          originalPosition++;
+          const number = quizForm.id === 'practice-quiz-form'
+            ? text(child.querySelector('.question-text') || child).trim().match(/^(?:(?:妖獸|Beast)\s*)?(\d+)[.．、)]/iu)?.[1] || String(originalPosition)
+            : String(originalPosition);
           const promptCopy = child.cloneNode(true);
           for (const node of promptCopy.querySelectorAll('.options')) {
             if (node.querySelector('input[type="radio"],input[type="checkbox"]')) node.remove();
@@ -852,7 +856,7 @@ function htmlQuestions(raw, doc, warnings, metadata) {
           const prompt = text(promptCopy).replace(/\s+/g,' ').trim()
             .replace(/^\s*(?:(?:題目|妖獸|Beast|Question)\s*)?\d+[.．、)]\s*/iu,'');
           if (!prompt)
-            fail(`第 ${imported.length + 1} 題缺少題幹，沒有匯入任何題目。`);
+            fail(`第 ${number} 題缺少題幹，沒有匯入任何題目。`);
           const optionLabels = [...child.querySelectorAll("label")].filter((label) =>
             label.querySelector('input[type="radio"],input[type="checkbox"]'),
           );
@@ -867,21 +871,24 @@ function htmlQuestions(raw, doc, warnings, metadata) {
           const inputs = [...child.querySelectorAll('input[type="radio"],input[type="checkbox"],input.text-answer')];
           const types = new Set(inputs.map((input) => input.type));
           const inferredTextAnswer = !inputs.length && /_{3,}|\[__\d+__\]/.test(prompt);
-          if ((!inputs.length && !inferredTextAnswer) || types.size > 1)
-            fail(`第 ${imported.length + 1} 題的作答欄位無法辨識，沒有匯入任何題目。`);
+          if (!inputs.length && !inferredTextAnswer) {
+            warnings.push(`已跳過原第 ${number} 題：沒有可辨識的作答欄位；其餘題目照常查詢。`);
+            continue;
+          }
+          if (types.size > 1)
+            fail(`第 ${number} 題的作答欄位無法辨識，沒有匯入任何題目。`);
           const inputType = inferredTextAnswer ? "text" : [...types][0];
           if (inputType !== "text" && (options.length !== inputs.length || options.length < 2 || options.length > 8))
-            fail(`第 ${imported.length + 1} 題的選項格式無法辨識，沒有匯入任何題目。`);
+            fail(`第 ${number} 題的選項格式無法辨識，沒有匯入任何題目。`);
+          responses.push(savedResponses.get(child));
           imageSources.push([...(shared?.querySelectorAll("img") || []),...child.querySelectorAll("img")].map(image=>image.getAttribute("src") || ""));
           const stem = [context, prompt].filter(Boolean).join("\n\n");
-          const number = quizForm.id === 'practice-quiz-form'
-            ? text(child.querySelector('.question-text') || child).trim().match(/^(?:(?:妖獸|Beast)\s*)?(\d+)[.．、)]/iu)?.[1] || String(imported.length+1)
-            : String(imported.length+1);
           imported.push(
             `${number}. 【${inputType === "radio" ? "單選題" : inputType === "checkbox" ? "多選題" : "填空題"}】${stem}${options.length ? `\n${options.map((option, index) => `${LETTERS[index]}. ${option}`).join("\n")}` : ""}`,
           );
         }
       }
+      if (!imported.length) fail("所有題目都沒有可辨識的作答欄位，沒有匯入任何題目。請確認檔案是否完整。");
       return parseQuestions(imported.join("\n\n")).map((q,i)=>({...q,imageSources:imageSources[i],savedResponse:responses[i]}));
     }
   }
