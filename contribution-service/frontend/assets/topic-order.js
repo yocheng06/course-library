@@ -11,6 +11,7 @@
   'os/synchronization':['臨界區與核心','同步風險','硬體原子指令','Peterson’s Solution','同步工具','Semaphore','Monitor','經典同步案例','Bounded-Buffer','Readers-Writers','Dining Philosophers','系統實作','替代同步方法'],
   'os/deadlocks':['死結定義與影響','死結範例','資源類型','死結必要條件','資源分配圖','處理方法總覽','死結預防','死結避免','安全狀態','銀行家演算法','死結偵測','死結恢復','死結偵測與恢復'],
   'os/L9':['記憶體保護','位址繫結','連續配置與碎片','非連續配置方式','分頁與 TLB','頁表結構','分段','載入、交換與連結','架構案例：ARM／Intel'],
+  'os/L10':['虛擬記憶體基本觀念','虛擬位址空間','位址轉換與 TLB','需求分頁與有效位元','缺頁處理流程','缺頁成本與有效存取時間','頁面置換基本觀念','FIFO 與 Belady 異常','Optimal 頁面置換','LRU 與近似策略','頁框分配與置換範圍','抖動與工作集','寫入時複製','記憶體映射檔案','預分頁與效能調整','核心記憶體分配','核心記憶體：Buddy','核心記憶體：Slab','作業系統實作：Windows'],
   'algorithms/L2':['演算法分析 / RAM','漸進符號與定義','單調性','Floor / Ceiling / 模運算','函數增長率 / Log','Iterative Log / Fibonacci','Factorial / Stirling','Insertion Sort','Merge Sort'],
   'algorithms/L3':['基礎觀念','漸進符號','代入法','遞迴樹','大師定理','技術細節','特殊遞迴','綜合方法'],
   'algorithms/L4':['Heap 基礎','Heap 索引','Heap Property','Max-Heapify','Build-Max-Heap','Heapsort','Priority Queue','Heap 效率','Heap 應用'],
@@ -47,7 +48,7 @@
  };
  const cache=new WeakMap(),views=new WeakMap();
  function topic(question,course,unit){
-  const key=course+'/'+unit,raw=String(((course==='os'&&['synchronization','L9'].includes(unit)||course==='algorithms'&&unit==='L8')?(typeof window==='object'?window:globalThis).courseExplanationContent?.category(question):null)??question.category??'').trim(),stem=String(question.stem??question.q??'');
+  const key=course+'/'+unit,raw=String(((course==='os'&&['synchronization','deadlocks','L9'].includes(unit)||course==='algorithms'&&unit==='L8')?(typeof window==='object'?window:globalThis).courseExplanationContent?.category(question):null)??question.category??'').trim(),stem=String(question.stem??question.q??'');
   const old=cache.get(question);if(old?.key===key&&old.raw===raw&&old.stem===stem)return old.result;
   const names=catalogs[key]??[],alias=aliases[key]?.[raw];let label=alias||raw;
   if(!alias&&generic.has(raw)){
@@ -67,6 +68,19 @@
  function premiseKey(q){
   const text=String(q.stem||q.q||'').trim();if(!text)return null;
   let premise=normalizePremise(text);
+  const assembly=window.courseAssemblyLine?.parse(q);
+  if(assembly){const {query,...input}=assembly;premise='assembly-input:'+JSON.stringify(input);}
+  // The full input table stays in the key. Only recognized requests for output
+  // cells or a final sequence are removed; extra constraints keep a separate key.
+  if(/^最長共同子序列/.test(text)&&/已知S1\s*=/.test(text)){
+   const marker=/請完成\s*LCS\s*計算並回答/.exec(text);
+   const tail=marker&&text.slice(marker.index+marker[0].length).replace(/請完成\s*LCS\s*計算並回答/g,'').trim();
+   if(marker&&(/^根據課本的\s*回溯矩陣\s*最後輸出的\s*字串是\s*_{3,}\s*格式\s*[:：]\s*ABCD$/.test(tail)||/^(?:\s*\[\d+,\d+\]\s*_{3,}\s*\(請用數字\)\s*箭頭\s*_{3,}\s*(?:左上\s*請填\s*LU\s*上\s*請填\s*U\s*左請填\s*L)?\s*)+$/.test(tail)))premise='lcs-input:'+normalizePremise(text.slice(0,marker.index));
+  }
+  if(/^矩陣相乘/.test(text)){
+   const marker=/請回答/.exec(text),tail=marker&&text.slice(marker.index+marker[0].length).trim();
+   if(marker&&/^(?:\s*\(\d+\)\s*_{3,}\s*)+\(請用數字回答\)$/.test(tail))premise='matrix-input:'+normalizePremise(text.slice(0,marker.index));
+  }
   // Only this explicit template separates calculation inputs from requested outputs.
   // Never drop numbers, operators, order of keys, coefficients or extra conditions.
   const query=/請問陣列\s*A\[0\]\s*-\s*A\[(\d+)\]\s*的內容哪些正確/.exec(text);
@@ -85,14 +99,36 @@
  function sort(entries,course,unitRank,legacyRank=entry=>entry.i??0){
   const decorated=entries.map((entry,index)=>({entry,index,topic:topic(entry.q,course,entry.unit.id),type:typeRank(entry.q),unit:unitRank(entry),legacy:legacyRank(entry)}));
   decorated.sort((a,b)=>a.unit-b.unit||a.topic.rank-b.topic.rank||(a.topic.label===b.topic.label?0:a.topic.label.localeCompare(b.topic.label,'zh-Hant'))||a.type-b.type||a.legacy-b.legacy||a.index-b.index);
-  const groups=new Map();
-  decorated.forEach((item,position)=>{
-   const premise=premiseKey(item.entry.q),key=JSON.stringify([item.entry.unit.id,item.topic.label,premise]);
-   if(premise!==null&&!groups.has(key))groups.set(key,position);
-   item.anchor=premise===null?position:groups.get(key);
-  });
-  decorated.sort((a,b)=>a.anchor-b.anchor||a.type-b.type||a.legacy-b.legacy||a.index-b.index);
-  const numbers=new Map();return decorated.map(({entry,topic})=>{entry.topicLabel=topic.label;const n=(numbers.get(entry.unit.id)??0)+1;numbers.set(entry.unit.id,n);entry.displayNumber=n;return entry;});
+  const ordered=[],byUnit=new Map();
+  for(const item of decorated){const id=item.entry.unit.id;if(!byUnit.has(id))byUnit.set(id,[]);byUnit.get(id).push(item);}
+  for(const [unitId,items]of byUnit){
+   if(course==='os'&&['synchronization','deadlocks','L9'].includes(unitId)||course==='algorithms'&&unitId==='L10'){
+    const blocks=new Map();
+    items.forEach((item,position)=>{
+     const premise=premiseKey(item.entry.q),key=premise===null?item:JSON.stringify([item.topic.label,premise]);
+     if(!blocks.has(key))blocks.set(key,{items:[],topic:item.topic,firstPosition:position});
+     blocks.get(key).items.push(item);
+    });
+    const grouped=[...blocks.values()];
+    for(const block of grouped){
+     block.items.sort((a,b)=>a.type-b.type||a.legacy-b.legacy||a.index-b.index);
+     block.minType=Math.min(...block.items.map(item=>item.type));
+     block.maxType=Math.max(...block.items.map(item=>item.type));
+    }
+    grouped.sort((a,b)=>a.topic.rank-b.topic.rank||(a.topic.label===b.topic.label?0:a.topic.label.localeCompare(b.topic.label,'zh-Hant'))||a.minType-b.minType||a.maxType-b.maxType||a.firstPosition-b.firstPosition);
+    ordered.push(...grouped.flatMap(block=>block.items));
+   }else{
+    const groups=new Map();
+    items.forEach((item,position)=>{
+     const premise=premiseKey(item.entry.q),key=JSON.stringify([item.entry.unit.id,item.topic.label,premise]);
+     if(premise!==null&&!groups.has(key))groups.set(key,position);
+     item.anchor=premise===null?position:groups.get(key);
+    });
+    items.sort((a,b)=>a.anchor-b.anchor||a.type-b.type||a.legacy-b.legacy||a.index-b.index);
+    ordered.push(...items);
+   }
+  }
+  const numbers=new Map();return ordered.map(({entry,topic})=>{entry.topicLabel=topic.label;const n=(numbers.get(entry.unit.id)??0)+1;numbers.set(entry.unit.id,n);entry.displayNumber=n;return entry;});
  }
  (typeof window==='undefined'?globalThis:window).courseTopicOrder={topic,view,typeRank,premiseKey,sort,catalogs};
 })();

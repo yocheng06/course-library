@@ -1,0 +1,320 @@
+{
+  "date": "2026-11-30",
+  "course": "os",
+  "unit": "L10",
+  "sourceQuestions": 149,
+  "skippedSourceNumbers": [
+    64,
+    99,
+    143
+  ],
+  "existingUpdated": 24,
+  "added": 122,
+  "published": 146,
+  "submissionId": "152eff8c-8130-4950-9c6a-2eb442f131c7",
+  "missingExplanations": 0,
+  "pending": 0,
+  "protectedExistingQuestionChanges": 0,
+  "unrelatedQuestionChanges": 0,
+  "orderingIssues": [],
+  "topics": [
+    {
+      "name": "虛擬記憶體基本觀念",
+      "single": 4,
+      "multiple": 4,
+      "fill": 2,
+      "ids": [
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-13",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-2",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-39",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-91",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-1",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-11",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-50",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-6",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-20",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-97"
+      ]
+    },
+    {
+      "name": "虛擬位址空間",
+      "single": 4,
+      "multiple": 0,
+      "fill": 2,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-106",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-43",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-48",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-73",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-108",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-29"
+      ]
+    },
+    {
+      "name": "位址轉換與 TLB",
+      "single": 4,
+      "multiple": 4,
+      "fill": 8,
+      "ids": [
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-23",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-34",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-76",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-81",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-56",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-63",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-79",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-88",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-6",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-101",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-120",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-15",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-27",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-44",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-46",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-85"
+      ]
+    },
+    {
+      "name": "需求分頁與有效位元",
+      "single": 6,
+      "multiple": 2,
+      "fill": 4,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-100",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-115",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-118",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-17",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-33",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-65",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-10",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-66",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-21",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-47",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-69",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-82"
+      ]
+    },
+    {
+      "name": "缺頁處理流程",
+      "single": 2,
+      "multiple": 4,
+      "fill": 0,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-105",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-52",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-24",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-121",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-35",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-36"
+      ]
+    },
+    {
+      "name": "缺頁成本與有效存取時間",
+      "single": 2,
+      "multiple": 2,
+      "fill": 2,
+      "ids": [
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-22",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-58",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-1",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-59",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-31",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-92"
+      ]
+    },
+    {
+      "name": "頁面置換基本觀念",
+      "single": 0,
+      "multiple": 2,
+      "fill": 1,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-103",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-51",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-49"
+      ]
+    },
+    {
+      "name": "FIFO 與 Belady 異常",
+      "single": 2,
+      "multiple": 0,
+      "fill": 2,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-19",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-54",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-109",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-113"
+      ]
+    },
+    {
+      "name": "Optimal 頁面置換",
+      "single": 2,
+      "multiple": 2,
+      "fill": 2,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-28",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-55",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-16",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-116",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-104",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-57"
+      ]
+    },
+    {
+      "name": "LRU 與近似策略",
+      "single": 6,
+      "multiple": 4,
+      "fill": 4,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-114",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-14",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-38",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-62",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-87",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-99",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-25",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-4",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-77",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-78",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-24",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-60",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-89",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-94"
+      ]
+    },
+    {
+      "name": "頁框分配與置換範圍",
+      "single": 4,
+      "multiple": 4,
+      "fill": 2,
+      "ids": [
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-7",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-10",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-111",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-95",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-17",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-19",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-18",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-68",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-13",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-83"
+      ]
+    },
+    {
+      "name": "抖動與工作集",
+      "single": 4,
+      "multiple": 6,
+      "fill": 6,
+      "ids": [
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-11",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-14",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-122",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-90",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-3",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-112",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-119",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-20",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-64",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-75",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-12",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-4",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-8",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-2",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-3",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-71"
+      ]
+    },
+    {
+      "name": "寫入時複製",
+      "single": 2,
+      "multiple": 2,
+      "fill": 1,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-22",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-70",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-21",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-61",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-67"
+      ]
+    },
+    {
+      "name": "記憶體映射檔案",
+      "single": 2,
+      "multiple": 2,
+      "fill": 2,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-23",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-5",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-86",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-9",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-110",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-41"
+      ]
+    },
+    {
+      "name": "預分頁與效能調整",
+      "single": 2,
+      "multiple": 4,
+      "fill": 2,
+      "ids": [
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-18",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-93",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-42",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-45",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-72",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-98",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-37",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-53"
+      ]
+    },
+    {
+      "name": "核心記憶體分配",
+      "single": 0,
+      "multiple": 2,
+      "fill": 0,
+      "ids": [
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-5",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-74"
+      ]
+    },
+    {
+      "name": "核心記憶體：Buddy",
+      "single": 2,
+      "multiple": 2,
+      "fill": 2,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-32",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-7",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-30",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-96",
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-15",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-26"
+      ]
+    },
+    {
+      "name": "核心記憶體：Slab",
+      "single": 2,
+      "multiple": 4,
+      "fill": 2,
+      "ids": [
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-117",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-80",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-102",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-40",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-8",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-84",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-107",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-12"
+      ]
+    },
+    {
+      "name": "作業系統實作：Windows",
+      "single": 0,
+      "multiple": 0,
+      "fill": 2,
+      "ids": [
+        "community-71b05599-232b-4ffd-b0cd-464b64f67b99-9",
+        "community-152eff8c-8130-4950-9c6a-2eb442f131c7-16"
+      ]
+    }
+  ]
+}

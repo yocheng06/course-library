@@ -1,0 +1,2574 @@
+{
+  "sourceSha256": "fca57436fe726f8a56451efd12bcba3e5e672142eb79e8fa301ba246d8dcdacd",
+  "totalSource": 149,
+  "skipped": [
+    64,
+    99,
+    143
+  ],
+  "valid": 146,
+  "existing": 24,
+  "newCount": 122,
+  "records": [
+    {
+      "sourceNumber": 1,
+      "sourceId": "2144",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-20",
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "填空題",
+        "stem": "只有部分加載的程式執行時，[__1__] 利用率和吞吐量可以同時提高。(請用英文簡寫並用大寫回答)",
+        "options": [],
+        "answer": "CPU",
+        "explanation": "核心觀念：只載入目前需要的程式頁面，可以讓更多程序同時留在記憶體。當某程序等待 I/O，CPU 可執行另一程序，因此有機會提升處理器利用率與系統吞吐量；這是資源利用的改善，不是讓處理器時脈變快。\n\n解題步驟：題目把 utilization 與 throughput 放在一起，應辨認被更充分使用的執行資源。填入 CPU，依題幹使用大寫。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 2,
+      "sourceId": "2145",
+      "existingId": null,
+      "question": {
+        "category": "缺頁成本與有效存取時間",
+        "type": "多選題",
+        "stem": "Parts of Effective Access Time (EAT)?",
+        "options": [
+          "Service fault time",
+          "Read page time",
+          "Restart time",
+          "Register access time"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：有缺頁時，存取成本除了正常記憶體存取，還可能包含陷入核心、處理缺頁、讀入頁面與重啟指令的成本。磁碟 I/O 往往使缺頁代價遠高於單次 RAM 存取。\n\n解題步驟：可用 EAT=(1-p)×正常存取時間+p×缺頁路徑總時間理解；若服務缺頁時間已包含讀頁與重啟，就不能再重複加一次。本題列的是缺頁處理各階段。\n\n選項判讀：\n「Service fault time」：陷入核心、檢查原因及安排讀頁需要服務時間；若此時間已包住其他階段，總成本不能再重複計算。\n「Read page time」：合法非駐留頁必須由後備儲存讀入頁框，這是昂貴的 I/O 階段。\n「Restart time」：讀頁及更新映射後，要重啟原本因缺頁而中斷的指令，這也有處理成本。\n「Register access time」：暫存器存取時間不屬於這組讀頁與重啟的缺頁處理階段；它不能取代缺頁處理的 I/O 成本。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 3,
+      "sourceId": "2146",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-15",
+      "question": {
+        "category": "核心記憶體：Buddy",
+        "type": "填空題",
+        "stem": "在 Buddy 系統中，若一個 256KB 的區塊分裂，會產生兩個 [__1__] KB 的區塊。(請用數字)",
+        "options": [],
+        "answer": "128",
+        "explanation": "核心觀念：Buddy 每次把一個區塊等分成兩個同大小的伙伴。原塊 256 KB，二等分後各塊是 256÷2=128 KB。\n\n解題步驟：題目問每個子塊大小，不是兩塊總和，所以填 128，不加 KB，因為題幹空格後已有單位。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 4,
+      "sourceId": "2147",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "填空題",
+        "stem": "當一個程序在執行時，它傾向於訪問一組集中的頁面，這稱為 [__1__] 性。(請用小寫英文回答)",
+        "options": [],
+        "answer": "locality",
+        "explanation": "核心觀念：局部性表示程序在一段時間內，常反覆使用一小組相近或剛用過的位址／頁面；因此不必每個時刻都把整個程序裝入 RAM。\n\n解題步驟：這題問集中訪問一組頁面的性質，填 locality。它是工作集模型能以近期頁面估計需求的重要基礎。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 5,
+      "sourceId": "2148",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "填空題",
+        "stem": "The [__1__] model is based on locality, defining needed pages.(Please answer in lowercase English, leaving a - between each word)",
+        "options": [],
+        "answer": "working-set",
+        "explanation": "核心觀念：工作集模型依一段最近的引用視窗，收集程序實際使用過的頁面集合，用它估計目前要駐留多少頁，降低工作集不足造成的抖動。\n\n解題步驟：空格後已有 model／模型，依題目格式填 working-set，兩字用連字號；不要與 Windows 實際駐留頁集合的用語完全混為一談。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 6,
+      "sourceId": "2149",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-23",
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "單選題",
+        "stem": "哪種硬體負責處理分頁中的地址轉換？",
+        "options": [
+          "MMU",
+          "控制單元",
+          "DMA 暫存器",
+          "ALU"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：MMU 是 Memory Management Unit，負責依頁面表等資訊把 CPU 產生的虛擬位址轉成實體位址，並配合檢查存取狀態與權限。\n\n解題步驟：題目問位址轉換硬體，選 MMU。頁面表是它使用的映射資料；TLB 則是轉換的快取，不應混成任意一個控制元件。\n\n選項判讀：\n「MMU」：MMU 是 Memory Management Unit，負責依頁面表等資訊把 CPU 產生的虛擬位址轉成實體位址，並配合檢查存取狀態與權限。\n「控制單元」：控制單元負責指令控制流程，ALU 做算術邏輯，DMA 暫存器保存裝置傳輸狀態；它們不是分頁位址轉換單元。\n「DMA 暫存器」：控制單元負責指令控制流程，ALU 做算術邏輯，DMA 暫存器保存裝置傳輸狀態；它們不是分頁位址轉換單元。\n「ALU」：控制單元負責指令控制流程，ALU 做算術邏輯，DMA 暫存器保存裝置傳輸狀態；它們不是分頁位址轉換單元。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 7,
+      "sourceId": "2150",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-18",
+      "question": {
+        "category": "預分頁與效能調整",
+        "type": "單選題",
+        "stem": "預分頁 (Prepaging) 的目的是什麼？",
+        "options": [
+          "減少初始頁面錯誤次數",
+          "防止病毒",
+          "簡化編譯器",
+          "增加硬碟剩餘空間"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：預分頁會在程序真正逐一引用之前，先載入預測將使用的一組頁面，嘗試減少啟動後接連觸發的初始缺頁。\n\n解題步驟：找「減少初始頁面錯誤次數」。提前載入也要付出 I/O，不保證整體啟動時間一定縮短。\n\n選項判讀：\n「減少初始頁面錯誤次數」：預分頁會在程序真正逐一引用之前，先載入預測將使用的一組頁面，嘗試減少啟動後接連觸發的初始缺頁。\n「防止病毒」：防病毒、簡化編譯器與增加磁碟剩餘空間都不是預測並提早載入頁面的直接目的。\n「簡化編譯器」：防病毒、簡化編譯器與增加磁碟剩餘空間都不是預測並提早載入頁面的直接目的。\n「增加硬碟剩餘空間」：防病毒、簡化編譯器與增加磁碟剩餘空間都不是預測並提早載入頁面的直接目的。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 8,
+      "sourceId": "2151",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "多選題",
+        "stem": "二次機會演算法 (Second-chance) 的組成要素？",
+        "options": [
+          "參照位 (Reference bit)",
+          "FIFO 隊列",
+          "LIFO 堆疊",
+          "修改位 (Modify bit)"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：二次機會以 FIFO 順序挑候選頁，再看 reference bit。參照位為 1 就清成 0 並略過一次；為 0 時才可選為被置換頁。\n\n解題步驟：因此基本組成是 FIFO 佇列與參照位，目的在低成本保留近期曾用過的頁面。\n\n選項判讀：\n「參照位 (Reference bit)」：記錄清位後是否曾被引用；為 1 時清成 0 並給予第二次機會。\n「FIFO 隊列」：保留循環的先進先出掃描順序，決定下一個候選頁。\n「LIFO 堆疊」：LIFO 堆疊不是此算法的候選順序；modify bit 代表是否寫髒，屬增強型二次機會可考慮的額外資訊，不是這個基本版本必需的參照位。\n「修改位 (Modify bit)」：LIFO 堆疊不是此算法的候選順序；modify bit 代表是否寫髒，屬增強型二次機會可考慮的額外資訊，不是這個基本版本必需的參照位。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 9,
+      "sourceId": "2152",
+      "existingId": null,
+      "question": {
+        "category": "記憶體映射檔案",
+        "type": "單選題",
+        "stem": "Which method associates a file with a process's address space?",
+        "options": [
+          "Memory-mapped files",
+          "Virtual paging",
+          "Demand paging",
+          "Binary paging"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：記憶體映射檔案把檔案某個區段映射進程序虛擬位址空間。程序可透過讀寫該範圍位址來存取檔案內容，而不是每次都直接呼叫 read() 或 write()。\n\n解題步驟：問題強調「檔案與程序位址空間關聯」，因此選 Memory-mapped files／記憶體映射文件。\n\n選項判讀：\n「Memory-mapped files」：記憶體映射檔案把檔案某個區段映射進程序虛擬位址空間。\n「Virtual paging」：Demand paging 是頁面何時載入的機制，也能用於映射檔案，但不是此映射介面的名稱；虛擬分頁與二進位分頁也未表達檔案映射關係。\n「Demand paging」：Demand paging 是頁面何時載入的機制，也能用於映射檔案，但不是此映射介面的名稱；虛擬分頁與二進位分頁也未表達檔案映射關係。\n「Binary paging」：Demand paging 是頁面何時載入的機制，也能用於映射檔案，但不是此映射介面的名稱；虛擬分頁與二進位分頁也未表達檔案映射關係。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 10,
+      "sourceId": "2153",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-10",
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "多選題",
+        "stem": "True about Valid-Invalid bit?",
+        "options": [
+          "Maintained in page table",
+          "1 is in memory",
+          "0 is on disk",
+          "CPU only"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：本題的 valid-invalid 位元使用教材中的駐留狀態解讀：1 表示頁面在記憶體，0 可能表示尚未駐留或不屬於合法位址空間。位元保存在頁面表項目，由系統與硬體配合管理。\n\n解題步驟：選項中「0 在磁碟」是合法頁面已在後備儲存的簡化情況，不代表所有 0 都一定對應磁碟頁。先查合法性，才決定能否載入。\n\n選項判讀：\n「Maintained in page table」：位元是頁面表項目的一部分，由系統維護並供位址轉換硬體檢查。\n「1 is in memory」：在本題駐留位元的定義中，1 允許使用這筆記憶體映射。\n「0 is on disk」：對合法但非駐留的頁面，可以在後備儲存找到資料；0 也可能表示非法，仍須由核心檢查。\n「CPU only」：僅由 CPU 決定忽略了作業系統維護頁面表、決定合法範圍與載入頁面的工作。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 11,
+      "sourceId": "2154",
+      "existingId": null,
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "多選題",
+        "stem": "虛擬記憶體可以透過哪些方式實現？",
+        "options": [
+          "需求分頁",
+          "需求分段",
+          "只有硬體",
+          "只有軟體"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：虛擬記憶體可讓頁面或區段按需求載入。因此 demand paging 以頁面為單位，demand segmentation 則以邏輯區段為單位，兩者都能描述不必一次全載入的機制。\n\n解題步驟：分清楚題目是在問實現方式，還是在問所需元件。應選按需分頁與按需分段。\n\n選項判讀：\n「需求分頁」：以頁為單位，在真正需要時才載入所需頁面。\n「需求分段」：以邏輯區段為單位，使用時才載入所需區段。\n「只有硬體」：只有軟體或只有硬體不是這兩種實現方式；實務通常要位址轉換硬體配合作業系統處理缺頁與配置。\n「只有軟體」：只有軟體或只有硬體不是這兩種實現方式；實務通常要位址轉換硬體配合作業系統處理缺頁與配置。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 12,
+      "sourceId": "2155",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Buddy",
+        "type": "單選題",
+        "stem": "Which kernel allocator merges adjacent free blocks?",
+        "options": [
+          "Buddy System",
+          "Slab",
+          "Stack",
+          "FIFO"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：Buddy 以 2 的次方大小管理區塊。大塊可二等分成兩個 buddy；釋放後，若相同大小的對應 buddy 也空閒，就可遞迴合併回較大塊。\n\n解題步驟：題目問合併空閒區塊的核心配置器，選 Buddy System。不是任意兩個相鄰空塊都能合併，還須符合大小與對應伙伴條件。\n\n選項判讀：\n「Buddy System」：Buddy 以 2 的次方大小管理區塊。\n「Slab」：Slab 主要管理同型物件快取；stack 依堆疊式生命週期配置；FIFO 是先進先出順序，與 buddy 分割／合併機制不同。\n「Stack」：Slab 主要管理同型物件快取；stack 依堆疊式生命週期配置；FIFO 是先進先出順序，與 buddy 分割／合併機制不同。\n「FIFO」：Slab 主要管理同型物件快取；stack 依堆疊式生命週期配置；FIFO 是先進先出順序，與 buddy 分割／合併機制不同。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 13,
+      "sourceId": "2156",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Slab",
+        "type": "多選題",
+        "stem": "What are benefits of the Slab allocator?",
+        "options": [
+          "One-time initialization",
+          "Fast object allocation",
+          "No fragmentation",
+          "User mode only"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：Slab 為常用的同型核心物件維護快取與空閒槽位。重用已建立或已初始化的物件，可減少反覆取得空間、建立及銷毀物件的成本。\n\n解題步驟：一次初始化後重用、快速分配物件是這題的重點；物件的邏輯內容或安全敏感欄位仍可能需要在重用時重設。\n\n選項判讀：\n「One-time initialization」：重用已初始化的物件可減少反覆建構的成本；有些欄位在重用時仍必須重設。\n「Fast object allocation」：由物件快取中的空閒槽位直接提供同型物件，減少反覆向底層取頁。\n「No fragmentation」：完全沒有碎片是過強說法，槽位與頁面仍有配置開銷；Slab 也不是只適用於用戶態，典型用途正是核心。\n「User mode only」：完全沒有碎片是過強說法，槽位與頁面仍有配置開銷；Slab 也不是只適用於用戶態，典型用途正是核心。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 14,
+      "sourceId": "2157",
+      "existingId": null,
+      "question": {
+        "category": "記憶體映射檔案",
+        "type": "多選題",
+        "stem": "Characteristics of Memory-mapped files?",
+        "options": [
+          "Inter-process communication",
+          "Disk blocks to memory pages",
+          "Faster file access",
+          "No virtual address used"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：映射檔案以頁面對應檔案內容，程序直接引用映射位址。多個程序可共享同一後備檔案的頁面，因此也能提供共享資料的通訊方式。\n\n解題步驟：檔案區塊到記憶體頁、可能加快存取、可供程序間通訊都符合。速度好處來自減少部分呼叫／複製及重用快取，不代表每次隨機存取都比所有檔案 I/O 快。\n\n選項判讀：\n「Inter-process communication」：多個程序可映射同一份檔案後備頁，形成共享資料區；同步仍需另行處理。\n「Disk blocks to memory pages」：把檔案內容對應到程序可引用的記憶體頁。\n「Faster file access」：直接引用映射位址並重用頁面快取，可能減少部分系統呼叫與複製成本，但不保證每種負載都較快。\n「No virtual address used」：不使用虛擬位址與映射的定義相反：正是透過程序的虛擬位址範圍來存取。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 15,
+      "sourceId": "2158",
+      "existingId": null,
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "單選題",
+        "stem": "哪種分配策略在所有程序間平均分配框架？",
+        "options": [
+          "固定分配",
+          "比例分配",
+          "動態分配",
+          "優先權分配"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：等額分配把可供分配的頁框數除以程序數，例如 100 個框分給 5 個程序，各得 20 個。它與按程序大小成比例、或按優先權分配不同。\n\n解題步驟：英文題選 Equal allocation。中文來源用「固定分配」代表此題的固定相同配額；一般而言固定配額不一定每個程序相等，此題應依「平均分配」辨認等額策略。\n\n選項判讀：\n「固定分配」：等額分配把可供分配的頁框數除以程序數，例如 100 個框分給 5 個程序，各得 20 個。\n「比例分配」：比例分配依程序大小，優先權分配依重要性；動態分配則可隨執行情況改變，這些都不是題目所說每程序平均分配。\n「動態分配」：比例分配依程序大小，優先權分配依重要性；動態分配則可隨執行情況改變，這些都不是題目所說每程序平均分配。\n「優先權分配」：比例分配依程序大小，優先權分配依重要性；動態分配則可隨執行情況改變，這些都不是題目所說每程序平均分配。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 16,
+      "sourceId": "2159",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-13",
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "單選題",
+        "stem": "Which technique allows the execution of processes that are not completely in memory?",
+        "options": [
+          "Virtual Memory",
+          "Registers",
+          "Segmentation",
+          "Caching"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：虛擬記憶體把程序看到的邏輯位址空間與實際 RAM 分開。程序執行時只須讓目前要用的部分駐留，其他合法頁面可在需要時載入。\n\n解題步驟：看到「程序不必全部在記憶體中也能執行」，應選虛擬記憶體這個完整機制。\n\n選項判讀：\n「Virtual Memory」：虛擬記憶體把程序看到的邏輯位址空間與實際 RAM 分開。\n「Registers」：暫存器是小型處理器儲存空間；快取是加速存取的副本；分段只是位址空間的組織方式，單說分段不能保證按需載入。\n「Segmentation」：暫存器是小型處理器儲存空間；快取是加速存取的副本；分段只是位址空間的組織方式，單說分段不能保證按需載入。\n「Caching」：暫存器是小型處理器儲存空間；快取是加速存取的副本；分段只是位址空間的組織方式，單說分段不能保證按需載入。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 17,
+      "sourceId": "2160",
+      "existingId": null,
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "多選題",
+        "stem": "下列哪些是使用虛擬記憶體的好處？",
+        "options": [
+          "減少載入程式所需的 I/O",
+          "程式不再受限於物理記憶體",
+          "更多的程式可以同時執行",
+          "增加 CPU 利用率"
+        ],
+        "answer": "A、B、C、D",
+        "explanation": "核心觀念：按需載入省下未使用部分的讀取與駐留空間。單一程序可使用大於可分配 RAM 的位址空間，系統也可容納較多程序，藉由切換提高 CPU 利用率。\n\n解題步驟：逐項用「省下沒用到的載入」與「更多程序可共存」兩個原因核對。這些是可能的好處，不是任何工作負載都保證更快；若缺頁過多反而可能抖動。\n\n選項判讀：\n「減少載入程式所需的 I/O」：未使用的程式部分不用預先全部讀入，可減少不必要的初始載入。\n「程式不再受限於物理記憶體」：程序的虛擬位址範圍可大於實際分配的 RAM，但仍受架構與系統資源限制。\n「更多的程式可以同時執行」：每個程序只保留部分頁面，RAM 可容納較多活動程序。\n「增加 CPU 利用率」：當一個程序等待 I/O，其他駐留程序可使用 CPU，因而有機會提高利用率。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 18,
+      "sourceId": "2161",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Slab",
+        "type": "填空題",
+        "stem": "Slab allocator uses [__1__] to store same-type objects.(Please answer in lowercase English)",
+        "options": [],
+        "answer": "cache",
+        "explanation": "核心觀念：Slab allocator 以 cache 管理相同型別、相同大小的物件，例如程序描述器。每個 cache 可包含多個 slab，每個 slab 再提供多個物件槽位。\n\n解題步驟：空格問存放同型物件的管理單位，填小寫 cache；不要把它與 CPU 的資料快取硬體完全混為一談。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 19,
+      "sourceId": "2162",
+      "existingId": null,
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "填空題",
+        "stem": "In [__1__] allocation, frames are given based on priority.(Please answer in lowercase English)",
+        "options": [],
+        "answer": "priority",
+        "explanation": "核心觀念：優先權分配會用程序的重要性決定頁框配額，而不是只按照程序大小。重要程序可能取得較多框架，以降低其缺頁或等待成本。\n\n解題步驟：空格後面已有 allocation／分配策略，填小寫 priority。分配依據是優先權時，不要誤填表示比例的 proportional。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 20,
+      "sourceId": "2163",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "單選題",
+        "stem": "哪種頁面置換演算法近似 LRU 並使用參照位？",
+        "options": [
+          "二次機會 (Second-chance)",
+          "隨機",
+          "FIFO",
+          "最優 (Optimal)"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：二次機會使用參照位辨認頁面是否近期使用過，再依循環 FIFO 順序掃描，因此能以較低記錄成本近似 LRU，而不必完整保存每次引用的排序。\n\n解題步驟：「近似 LRU」加上「參照位」共同指向 Second-chance／二次機會。\n\n選項判讀：\n「二次機會 (Second-chance)」：二次機會使用參照位辨認頁面是否近期使用過，再依循環 FIFO 順序掃描，因此能以較低記錄成本近似 LRU，而不必完整保存每次引用的排序。\n「隨機」：隨機置換不依參照位；原始 FIFO 不給近期使用者第二次機會；Optimal 依賴未來資訊。\n「FIFO」：隨機置換不依參照位；原始 FIFO 不給近期使用者第二次機會；Optimal 依賴未來資訊。\n「最優 (Optimal)」：隨機置換不依參照位；原始 FIFO 不給近期使用者第二次機會；Optimal 依賴未來資訊。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 21,
+      "sourceId": "2164",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "填空題",
+        "stem": "If a page is not in TLB, a [__1__] occurs.(Please answer in lowercase English, leaving a space between each word)",
+        "options": [],
+        "answer": "tlb miss",
+        "explanation": "核心觀念：TLB miss 表示快取中找不到這個虛擬頁的轉換。系統接著可查頁面表；若頁面本來就在 RAM，只須補入映射，不必讀磁碟。\n\n解題步驟：填 tlb miss，小寫且兩字間一個空白。TLB miss 不等於 page fault，只有查表後發現不駐留或其他違規時，才可能進入相應例外處理。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 22,
+      "sourceId": "2165",
+      "existingId": null,
+      "question": {
+        "category": "作業系統實作：Windows",
+        "type": "填空題",
+        "stem": "在 Windows 中，當空閒記憶體低於閾值時，會觸發工作集 [__1__]。(請用小寫英文回答)",
+        "options": [],
+        "answer": "trimming",
+        "explanation": "核心觀念：Windows 的工作集指程序目前駐留在實體記憶體的頁面。記憶體壓力高時，系統可修剪工作集，移出部分頁面，讓框架能供其他需求使用。\n\n解題步驟：題目在 working set／工作集後留空，填 trimming。修剪不表示把整個程序刪掉，也不表示每個被移出的頁面一定立即寫到磁碟。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 23,
+      "sourceId": "2166",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "單選題",
+        "stem": "在請求分頁中，當有效位為 0 時代表什麼？",
+        "options": [
+          "頁面無效或在磁碟上",
+          "頁面已損毀",
+          "頁面在快取中",
+          "頁面受保護"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：在本題的需求分頁模型裡，valid bit 為 0 表示不能直接把該項當作可存取的駐留頁。原因可能是合法頁尚在磁碟，也可能是位址本來就無效。\n\n解題步驟：選「頁面無效或在磁碟上」涵蓋這兩種情況；核心還須檢查是否合法，再決定載入或回報非法存取。\n\n選項判讀：\n「頁面無效或在磁碟上」：在本題的需求分頁模型裡，valid bit 為 0 表示不能直接把該項當作可存取的駐留頁。\n「頁面已損毀」：頁面損毀、受保護與在快取中是不同性質，不能單憑此位元為 0 推論。\n「頁面在快取中」：頁面損毀、受保護與在快取中是不同性質，不能單憑此位元為 0 推論。\n「頁面受保護」：頁面損毀、受保護與在快取中是不同性質，不能單憑此位元為 0 推論。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 24,
+      "sourceId": "2167",
+      "existingId": null,
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "多選題",
+        "stem": "Common frame allocation algorithms?",
+        "options": [
+          "Proportional",
+          "Fixed",
+          "Priority",
+          "Dynamic random"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：頁框可採固定配額、按程序大小比例分配，或按優先權決定配額。這些策略回答的是「每個程序能拿到多少實體頁框」。\n\n解題步驟：逐項辨認配額的依據：固定、比例、優先權。它們不同於在配額內決定換出哪一頁的 FIFO 或 LRU。\n\n選項判讀：\n「Proportional」：按程序大小等比例決定頁框配額。\n「Fixed」：為程序設定固定配額；在本題教材的等額情境中，各程序取得同量頁框。\n「Priority」：按程序重要性分配頁框。\n「Dynamic random」：動態隨機分配不是這組教材列出的分配規則；動態調整本身可能存在，但「隨機」沒有提供此題的配額依據。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 25,
+      "sourceId": "2168",
+      "existingId": null,
+      "question": {
+        "category": "FIFO 與 Belady 異常",
+        "type": "單選題",
+        "stem": "FIFO 頁面置換演算法的主要缺點是什麼？",
+        "options": [
+          "貝拉迪異常 (Belady's Anomaly)",
+          "需要硬體支持",
+          "速度太慢",
+          "實作複雜"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：FIFO 只看頁面進入記憶體的先後，不看未來需求或最近是否使用。它可能出現增加頁框，缺頁次數反而增加的 Belady 異常。\n\n解題步驟：例如參考序列 1,2,3,4,1,2,5,1,2,3,4,5，FIFO 用 3 個框會缺頁 9 次，用 4 個框會缺頁 10 次，說明更多頁框不保證更少缺頁。\n\n選項判讀：\n「貝拉迪異常 (Belady's Anomaly)」：FIFO 只看頁面進入記憶體的先後，不看未來需求或最近是否使用。\n「需要硬體支持」：FIFO 可用簡單佇列實作，因此「實作複雜」不是此題的重點；需要特殊使用歷史硬體或一概宣稱速度很慢，也不能描述這個特有異常。\n「速度太慢」：FIFO 可用簡單佇列實作，因此「實作複雜」不是此題的重點；需要特殊使用歷史硬體或一概宣稱速度很慢，也不能描述這個特有異常。\n「實作複雜」：FIFO 可用簡單佇列實作，因此「實作複雜」不是此題的重點；需要特殊使用歷史硬體或一概宣稱速度很慢，也不能描述這個特有異常。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 26,
+      "sourceId": "2169",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "多選題",
+        "stem": "下列關於工作集 (Working-Set) 的敘述哪些正確？",
+        "options": [
+          "是程序最近使用的頁面集合",
+          "隨時間動態變化",
+          "用於防止抖動",
+          "大小是固定的"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：工作集是某程序最近一段引用視窗使用過的頁面集合。隨程式進入不同階段，使用頁面會改變，所以集合及大小也會變動。\n\n解題步驟：最近使用、動態變化、用來控制抖動三項相互呼應。若總工作集太大，可減少同時活動程序或調整配置。\n\n選項判讀：\n「是程序最近使用的頁面集合」：集合由最近一段引用視窗中用過的頁面決定。\n「隨時間動態變化」：程序進入不同階段後，引用模式與工作集成員會隨之改變。\n「用於防止抖動」：估計足夠的駐留需求，避免近期要用的頁面反覆換入換出。\n「大小是固定的」：大小固定違反工作集隨引用模式與視窗內容變化的特性；固定的是選定的視窗參數，不是頁面集合大小。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 27,
+      "sourceId": "2170",
+      "existingId": null,
+      "question": {
+        "category": "寫入時複製",
+        "type": "多選題",
+        "stem": "Which are true about Copy-on-Write?",
+        "options": [
+          "Shared pages marked read-only",
+          "Copy on modification",
+          "Saves memory",
+          "Windows only"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：寫入時複製先讓多個程序共享相同實體頁，並以唯讀等保護方式攔截寫入。某程序真的修改時，才建立私人副本並更新其映射。\n\n解題步驟：共享時唯讀、修改時複製、減少不必要記憶體複製是同一機制的三個面向；不是一開始就替每個程序複製所有頁。\n\n選項判讀：\n「Shared pages marked read-only」：先限制寫入，以便修改時攔截並建立私人副本。\n「Copy on modification」：真的要修改時才複製，讓其他程序仍保有原頁內容。\n「Saves memory」：沒有修改的共享頁不用先複製多份，可減少 RAM 與複製成本。\n「Windows only」：這個機制不是 Windows 專屬，許多 Unix 類系統也使用。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 28,
+      "sourceId": "2171",
+      "existingId": null,
+      "question": {
+        "category": "寫入時複製",
+        "type": "單選題",
+        "stem": "「寫入時複製」(Copy-on-Write) 通常用於哪種系統調用？",
+        "options": [
+          "fork()",
+          "exit()",
+          "wait()",
+          "exec()"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：fork() 產生子程序時，父子起初常有相同的位址空間內容。寫入時複製可讓兩者先共用頁面，等其中一方修改才真的複製，省下大量立即複製成本。\n\n解題步驟：找出「產生子程序、暫時沿用內容」的系統呼叫，因此選 fork()。\n\n選項判讀：\n「fork()」：fork() 產生子程序時，父子起初常有相同的位址空間內容。\n「exit()」：exit() 結束程序，wait() 等待子程序，exec() 替換執行映像；它們不是此題建立父子相同初始內容的主要情境。\n「wait()」：exit() 結束程序，wait() 等待子程序，exec() 替換執行映像；它們不是此題建立父子相同初始內容的主要情境。\n「exec()」：exit() 結束程序，wait() 等待子程序，exec() 替換執行映像；它們不是此題建立父子相同初始內容的主要情境。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 29,
+      "sourceId": "2172",
+      "existingId": null,
+      "question": {
+        "category": "記憶體映射檔案",
+        "type": "單選題",
+        "stem": "哪種分頁方法將文件與程序位址空間關聯？",
+        "options": [
+          "記憶體映射文件 (Memory-mapped files)",
+          "虛擬分頁",
+          "二進位分頁",
+          "需求分頁"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：記憶體映射檔案把檔案某個區段映射進程序虛擬位址空間。程序可透過讀寫該範圍位址來存取檔案內容，而不是每次都直接呼叫 read() 或 write()。\n\n解題步驟：問題強調「檔案與程序位址空間關聯」，因此選 Memory-mapped files／記憶體映射文件。\n\n選項判讀：\n「記憶體映射文件 (Memory-mapped files)」：記憶體映射檔案把檔案某個區段映射進程序虛擬位址空間。\n「虛擬分頁」：Demand paging 是頁面何時載入的機制，也能用於映射檔案，但不是此映射介面的名稱；虛擬分頁與二進位分頁也未表達檔案映射關係。\n「二進位分頁」：Demand paging 是頁面何時載入的機制，也能用於映射檔案，但不是此映射介面的名稱；虛擬分頁與二進位分頁也未表達檔案映射關係。\n「需求分頁」：Demand paging 是頁面何時載入的機制，也能用於映射檔案，但不是此映射介面的名稱；虛擬分頁與二進位分頁也未表達檔案映射關係。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 30,
+      "sourceId": "2173",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-12",
+      "question": {
+        "category": "抖動與工作集",
+        "type": "填空題",
+        "stem": "當系統花費在分頁上的時間多於執行的時間時，這種現象稱為[__1__]。(請用小寫英文回答)",
+        "options": [],
+        "answer": "thrashing",
+        "explanation": "核心觀念：Thrashing 是程序或系統把大部分時間花在反覆分頁，而不是有效執行指令。常因工作集容不下，剛換出的頁又立刻需要讀回。\n\n解題步驟：題幹已描述 paging 多於 executing，直接填小寫 thrashing。改善要處理記憶體壓力或活動程序數，不只是再提高 CPU 速度。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 31,
+      "sourceId": "2174",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "填空題",
+        "stem": "[__1__] page replacement algorithm replaces the page that has not been used for the longest period of time. (Please answer using English abbreviations in uppercase.)",
+        "options": [],
+        "answer": "LRU",
+        "explanation": "核心觀念：LRU 是 Least Recently Used，選出過去最長時間沒有被使用的駐留頁。每次使用頁面都會改變其新舊順序，與只記載入順序的 FIFO 不同。\n\n解題步驟：題目強調過去最近的使用時間，填大寫 LRU；不要與看未來的 Optimal 或看總次數的 LFU 混淆。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 32,
+      "sourceId": "2175",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-5",
+      "question": {
+        "category": "核心記憶體分配",
+        "type": "多選題",
+        "stem": "下列哪些屬於核心記憶體分配技術？",
+        "options": [
+          "Slab Allocation",
+          "Buddy System",
+          "LFU",
+          "FIFO"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：Buddy 以頁或較大區塊管理空間；Slab 在取得頁面後，切成同型物件槽位並重用。兩者可分層合作，供核心配置記憶體。\n\n解題步驟：問「核心記憶體分配技術」，選 Buddy System 與 Slab Allocation。\n\n選項判讀：\n「Slab Allocation」：在已配置的頁面上管理同型物件槽位，支援核心物件重用。\n「Buddy System」：以 2 的次方區塊配置、拆分與合併底層空間。\n「LFU」：LFU、FIFO、LRU、堆疊等在這組選項中不是這兩種核心配置器；不要把頁面置換或資料結構名稱混入配置器分類。\n「FIFO」：LFU、FIFO、LRU、堆疊等在這組選項中不是這兩種核心配置器；不要把頁面置換或資料結構名稱混入配置器分類。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 33,
+      "sourceId": "2176",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "多選題",
+        "stem": "哪些是 LRU 的可能實作方式？",
+        "options": [
+          "計數器",
+          "堆疊",
+          "雜湊表",
+          "鏈結串列"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：精確 LRU 常用兩種描述：計數器／時間戳記記下最後使用時間；堆疊則在每次引用時把頁面移到頂部，底部就是最久未使用者。\n\n解題步驟：來源答案按這兩種策略名稱收錄「計數器、堆疊」。它們都要更新每次引用所造成的歷史資訊，成本可能較高。\n\n選項判讀：\n「計數器」：以時間戳記記錄最後一次引用，置換時找時間最舊的頁面。\n「堆疊」：每次引用就把頁面移到頂部，底部保留最久未用者；此堆疊可以由雙向鏈結串列實作。\n「雜湊表」：鏈結串列可以實作 LRU 堆疊，雜湊表也可輔助快速定位節點；它們是底層資料結構，不是與上述策略平行的兩個課程名稱。因此保留本題分類，但不能推論鏈結串列無法實作 LRU。\n「鏈結串列」：鏈結串列可以實作 LRU 堆疊，雜湊表也可輔助快速定位節點；它們是底層資料結構，不是與上述策略平行的兩個課程名稱。因此保留本題分類，但不能推論鏈結串列無法實作 LRU。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 34,
+      "sourceId": "2177",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Buddy",
+        "type": "填空題",
+        "stem": "In Buddy system, if a 256KB block splits, it creates two [__1__] KB blocks.(Please answer in number)",
+        "options": [],
+        "answer": "128",
+        "explanation": "核心觀念：Buddy 每次把一個區塊等分成兩個同大小的伙伴。原塊 256 KB，二等分後各塊是 256÷2=128 KB。\n\n解題步驟：題目問每個子塊大小，不是兩塊總和，所以填 128，不加 KB，因為題幹空格後已有單位。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 35,
+      "sourceId": "2178",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "填空題",
+        "stem": "為了加快位址轉換，硬體使用一種特殊的快速查詢硬體快取稱為 [__1__]。(請用英文簡寫並用大寫回答)",
+        "options": [],
+        "answer": "tlb",
+        "explanation": "核心觀念：TLB 是 Translation Lookaside Buffer，保存最近用過的位址轉換，讓 MMU 省下部分查頁面表的時間。它快取的是映射，不是一般程式資料本身。\n\n解題步驟：來源與既有題庫收錄答案均為 tlb，本題依你的決定保留小寫。題幹同時要求大寫，實際在原系統作答時請注意其大小寫規則，標準縮寫通常寫 TLB。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 36,
+      "sourceId": "2179",
+      "existingId": null,
+      "question": {
+        "category": "Optimal 頁面置換",
+        "type": "單選題",
+        "stem": "哪種演算法置換未來最長時間內不會被使用的頁面？",
+        "options": [
+          "最優 (Optimal)",
+          "LRU",
+          "二次機會",
+          "FIFO"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：Optimal 在必須置換時，選擇未來最久才會再使用的頁面；若某頁不會再用，可優先換出。這讓下一段時間內的必要缺頁盡可能晚發生。\n\n解題步驟：關鍵詞是「未來」。LRU 看過去最久未用，FIFO 看最早載入，LFU 看使用次數，只有 Optimal 使用未來參考資訊。\n\n選項判讀：\n「最優 (Optimal)」：Optimal 在必須置換時，選擇未來最久才會再使用的頁面；若某頁不會再用，可優先換出。\n「LRU」：LRU、FIFO、LFU 與二次機會各看不同歷史資訊，不能用來代替「未來最久不再使用」的定義。\n「二次機會」：LRU、FIFO、LFU 與二次機會各看不同歷史資訊，不能用來代替「未來最久不再使用」的定義。\n「FIFO」：LRU、FIFO、LFU 與二次機會各看不同歷史資訊，不能用來代替「未來最久不再使用」的定義。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 37,
+      "sourceId": "2180",
+      "existingId": null,
+      "question": {
+        "category": "虛擬位址空間",
+        "type": "填空題",
+        "stem": "Virtual memory size is limited by the [__1__] system's addressing.(Please answer in lowercase English)",
+        "options": [],
+        "answer": "computer",
+        "explanation": "核心觀念：虛擬位址空間的可定址範圍受到電腦架構、位址位元數及作業系統配置限制，並不是直接等於安裝的 RAM 容量。\n\n解題步驟：空格後面已有 system，因此填 computer，組成 computer system。若有 b 個有效位址位元，理論上最多區分 2^b 個位址；實作還可能保留部分範圍。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 38,
+      "sourceId": "2181",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Buddy",
+        "type": "多選題",
+        "stem": "Buddy System 的優缺點包括？",
+        "options": [
+          "快速合併相鄰區塊",
+          "內部碎片化",
+          "實作簡單",
+          "外部碎片化嚴重"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：Buddy 的等大伙伴關係容易計算，可快速拆分與合併。配置大小取 2 的次方，若請求 33 KB 卻拿到 64 KB，未使用的 31 KB 就是內部碎片。\n\n解題步驟：依據來源，快速合併、內部碎片、實作相對簡單三項描述了其取捨。相鄰但非對應 buddy 的空塊不能直接合併。\n\n選項判讀：\n「快速合併相鄰區塊」：同大小伙伴關係易計算，兩者都空閒時能合併成較大區塊。\n「內部碎片化」：向上取整為 2 的次方區塊，可能讓區塊內一部分空間未被使用。\n「實作簡單」：以大小分級的空閒串列與規則化二等分，管理邏輯相對直接。\n「外部碎片化嚴重」：此題重點不是一概宣稱嚴重外部碎片。Buddy 仍可能因區塊分散而無法供應大塊，但題目用 2 的次方向上取整主要說明內部碎片。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 39,
+      "sourceId": "2182",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-14",
+      "question": {
+        "category": "抖動與工作集",
+        "type": "單選題",
+        "stem": "What happens when physical memory is insufficient to support the set of active processes?",
+        "options": [
+          "Thrashing",
+          "Process merging",
+          "Automatic shutdown",
+          "Speed up execution"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：若實體記憶體無法支撐同時活動程序的工作集，頻繁換頁可能使執行進度大幅下降，形成 Thrashing／抖動。這題採用的就是典型工作集不足情況。\n\n解題步驟：不是只要 RAM 使用量高就必然抖動；仍須觀察持續高缺頁率與執行受 I/O 拖累。\n\n選項判讀：\n「Thrashing」：若實體記憶體無法支撐同時活動程序的工作集，頻繁換頁可能使執行進度大幅下降，形成 Thrashing／抖動。\n「Process merging」：程序不會因此自動合併，也不是一定自動關機，更不會因為記憶體不足而自然加速執行。\n「Automatic shutdown」：程序不會因此自動合併，也不是一定自動關機，更不會因為記憶體不足而自然加速執行。\n「Speed up execution」：程序不會因此自動合併，也不是一定自動關機，更不會因為記憶體不足而自然加速執行。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 40,
+      "sourceId": "2183",
+      "existingId": null,
+      "question": {
+        "category": "缺頁成本與有效存取時間",
+        "type": "填空題",
+        "stem": "Performance of demand paging depends on [__1__] fault rate.(Please answer in lowercase English)",
+        "options": [],
+        "answer": "page",
+        "explanation": "核心觀念：需求分頁的效能對缺頁率 p 很敏感：EAT=(1-p)×正常存取成本+p×缺頁成本。因為缺頁常包含昂貴 I/O，即使 p 很小，也可能顯著拉高平均時間。\n\n解題步驟：空格後面已有 fault rate／錯誤率，填 page，組成 page fault rate。判讀時要同時注意缺頁頻率與每次缺頁成本。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 41,
+      "sourceId": "2184",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Buddy",
+        "type": "單選題",
+        "stem": "哪種核心分配器會合併相鄰的空閒區塊？",
+        "options": [
+          "Buddy System",
+          "Slab",
+          "FIFO",
+          "堆疊"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：Buddy 以 2 的次方大小管理區塊。大塊可二等分成兩個 buddy；釋放後，若相同大小的對應 buddy 也空閒，就可遞迴合併回較大塊。\n\n解題步驟：題目問合併空閒區塊的核心配置器，選 Buddy System。不是任意兩個相鄰空塊都能合併，還須符合大小與對應伙伴條件。\n\n選項判讀：\n「Buddy System」：Buddy 以 2 的次方大小管理區塊。\n「Slab」：Slab 主要管理同型物件快取；stack 依堆疊式生命週期配置；FIFO 是先進先出順序，與 buddy 分割／合併機制不同。\n「FIFO」：Slab 主要管理同型物件快取；stack 依堆疊式生命週期配置；FIFO 是先進先出順序，與 buddy 分割／合併機制不同。\n「堆疊」：Slab 主要管理同型物件快取；stack 依堆疊式生命週期配置；FIFO 是先進先出順序，與 buddy 分割／合併機制不同。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 42,
+      "sourceId": "2185",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "單選題",
+        "stem": "What is demand paging?",
+        "options": [
+          "Load pages only when needed",
+          "Load all pages at once",
+          "Load in fixed order",
+          "Load randomly"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：需求分頁是在程序真正引用某頁面時，才讓所需頁面駐留；若合法頁面尚未在 RAM，系統處理缺頁後繼續執行。\n\n解題步驟：關鍵是 only when needed／需要時才載入。它與程序啟動前預先載入的預分頁不同。\n\n選項判讀：\n「Load pages only when needed」：需求分頁是在程序真正引用某頁面時，才讓所需頁面駐留；若合法頁面尚未在 RAM，系統處理缺頁後繼續執行。\n「Load all pages at once」：一次載入全部頁面違反按需載入；固定順序或隨機順序也沒有表達依實際引用觸發的條件。\n「Load in fixed order」：一次載入全部頁面違反按需載入；固定順序或隨機順序也沒有表達依實際引用觸發的條件。\n「Load randomly」：一次載入全部頁面違反按需載入；固定順序或隨機順序也沒有表達依實際引用觸發的條件。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 43,
+      "sourceId": "2186",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "單選題",
+        "stem": "If a system supports TLB, what is affected?",
+        "options": [
+          "Speed up translation",
+          "Increase disk capacity",
+          "Increase page faults",
+          "Reduce registers"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：TLB 保存最近使用的虛擬頁到實體框架轉換。命中時可直接取得映射，減少逐級查頁面表的成本，因此能加快位址轉換。\n\n解題步驟：題目問支持 TLB 直接影響什麼，選轉換速度。命中率與 TLB 覆蓋範圍會影響實際效益。\n\n選項判讀：\n「Speed up translation」：TLB 保存最近使用的虛擬頁到實體框架轉換。\n「Increase disk capacity」：磁碟容量、CPU 核心數或增加暫存器數量都不是 TLB 提供的直接改變；也不能說它會直接降低所有 page fault。\n「Increase page faults」：磁碟容量、CPU 核心數或增加暫存器數量都不是 TLB 提供的直接改變；也不能說它會直接降低所有 page fault。\n「Reduce registers」：磁碟容量、CPU 核心數或增加暫存器數量都不是 TLB 提供的直接改變；也不能說它會直接降低所有 page fault。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 44,
+      "sourceId": "2187",
+      "existingId": null,
+      "question": {
+        "category": "缺頁處理流程",
+        "type": "多選題",
+        "stem": "Common causes of page faults?",
+        "options": [
+          "Page not in RAM",
+          "Invalid access",
+          "Page swapped out",
+          "CPU overheat"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：頁面尚未載入或先前被換出，都會使引用無法直接由 RAM 完成。非法位址或不允許的存取也可能觸發同類硬體例外，但後續處理不同。\n\n解題步驟：先分成「合法但不駐留」與「非法存取」兩類。前者可載入再重啟，後者通常要拒絕或終止，不是每次 fault 都去讀磁碟。\n\n選項判讀：\n「Page not in RAM」：合法頁目前不在 RAM，無法直接完成此次引用，因此需要缺頁處理。\n「Invalid access」：非法存取可能引發頁面相關例外，但通常要拒絕存取，不能只讀頁後繼續。\n「Page swapped out」：先前被換出的頁面再次被使用時，必須重新建立駐留內容。\n「CPU overheat」：CPU 過熱是硬體狀況，並不是頁面表翻譯中所判斷的缺頁原因。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 45,
+      "sourceId": "2188",
+      "existingId": null,
+      "question": {
+        "category": "缺頁處理流程",
+        "type": "多選題",
+        "stem": "處理「頁面錯誤」的步驟包括哪些？",
+        "options": [
+          "尋找空閒框架",
+          "檢查內部表格",
+          "將頁面讀入框架",
+          "更新頁面表"
+        ],
+        "answer": "A、B、C、D",
+        "explanation": "核心觀念：缺頁後先檢查內部表格與位址合法性；合法時找空閒頁框，必要時置換，讀入頁面，再更新頁面表並重啟原指令。\n\n解題步驟：四項都屬於這條處理路徑。操作順序是先確認能否存取，再配置與讀入，不能在尚未完成讀入時就把表項標成可用。\n\n選項判讀：\n「尋找空閒框架」：載入之前必須有可用的實體頁框；沒有空框時需先安排置換。\n「檢查內部表格」：先查位址是否合法，以及頁面資料在哪裡，避免替非法存取載入資料。\n「將頁面讀入框架」：把合法頁面的資料從後備儲存讀到配置好的頁框。\n「更新頁面表」：讀入完成後更新映射及狀態，讓重新執行的指令能找到頁面。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 46,
+      "sourceId": "2189",
+      "existingId": null,
+      "question": {
+        "category": "預分頁與效能調整",
+        "type": "填空題",
+        "stem": "[__1__] 分頁是指在進程啟動前先預載入可能需要的頁面。(請用小寫英文回答)",
+        "options": [],
+        "answer": "prepaging",
+        "explanation": "核心觀念：Prepaging 指先載入預期會使用的頁面，與第一次真正引用才載入的 demand paging 相對。命中預測可以減少之後初始缺頁；預測錯誤則會浪費資源。\n\n解題步驟：空格問這個提前載入機制，填小寫 prepaging，不要重複把後面的 paging／分頁再填一次。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 47,
+      "sourceId": "2190",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "單選題",
+        "stem": "哪種頁面置換演算法追蹤頁面被使用的計數？",
+        "options": [
+          "LFU (Least Frequently Used)",
+          "LRU",
+          "二次機會",
+          "FIFO"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：LFU 是 Least Frequently Used，記錄頁面參照次數，置換計數較少的頁。它看頻率，不是只看最後一次使用的時間。\n\n解題步驟：看到「使用計數／count of page references」，這組選項中應選 LFU。\n\n選項判讀：\n「LFU (Least Frequently Used)」：LFU 是 Least Frequently Used，記錄頁面參照次數，置換計數較少的頁。\n「LRU」：FIFO 看載入先後，LRU 看最後使用時間，Optimal 看未來下一次使用；它們與引用次數的判斷不同。\n「二次機會」：FIFO 看載入先後，LRU 看最後使用時間，Optimal 看未來下一次使用；它們與引用次數的判斷不同。\n「FIFO」：FIFO 看載入先後，LRU 看最後使用時間，Optimal 看未來下一次使用；它們與引用次數的判斷不同。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 48,
+      "sourceId": "2191",
+      "existingId": null,
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "單選題",
+        "stem": "哪種技術允許執行不完全在記憶體中的程序？",
+        "options": [
+          "虛擬記憶體",
+          "分段",
+          "快取",
+          "暫存器"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：虛擬記憶體把程序看到的邏輯位址空間與實際 RAM 分開。程序執行時只須讓目前要用的部分駐留，其他合法頁面可在需要時載入。\n\n解題步驟：看到「程序不必全部在記憶體中也能執行」，應選虛擬記憶體這個完整機制。\n\n選項判讀：\n「虛擬記憶體」：虛擬記憶體把程序看到的邏輯位址空間與實際 RAM 分開。\n「分段」：暫存器是小型處理器儲存空間；快取是加速存取的副本；分段只是位址空間的組織方式，單說分段不能保證按需載入。\n「快取」：暫存器是小型處理器儲存空間；快取是加速存取的副本；分段只是位址空間的組織方式，單說分段不能保證按需載入。\n「暫存器」：暫存器是小型處理器儲存空間；快取是加速存取的副本；分段只是位址空間的組織方式，單說分段不能保證按需載入。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 49,
+      "sourceId": "2192",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Slab",
+        "type": "多選題",
+        "stem": "Slab 分配器的優點有哪些？",
+        "options": [
+          "快速分配物件",
+          "初始化只需一次",
+          "僅適用於用戶態",
+          "無碎片化問題"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：Slab 為常用的同型核心物件維護快取與空閒槽位。重用已建立或已初始化的物件，可減少反覆取得空間、建立及銷毀物件的成本。\n\n解題步驟：一次初始化後重用、快速分配物件是這題的重點；物件的邏輯內容或安全敏感欄位仍可能需要在重用時重設。\n\n選項判讀：\n「快速分配物件」：由物件快取中的空閒槽位直接提供同型物件，減少反覆向底層取頁。\n「初始化只需一次」：重用已初始化的物件可減少反覆建構的成本；有些欄位在重用時仍必須重設。\n「僅適用於用戶態」：完全沒有碎片是過強說法，槽位與頁面仍有配置開銷；Slab 也不是只適用於用戶態，典型用途正是核心。\n「無碎片化問題」：完全沒有碎片是過強說法，槽位與頁面仍有配置開銷；Slab 也不是只適用於用戶態，典型用途正是核心。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 50,
+      "sourceId": "2193",
+      "existingId": null,
+      "question": {
+        "category": "記憶體映射檔案",
+        "type": "填空題",
+        "stem": "記憶體映射文件的 I/O 是透過 [__1__] 來處理的，而不是 read() 系統調用。(請用小寫英文回答字母間留一個空白)",
+        "options": [],
+        "answer": "demand paging",
+        "explanation": "核心觀念：映射檔案的頁面可在第一次實際引用時，經由缺頁機制由檔案載入。這是以 demand paging 支援映射區的按需 I/O。\n\n解題步驟：題目問的是映射之後的頁面載入機制，填 demand paging，全小寫並留一個空白。建立映射本身仍需系統介面，不代表整個功能完全不用系統呼叫。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 51,
+      "sourceId": "2194",
+      "existingId": null,
+      "question": {
+        "category": "預分頁與效能調整",
+        "type": "多選題",
+        "stem": "減少頁面錯誤率的方法有哪些？",
+        "options": [
+          "增加程序的局部性",
+          "增加框架數量",
+          "選擇更好的置換演算法",
+          "關閉虛擬記憶體"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：更符合程序局部性的配置、足夠頁框及適當置換策略，都可能減少合法引用找不到駐留頁的次數。比較策略時須在相同參考序列與配置條件下評估。\n\n解題步驟：選改善局部性、增加頁框與較好的置換策略。更多頁框對某些非堆疊策略如 FIFO 不保證單調減少缺頁，因此這裡說的是一般改善方向。\n\n選項判讀：\n「增加程序的局部性」：讓短期引用集中在較小頁面集合，較容易由既有頁框容納。\n「增加框架數量」：通常能多保留需要的頁面；但 FIFO 等策略存在 Belady 異常，並非無條件保證。\n「選擇更好的置換演算法」：在相同輸入與配置下，更適合參考模式的犧牲頁選擇可減少後續缺頁。\n「關閉虛擬記憶體」：增加缺頁率正好與目標相反；減少暫存器或增加磁碟容量都沒有直接增加所需頁面的駐留能力；關閉虛擬記憶體也不是一般缺頁控制策略。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 52,
+      "sourceId": "2195",
+      "existingId": null,
+      "question": {
+        "category": "虛擬位址空間",
+        "type": "單選題",
+        "stem": "How does virtual address space typically grow?",
+        "options": [
+          "Down (stack) and up (heap)",
+          "Down only",
+          "Up only",
+          "Mid outwards"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：典型程序位址配置把 heap 放在較低位址、向高位址成長，把 stack 放在較高位址、向低位址成長，中間可保留尚未配置的空間。\n\n解題步驟：這題採典型教材配置：堆疊向下、堆向上。這不是所有硬體或執行環境必須遵守的唯一布局。\n\n選項判讀：\n「Down (stack) and up (heap)」：典型程序位址配置把 heap 放在較低位址、向高位址成長，把 stack 放在較高位址、向低位址成長，中間可保留尚未配置的空間。\n「Down only」：僅向上或僅向下漏掉另一個區域；由中間向兩端也不是此典型布局。\n「Up only」：僅向上或僅向下漏掉另一個區域；由中間向兩端也不是此典型布局。\n「Mid outwards」：僅向上或僅向下漏掉另一個區域；由中間向兩端也不是此典型布局。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 53,
+      "sourceId": "2196",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "填空題",
+        "stem": "虛擬位址到物理位址的轉換是由硬體中的 [__1__] 負責。(請用英文簡寫並用大寫回答)",
+        "options": [],
+        "answer": "MMU",
+        "explanation": "核心觀念：虛擬位址轉為實體位址由 MMU 配合頁面表執行。若可由 TLB 命中映射，便能省去部分查表成本。\n\n解題步驟：題目要求英文大寫縮寫，填 MMU，不要填負責快取映射的 TLB，因為問的是位址轉換的管理單元。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 54,
+      "sourceId": "2197",
+      "existingId": null,
+      "question": {
+        "category": "預分頁與效能調整",
+        "type": "多選題",
+        "stem": "Side effects of prepaging?",
+        "options": [
+          "Waste RAM",
+          "Waste I/O",
+          "Damage disk",
+          "Shorten startup"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：預分頁若載入最終沒有使用的頁面，會先消耗記憶體框架，也會增加沒有必要的 I/O。節省未來缺頁的好處要與這兩種成本一起評估。\n\n解題步驟：題目問副作用，選浪費 RAM 和浪費 I/O；要不要預分頁取決於預測是否準確及可用資源。\n\n選項判讀：\n「Waste RAM」：預載但未用的頁面占住頁框，排擠其他真正需要的頁面。\n「Waste I/O」：預先讀入後卻沒被使用，這次讀取就是未帶來好處的 I/O。\n「Damage disk」：不會因為正常預讀就損壞磁碟；縮短啟動時間可能是某些情境的好處，也不屬這題所問的資源浪費副作用。\n「Shorten startup」：不會因為正常預讀就損壞磁碟；縮短啟動時間可能是某些情境的好處，也不屬這題所問的資源浪費副作用。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 55,
+      "sourceId": "2198",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "填空題",
+        "stem": "TLB [__1__] is entries times page size.(Please answer in lowercase English)",
+        "options": [],
+        "answer": "reach",
+        "explanation": "核心觀念：在相同頁面大小模型中，TLB reach=TLB entries×page size，表示 TLB 可以同時涵蓋多少位址空間的映射。\n\n解題步驟：題幹已給 entries times page size，空格填 reach。例如 128 項×4 KB=512 KB；混用不同頁面大小時則要加總各項覆蓋量。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 56,
+      "sourceId": "2199",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "填空題",
+        "stem": "在需求分頁中，硬體會檢查 [__1__] 位元來判斷頁面是否在記憶體中。(請用小寫英文回答，單字間留 -)",
+        "options": [],
+        "answer": "valid-invalid",
+        "explanation": "核心觀念：需求分頁會利用頁面表中的狀態位元辨認頁面是否可直接存取。此題使用 valid-invalid 這個課程名稱，讓核心在狀態不允許時接手判斷與載入。\n\n解題步驟：空格後已有 bit／位元，填 valid-invalid；依題目要求用小寫並以連字號連接。不同架構可能把 present 與合法性或保護資訊分開編碼。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 57,
+      "sourceId": "2200",
+      "existingId": null,
+      "question": {
+        "category": "虛擬位址空間",
+        "type": "單選題",
+        "stem": "什麼情況下會出現「稀疏」(Sparse) 位址空間？",
+        "options": [
+          "包含大量未使用的孔洞",
+          "記憶體全滿",
+          "物理記憶體極大",
+          "只有一個頁面"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：稀疏位址空間是可定址範圍內有許多未使用的孔洞，例如 heap 與 stack 中間的大段範圍。沒有使用的位址不必真的配置 RAM。\n\n解題步驟：先找「位址範圍中大量未使用的空洞」，而不是看機器裝了多少實體記憶體。\n\n選項判讀：\n「包含大量未使用的孔洞」：稀疏位址空間是可定址範圍內有許多未使用的孔洞，例如 heap 與 stack 中間的大段範圍。\n「記憶體全滿」：RAM 全滿或特別大描述實體容量與使用量；只有一頁描述頁數，都不能定義位址空間是否稀疏。\n「物理記憶體極大」：RAM 全滿或特別大描述實體容量與使用量；只有一頁描述頁數，都不能定義位址空間是否稀疏。\n「只有一個頁面」：RAM 全滿或特別大描述實體容量與使用量；只有一頁描述頁數，都不能定義位址空間是否稀疏。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 58,
+      "sourceId": "2201",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-22",
+      "question": {
+        "category": "缺頁成本與有效存取時間",
+        "type": "單選題",
+        "stem": "What mainly affects page-fault latency?",
+        "options": [
+          "Disk access time",
+          "RAM bandwidth",
+          "CPU clock",
+          "Bus width"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：需要由後備儲存讀頁的重大缺頁，通常包含儲存裝置 I/O 延遲，遠大於處理器運算或 RAM 存取時間，因此磁碟／儲存裝置存取是這題的主要因素。\n\n解題步驟：先確認問的是 page-fault latency，不是單次 CPU 或 RAM 速度。若頁面已在快取，或是零頁配置等輕量缺頁，成本組成則可能不同。\n\n選項判讀：\n「Disk access time」：需要由後備儲存讀頁的重大缺頁，通常包含儲存裝置 I/O 延遲，遠大於處理器運算或 RAM 存取時間，因此磁碟／儲存裝置存取是這題的主要因素。\n「RAM bandwidth」：RAM 頻寬、CPU 時脈及匯流排寬度可能影響部分步驟，但不是此磁碟讀頁模型中的主要延遲來源。\n「CPU clock」：RAM 頻寬、CPU 時脈及匯流排寬度可能影響部分步驟，但不是此磁碟讀頁模型中的主要延遲來源。\n「Bus width」：RAM 頻寬、CPU 時脈及匯流排寬度可能影響部分步驟，但不是此磁碟讀頁模型中的主要延遲來源。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 59,
+      "sourceId": "2202",
+      "existingId": null,
+      "question": {
+        "category": "頁面置換基本觀念",
+        "type": "填空題",
+        "stem": "When no free frames are available, [__1__] must be performed.(Please answer in lowercase English, leaving a space between each word)",
+        "options": [],
+        "answer": "page replacement",
+        "explanation": "核心觀念：合法頁面需要載入但沒有空閒頁框時，核心通常要選出可被取代的駐留頁，必要時寫回，再把頁框交給新頁面。這就是 page replacement。\n\n解題步驟：題目給出「no free frames」，應找釋出既有頁框的置換動作。依要求填小寫 page replacement，中間留一個空白。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 60,
+      "sourceId": "2203",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-8",
+      "question": {
+        "category": "抖動與工作集",
+        "type": "填空題",
+        "stem": "[__1__] 模型基於局部性假設，定義了一個程序在特定時間內需要的頁面集合。(請用英文小寫回答，單字間留 -)",
+        "options": [],
+        "answer": "working-set",
+        "explanation": "核心觀念：工作集模型依一段最近的引用視窗，收集程序實際使用過的頁面集合，用它估計目前要駐留多少頁，降低工作集不足造成的抖動。\n\n解題步驟：空格後已有 model／模型，依題目格式填 working-set，兩字用連字號；不要與 Windows 實際駐留頁集合的用語完全混為一談。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 61,
+      "sourceId": "2204",
+      "existingId": null,
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "多選題",
+        "stem": "Which are benefits of virtual memory?",
+        "options": [
+          "Increased CPU utilization",
+          "Programs not constrained by RAM",
+          "More programs can run",
+          "Less I/O needed"
+        ],
+        "answer": "A、B、C、D",
+        "explanation": "核心觀念：按需載入省下未使用部分的讀取與駐留空間。單一程序可使用大於可分配 RAM 的位址空間，系統也可容納較多程序，藉由切換提高 CPU 利用率。\n\n解題步驟：逐項用「省下沒用到的載入」與「更多程序可共存」兩個原因核對。這些是可能的好處，不是任何工作負載都保證更快；若缺頁過多反而可能抖動。\n\n選項判讀：\n「Increased CPU utilization」：當一個程序等待 I/O，其他駐留程序可使用 CPU，因而有機會提高利用率。\n「Programs not constrained by RAM」：程序的虛擬位址範圍可大於實際分配的 RAM，但仍受架構與系統資源限制。\n「More programs can run」：每個程序只保留部分頁面，RAM 可容納較多活動程序。\n「Less I/O needed」：未使用的程式部分不用預先全部讀入，可減少不必要的初始載入。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 62,
+      "sourceId": "2205",
+      "existingId": null,
+      "question": {
+        "category": "頁面置換基本觀念",
+        "type": "多選題",
+        "stem": "Which are page replacement algorithms?",
+        "options": [
+          "Optimal",
+          "FIFO",
+          "LRU",
+          "SJF"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：頁面置換策略負責決定哪一頁先離開 RAM。FIFO 依載入先後，LRU 依最近使用時間，Optimal 依未來下一次使用時間，各自採不同選擇依據。\n\n解題步驟：逐項找真正決定被換出頁面的策略；這組來源答案列 FIFO、LRU、Optimal。\n\n選項判讀：\n「Optimal」：以未來最久才會再次使用的頁面作為候選，是理想最少缺頁基準。\n「FIFO」：以最早進入記憶體的頁面作為置換候選。\n「LRU」：以過去最久未被使用的頁面作為候選。\n「SJF」：SJF 是 CPU 排程策略，不是頁面置換。若選項出現 Second-chance／二次機會，它其實也是近似 LRU 的頁面置換策略；本題來源答案未列入，不能因此說它不是置換演算法。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 63,
+      "sourceId": "2206",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-21",
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "填空題",
+        "stem": "The [__1__] bit in page replacement reduces unnecessary disk writes.(Please answer in lowercase English)",
+        "options": [],
+        "answer": "modify",
+        "explanation": "核心觀念：modify bit／dirty bit 記錄頁面自載入或最近同步後是否被寫入。乾淨頁仍與後備副本相同，換出時通常不必再寫回，寫髒頁則可能需要寫回保存變更。\n\n解題步驟：空格後已有 bit／位元，填小寫 modify。判讀時要把是否修改與是否駐留、是否近期被參照分開。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 65,
+      "sourceId": "2208",
+      "existingId": null,
+      "question": {
+        "category": "缺頁處理流程",
+        "type": "單選題",
+        "stem": "當一個程序引用尚未加載到物理記憶體的頁面時，會發生什麼？",
+        "options": [
+          "頁面錯誤 (Page Fault)",
+          "核心恐慌",
+          "分段錯誤",
+          "系統當機"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：程序引用合法但尚未駐留的頁面時，硬體會產生 page fault，由核心判斷原因並處理。若是合法的非駐留頁，載入完成後可重啟原指令。\n\n解題步驟：看到「引用的頁面目前不在實體記憶體」，應辨認為頁面錯誤。若位址非法，則必須拒絕存取，不能靠載入頁面修復。\n\n選項判讀：\n「頁面錯誤 (Page Fault)」：程序引用合法但尚未駐留的頁面時，硬體會產生 page fault，由核心判斷原因並處理。\n「核心恐慌」：核心恐慌與系統當機不是正常缺頁處理的必然結果；分段錯誤常用於非法存取的回報，不能代替合法非駐留頁的 page fault。\n「分段錯誤」：核心恐慌與系統當機不是正常缺頁處理的必然結果；分段錯誤常用於非法存取的回報，不能代替合法非駐留頁的 page fault。\n「系統當機」：核心恐慌與系統當機不是正常缺頁處理的必然結果；分段錯誤常用於非法存取的回報，不能代替合法非駐留頁的 page fault。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 66,
+      "sourceId": "2209",
+      "existingId": null,
+      "question": {
+        "category": "預分頁與效能調整",
+        "type": "填空題",
+        "stem": "[__1__] refers to preloading pages before process start.(Please answer in lowercase English)",
+        "options": [],
+        "answer": "prepaging",
+        "explanation": "核心觀念：Prepaging 指先載入預期會使用的頁面，與第一次真正引用才載入的 demand paging 相對。命中預測可以減少之後初始缺頁；預測錯誤則會浪費資源。\n\n解題步驟：空格問這個提前載入機制，填小寫 prepaging，不要重複把後面的 paging／分頁再填一次。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 67,
+      "sourceId": "2210",
+      "existingId": null,
+      "question": {
+        "category": "FIFO 與 Belady 異常",
+        "type": "單選題",
+        "stem": "What is the main disadvantage of the FIFO page-replacement algorithm?",
+        "options": [
+          "Belady's Anomaly",
+          "Too slow",
+          "Complex implementation",
+          "Requires hardware support"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：FIFO 只看頁面進入記憶體的先後，不看未來需求或最近是否使用。它可能出現增加頁框，缺頁次數反而增加的 Belady 異常。\n\n解題步驟：例如參考序列 1,2,3,4,1,2,5,1,2,3,4,5，FIFO 用 3 個框會缺頁 9 次，用 4 個框會缺頁 10 次，說明更多頁框不保證更少缺頁。\n\n選項判讀：\n「Belady's Anomaly」：FIFO 只看頁面進入記憶體的先後，不看未來需求或最近是否使用。\n「Too slow」：FIFO 可用簡單佇列實作，因此「實作複雜」不是此題的重點；需要特殊使用歷史硬體或一概宣稱速度很慢，也不能描述這個特有異常。\n「Complex implementation」：FIFO 可用簡單佇列實作，因此「實作複雜」不是此題的重點；需要特殊使用歷史硬體或一概宣稱速度很慢，也不能描述這個特有異常。\n「Requires hardware support」：FIFO 可用簡單佇列實作，因此「實作複雜」不是此題的重點；需要特殊使用歷史硬體或一概宣稱速度很慢，也不能描述這個特有異常。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 68,
+      "sourceId": "2211",
+      "existingId": null,
+      "question": {
+        "category": "Optimal 頁面置換",
+        "type": "單選題",
+        "stem": "Which algorithm replaces the page that will not be used for the longest period of time in the future?",
+        "options": [
+          "Optimal",
+          "Second-chance",
+          "LRU",
+          "FIFO"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：Optimal 在必須置換時，選擇未來最久才會再使用的頁面；若某頁不會再用，可優先換出。這讓下一段時間內的必要缺頁盡可能晚發生。\n\n解題步驟：關鍵詞是「未來」。LRU 看過去最久未用，FIFO 看最早載入，LFU 看使用次數，只有 Optimal 使用未來參考資訊。\n\n選項判讀：\n「Optimal」：Optimal 在必須置換時，選擇未來最久才會再使用的頁面；若某頁不會再用，可優先換出。\n「Second-chance」：LRU、FIFO、LFU 與二次機會各看不同歷史資訊，不能用來代替「未來最久不再使用」的定義。\n「LRU」：LRU、FIFO、LFU 與二次機會各看不同歷史資訊，不能用來代替「未來最久不再使用」的定義。\n「FIFO」：LRU、FIFO、LFU 與二次機會各看不同歷史資訊，不能用來代替「未來最久不再使用」的定義。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 69,
+      "sourceId": "2212",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "多選題",
+        "stem": "TLB Reach 的定義包含哪些要素？",
+        "options": [
+          "頁面大小",
+          "TLB 條目數量",
+          "磁碟速度",
+          "CPU 核心數"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：TLB reach 是所有有效 TLB 項目合計能涵蓋的記憶體範圍。在每項對應相同頁面大小的簡化模型中，reach=項目數×頁面大小。\n\n解題步驟：因此應選 TLB 項目數與頁面大小。例如 64 項、每頁 4 KB，覆蓋範圍是 64×4=256 KB；這是位址涵蓋量，不是資料快取大小。\n\n選項判讀：\n「頁面大小」：每個項目代表一頁，頁越大，每項可涵蓋的位址範圍越大。\n「TLB 條目數量」：項目越多，可同時保存越多頁面的映射；與頁面大小相乘得到 reach。\n「磁碟速度」：磁碟速度與 CPU 核心數不在這個乘法定義裡；它們可能影響別的效能因素，但不決定這個覆蓋容量。\n「CPU 核心數」：磁碟速度與 CPU 核心數不在這個乘法定義裡；它們可能影響別的效能因素，但不決定這個覆蓋容量。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 70,
+      "sourceId": "2213",
+      "existingId": null,
+      "question": {
+        "category": "Optimal 頁面置換",
+        "type": "填空題",
+        "stem": "[__1__] 置換演算法通常作為比較的基準，因為它能產生最低的分頁錯誤率。(請用小寫英文回答)",
+        "options": [],
+        "answer": "optimal",
+        "explanation": "核心觀念：Optimal 對已知參考序列可產生最少缺頁次數，常作為其他演算法的比較基準；一般線上執行時無法精確預知所有未來引用。\n\n解題步驟：空格問提供最低缺頁率比較基準的策略，填小寫 optimal。它是理想基準，不代表作業系統總能直接實作完全相同的預知行為。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 71,
+      "sourceId": "2214",
+      "existingId": null,
+      "question": {
+        "category": "缺頁成本與有效存取時間",
+        "type": "單選題",
+        "stem": "頁面錯誤延遲 (Page-fault latency) 主要受什麼影響？",
+        "options": [
+          "磁碟訪問時間",
+          "RAM 頻寬",
+          "CPU 時脈",
+          "匯流排寬度"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：需要由後備儲存讀頁的重大缺頁，通常包含儲存裝置 I/O 延遲，遠大於處理器運算或 RAM 存取時間，因此磁碟／儲存裝置存取是這題的主要因素。\n\n解題步驟：先確認問的是 page-fault latency，不是單次 CPU 或 RAM 速度。若頁面已在快取，或是零頁配置等輕量缺頁，成本組成則可能不同。\n\n選項判讀：\n「磁碟訪問時間」：需要由後備儲存讀頁的重大缺頁，通常包含儲存裝置 I/O 延遲，遠大於處理器運算或 RAM 存取時間，因此磁碟／儲存裝置存取是這題的主要因素。\n「RAM 頻寬」：RAM 頻寬、CPU 時脈及匯流排寬度可能影響部分步驟，但不是此磁碟讀頁模型中的主要延遲來源。\n「CPU 時脈」：RAM 頻寬、CPU 時脈及匯流排寬度可能影響部分步驟，但不是此磁碟讀頁模型中的主要延遲來源。\n「匯流排寬度」：RAM 頻寬、CPU 時脈及匯流排寬度可能影響部分步驟，但不是此磁碟讀頁模型中的主要延遲來源。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 72,
+      "sourceId": "2215",
+      "existingId": null,
+      "question": {
+        "category": "缺頁成本與有效存取時間",
+        "type": "多選題",
+        "stem": "分頁錯誤處理中，哪些時間屬於有效存取時間 (EAT) 的一部分？",
+        "options": [
+          "重新啟動指令的時間",
+          "服務頁面錯誤的時間",
+          "讀入頁面的時間",
+          "CPU 暫存器訪問時間"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：有缺頁時，存取成本除了正常記憶體存取，還可能包含陷入核心、處理缺頁、讀入頁面與重啟指令的成本。磁碟 I/O 往往使缺頁代價遠高於單次 RAM 存取。\n\n解題步驟：可用 EAT=(1-p)×正常存取時間+p×缺頁路徑總時間理解；若服務缺頁時間已包含讀頁與重啟，就不能再重複加一次。本題列的是缺頁處理各階段。\n\n選項判讀：\n「重新啟動指令的時間」：讀頁及更新映射後，要重啟原本因缺頁而中斷的指令，這也有處理成本。\n「服務頁面錯誤的時間」：陷入核心、檢查原因及安排讀頁需要服務時間；若此時間已包住其他階段，總成本不能再重複計算。\n「讀入頁面的時間」：合法非駐留頁必須由後備儲存讀入頁框，這是昂貴的 I/O 階段。\n「CPU 暫存器訪問時間」：暫存器存取時間不屬於這組讀頁與重啟的缺頁處理階段；它不能取代缺頁處理的 I/O 成本。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 73,
+      "sourceId": "2216",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "填空題",
+        "stem": "[__1__] 演算法是 FIFO 的改良版，檢查參照位元來決定是否給予頁面第二次機會。(請用小寫英文回答 字母間留空白)",
+        "options": [],
+        "answer": "second chance",
+        "explanation": "核心觀念：Second chance 是 FIFO 的改良：遇到參照位為 1 的候選頁，先清位元並移向下一個候選，讓該頁再留一次；遇到 0 才換出。\n\n解題步驟：題目問算法名稱，填 second chance，全部小寫且中間一個空白；此題要求空白格式，不要自行改成連字號。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 74,
+      "sourceId": "2217",
+      "existingId": null,
+      "question": {
+        "category": "寫入時複製",
+        "type": "多選題",
+        "stem": "關於「寫入時複製」(COW) 的描述哪些正確？",
+        "options": [
+          "共享頁面標記為唯讀",
+          "修改時產生頁面副本",
+          "節省記憶體空間",
+          "僅適用於 Windows"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：寫入時複製先讓多個程序共享相同實體頁，並以唯讀等保護方式攔截寫入。某程序真的修改時，才建立私人副本並更新其映射。\n\n解題步驟：共享時唯讀、修改時複製、減少不必要記憶體複製是同一機制的三個面向；不是一開始就替每個程序複製所有頁。\n\n選項判讀：\n「共享頁面標記為唯讀」：先限制寫入，以便修改時攔截並建立私人副本。\n「修改時產生頁面副本」：真的要修改時才複製，讓其他程序仍保有原頁內容。\n「節省記憶體空間」：沒有修改的共享頁不用先複製多份，可減少 RAM 與複製成本。\n「僅適用於 Windows」：這個機制不是 Windows 專屬，許多 Unix 類系統也使用。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 75,
+      "sourceId": "2218",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-4",
+      "question": {
+        "category": "抖動與工作集",
+        "type": "填空題",
+        "stem": "A process tends to access a specific set of pages, called [__1__].(Please answer in lowercase English)",
+        "options": [],
+        "answer": "locality",
+        "explanation": "核心觀念：局部性表示程序在一段時間內，常反覆使用一小組相近或剛用過的位址／頁面；因此不必每個時刻都把整個程序裝入 RAM。\n\n解題步驟：這題問集中訪問一組頁面的性質，填 locality。它是工作集模型能以近期頁面估計需求的重要基礎。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 76,
+      "sourceId": "2219",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-17",
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "多選題",
+        "stem": "局部置換 (Local Replacement) 的特點？",
+        "options": [
+          "每個程序只從自己分配到的框架中挑選",
+          "比較公平",
+          "可能導致框架閒置",
+          "會搶奪別人的框架"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：局部置換限制程序只能在自己的頁框集合中挑犧牲頁，不能直接拿走其他程序的頁框。這能隔離彼此的置換干擾，但某程序不需要的框可能無法立即供另一程序使用。\n\n解題步驟：本題的「比較公平」指配額較不易被他人搶走，不代表每個程序必定得到相同數量，也不保證在所有負載下最有效率。\n\n選項判讀：\n「每個程序只從自己分配到的框架中挑選」：選犧牲頁時限於這個程序已取得的頁框集合。\n「比較公平」：其他程序不能在置換時直接拿走本程序的配額，隔離性較好；不是保證所有程序同量。\n「可能導致框架閒置」：某程序的閒置框無法立即被其他程序直接搶用，因此可能有利用率取捨。\n「會搶奪別人的框架」：搶奪其他程序的框架屬全域置換的特徵，與局部置換的範圍限制相反。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 77,
+      "sourceId": "2220",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "單選題",
+        "stem": "In the stack implementation of LRU, where is the most recently used page?",
+        "options": [
+          "Top",
+          "Middle",
+          "Bottom",
+          "Random"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：在此 LRU 堆疊模型中，每次引用某頁，就把它從原位置移到頂部；其他較舊頁依序往下，最久未用的頁在底部。\n\n解題步驟：題目問最近使用的頁面，沿著「每次引用移到頂部」直接判斷，答案是 Top／堆疊頂部。\n\n選項判讀：\n「Top」：在此 LRU 堆疊模型中，每次引用某頁，就把它從原位置移到頂部；其他較舊頁依序往下，最久未用的頁在底部。\n「Middle」：底部是最久未使用者；中間與隨機位置都沒有固定代表最近使用的意義。\n「Bottom」：底部是最久未使用者；中間與隨機位置都沒有固定代表最近使用的意義。\n「Random」：底部是最久未使用者；中間與隨機位置都沒有固定代表最近使用的意義。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 78,
+      "sourceId": "2221",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "多選題",
+        "stem": "Crucial hardware for VM?",
+        "options": [
+          "Page Table",
+          "TLB",
+          "Secondary storage",
+          "Sound card"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：頁面表記錄虛擬頁到實體頁框的映射；TLB 快取最近使用的轉換；次級儲存可保存暫時不駐留的頁面。它們分別負責映射、加速與後備儲存。\n\n解題步驟：依這組課程選項選頁面表、TLB 與次級儲存。頁面表本身是由硬體與系統使用的資料結構；TLB 是加速元件，並非所有虛擬記憶體系統的必要前提。\n\n選項判讀：\n「Page Table」：記錄虛擬頁與實體框架的映射，屬翻譯所需的資料結構。\n「TLB」：快取最近使用的位址轉換，省下部分查表成本。\n「Secondary storage」：保存暫時不駐留的頁面，作為 RAM 以外的後備儲存。\n「Sound card」：聲卡處理音訊，不負責位址映射、轉換快取或頁面後備儲存。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 79,
+      "sourceId": "2222",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-9",
+      "question": {
+        "category": "作業系統實作：Windows",
+        "type": "填空題",
+        "stem": "In Windows, low memory triggers working set [__1__].(Please answer in lowercase English)",
+        "options": [],
+        "answer": "trimming",
+        "explanation": "核心觀念：Windows 的工作集指程序目前駐留在實體記憶體的頁面。記憶體壓力高時，系統可修剪工作集，移出部分頁面，讓框架能供其他需求使用。\n\n解題步驟：題目在 working set／工作集後留空，填 trimming。修剪不表示把整個程序刪掉，也不表示每個被移出的頁面一定立即寫到磁碟。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 80,
+      "sourceId": "2223",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "多選題",
+        "stem": "如何監測抖動 (Thrashing)？",
+        "options": [
+          "檢查 CPU 利用率下降",
+          "檢查分頁錯誤率上升",
+          "系統反應變慢",
+          "硬碟燈狂閃"
+        ],
+        "answer": "A、B、C、D",
+        "explanation": "核心觀念：抖動時系統把大量時間用在反覆換頁，常見現象是缺頁率高、儲存裝置忙、程序等待 I/O、反應變慢，CPU 反而可能因等待而利用率下降。\n\n解題步驟：這四項可一起作為抖動的線索，但單看其中一項不能確診；例如硬碟很忙也可能只是正常大量檔案 I/O。\n\n選項判讀：\n「檢查 CPU 利用率下降」：程序常等讀頁，CPU 可能缺少可執行工作而利用率下降。\n「檢查分頁錯誤率上升」：需要的頁面反覆不駐留，導致每單位引用的缺頁比例上升。\n「系統反應變慢」：大量讀頁等待使使用者觀察到程序回應緩慢。\n「硬碟燈狂閃」：反覆換頁造成儲存裝置 I/O 繁忙；需與缺頁率等指標一起判讀。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 81,
+      "sourceId": "2224",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "單選題",
+        "stem": "什麼是「需求分頁」？",
+        "options": [
+          "僅在需要時加載頁面",
+          "按固定順序加載",
+          "一次加載所有頁面",
+          "隨機加載"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：需求分頁是在程序真正引用某頁面時，才讓所需頁面駐留；若合法頁面尚未在 RAM，系統處理缺頁後繼續執行。\n\n解題步驟：關鍵是 only when needed／需要時才載入。它與程序啟動前預先載入的預分頁不同。\n\n選項判讀：\n「僅在需要時加載頁面」：需求分頁是在程序真正引用某頁面時，才讓所需頁面駐留；若合法頁面尚未在 RAM，系統處理缺頁後繼續執行。\n「按固定順序加載」：一次載入全部頁面違反按需載入；固定順序或隨機順序也沒有表達依實際引用觸發的條件。\n「一次加載所有頁面」：一次載入全部頁面違反按需載入；固定順序或隨機順序也沒有表達依實際引用觸發的條件。\n「隨機加載」：一次載入全部頁面違反按需載入；固定順序或隨機順序也沒有表達依實際引用觸發的條件。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 82,
+      "sourceId": "2225",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "多選題",
+        "stem": "下列關於「有效-無效位」的描述正確的是？",
+        "options": [
+          "1 代表在記憶體中",
+          "0 代表在磁碟上",
+          "在頁面表中維護",
+          "僅由 CPU 決定"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：本題的 valid-invalid 位元使用教材中的駐留狀態解讀：1 表示頁面在記憶體，0 可能表示尚未駐留或不屬於合法位址空間。位元保存在頁面表項目，由系統與硬體配合管理。\n\n解題步驟：選項中「0 在磁碟」是合法頁面已在後備儲存的簡化情況，不代表所有 0 都一定對應磁碟頁。先查合法性，才決定能否載入。\n\n選項判讀：\n「1 代表在記憶體中」：位元是頁面表項目的一部分，由系統維護並供位址轉換硬體檢查。\n「0 代表在磁碟上」：位元是頁面表項目的一部分，由系統維護並供位址轉換硬體檢查。\n「在頁面表中維護」：位元是頁面表項目的一部分，由系統維護並供位址轉換硬體檢查。\n「僅由 CPU 決定」：僅由 CPU 決定忽略了作業系統維護頁面表、決定合法範圍與載入頁面的工作。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 83,
+      "sourceId": "2226",
+      "existingId": null,
+      "question": {
+        "category": "寫入時複製",
+        "type": "填空題",
+        "stem": "使用 [__1__] 技術，父子進程在 fork() 後可以共享相同的物理頁面，直到其中一方修改內容。(請用小寫英文回答字母間留一個空白)",
+        "options": [],
+        "answer": "copy on write",
+        "explanation": "核心觀念：Copy on write 先共用原有實體頁，以保護機制攔截寫入，等某一方要修改時才複製頁面。另一方仍可看到自己的原內容。\n\n解題步驟：空格要求小寫且單字間空白，填 copy on write。依此題格式不要改用 COW 簡寫或連字號。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 84,
+      "sourceId": "2227",
+      "existingId": null,
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "多選題",
+        "stem": "Characteristics of Local Replacement?",
+        "options": [
+          "Pick from own frames",
+          "Fairer",
+          "Potential idle frames",
+          "Steal from others"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：局部置換限制程序只能在自己的頁框集合中挑犧牲頁，不能直接拿走其他程序的頁框。這能隔離彼此的置換干擾，但某程序不需要的框可能無法立即供另一程序使用。\n\n解題步驟：本題的「比較公平」指配額較不易被他人搶走，不代表每個程序必定得到相同數量，也不保證在所有負載下最有效率。\n\n選項判讀：\n「Pick from own frames」：選犧牲頁時限於這個程序已取得的頁框集合。\n「Fairer」：其他程序不能在置換時直接拿走本程序的配額，隔離性較好；不是保證所有程序同量。\n「Potential idle frames」：某程序的閒置框無法立即被其他程序直接搶用，因此可能有利用率取捨。\n「Steal from others」：搶奪其他程序的框架屬全域置換的特徵，與局部置換的範圍限制相反。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 85,
+      "sourceId": "2228",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "填空題",
+        "stem": "In demand paging, hardware checks the [__1__] bit to determine if a page is in memory.(Please answer in lowercase English, leaving a - between each word)",
+        "options": [],
+        "answer": "valid-invalid",
+        "explanation": "核心觀念：需求分頁會利用頁面表中的狀態位元辨認頁面是否可直接存取。此題使用 valid-invalid 這個課程名稱，讓核心在狀態不允許時接手判斷與載入。\n\n解題步驟：空格後已有 bit／位元，填 valid-invalid；依題目要求用小寫並以連字號連接。不同架構可能把 present 與合法性或保護資訊分開編碼。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 86,
+      "sourceId": "2229",
+      "existingId": null,
+      "question": {
+        "category": "寫入時複製",
+        "type": "單選題",
+        "stem": "Copy-on-Write is typically used for which system call?",
+        "options": [
+          "fork()",
+          "wait()",
+          "exit()",
+          "exec()"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：fork() 產生子程序時，父子起初常有相同的位址空間內容。寫入時複製可讓兩者先共用頁面，等其中一方修改才真的複製，省下大量立即複製成本。\n\n解題步驟：找出「產生子程序、暫時沿用內容」的系統呼叫，因此選 fork()。\n\n選項判讀：\n「fork()」：fork() 產生子程序時，父子起初常有相同的位址空間內容。\n「wait()」：exit() 結束程序，wait() 等待子程序，exec() 替換執行映像；它們不是此題建立父子相同初始內容的主要情境。\n「exit()」：exit() 結束程序，wait() 等待子程序，exec() 替換執行映像；它們不是此題建立父子相同初始內容的主要情境。\n「exec()」：exit() 結束程序，wait() 等待子程序，exec() 替換執行映像；它們不是此題建立父子相同初始內容的主要情境。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 87,
+      "sourceId": "2230",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "填空題",
+        "stem": "When a system spends more time paging than executing, it is called [__1__].(請用小寫英文回答)",
+        "options": [],
+        "answer": "thrashing",
+        "explanation": "核心觀念：Thrashing 是程序或系統把大部分時間花在反覆分頁，而不是有效執行指令。常因工作集容不下，剛換出的頁又立刻需要讀回。\n\n解題步驟：題幹已描述 paging 多於 executing，直接填小寫 thrashing。改善要處理記憶體壓力或活動程序數，不只是再提高 CPU 速度。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 88,
+      "sourceId": "2231",
+      "existingId": null,
+      "question": {
+        "category": "預分頁與效能調整",
+        "type": "多選題",
+        "stem": "預分頁 (Prepaging) 可能的副作用？",
+        "options": [
+          "浪費記憶體（若頁面未被使用）",
+          "浪費 I/O",
+          "縮短程序啟動時間",
+          "損壞硬碟"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：預分頁若載入最終沒有使用的頁面，會先消耗記憶體框架，也會增加沒有必要的 I/O。節省未來缺頁的好處要與這兩種成本一起評估。\n\n解題步驟：題目問副作用，選浪費 RAM 和浪費 I/O；要不要預分頁取決於預測是否準確及可用資源。\n\n選項判讀：\n「浪費記憶體（若頁面未被使用）」：預載但未用的頁面占住頁框，排擠其他真正需要的頁面。\n「浪費 I/O」：預先讀入後卻沒被使用，這次讀取就是未帶來好處的 I/O。\n「縮短程序啟動時間」：不會因為正常預讀就損壞磁碟；縮短啟動時間可能是某些情境的好處，也不屬這題所問的資源浪費副作用。\n「損壞硬碟」：不會因為正常預讀就損壞磁碟；縮短啟動時間可能是某些情境的好處，也不屬這題所問的資源浪費副作用。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 89,
+      "sourceId": "2232",
+      "existingId": null,
+      "question": {
+        "category": "虛擬位址空間",
+        "type": "單選題",
+        "stem": "虛擬位址空間通常如何增長？",
+        "options": [
+          "向下（堆疊）與向上（堆）",
+          "僅向上",
+          "從中間向兩端",
+          "僅向下"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：典型程序位址配置把 heap 放在較低位址、向高位址成長，把 stack 放在較高位址、向低位址成長，中間可保留尚未配置的空間。\n\n解題步驟：這題採典型教材配置：堆疊向下、堆向上。這不是所有硬體或執行環境必須遵守的唯一布局。\n\n選項判讀：\n「向下（堆疊）與向上（堆）」：典型程序位址配置把 heap 放在較低位址、向高位址成長，把 stack 放在較高位址、向低位址成長，中間可保留尚未配置的空間。\n「僅向上」：僅向上或僅向下漏掉另一個區域；由中間向兩端也不是此典型布局。\n「從中間向兩端」：僅向上或僅向下漏掉另一個區域；由中間向兩端也不是此典型布局。\n「僅向下」：僅向上或僅向下漏掉另一個區域；由中間向兩端也不是此典型布局。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 90,
+      "sourceId": "2233",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體分配",
+        "type": "多選題",
+        "stem": "Kernel memory allocation techniques?",
+        "options": [
+          "Buddy System",
+          "Slab Allocation",
+          "LFU",
+          "FIFO"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：Buddy 以頁或較大區塊管理空間；Slab 在取得頁面後，切成同型物件槽位並重用。兩者可分層合作，供核心配置記憶體。\n\n解題步驟：問「核心記憶體分配技術」，選 Buddy System 與 Slab Allocation。\n\n選項判讀：\n「Buddy System」：以 2 的次方區塊配置、拆分與合併底層空間。\n「Slab Allocation」：在已配置的頁面上管理同型物件槽位，支援核心物件重用。\n「LFU」：LFU、FIFO、LRU、堆疊等在這組選項中不是這兩種核心配置器；不要把頁面置換或資料結構名稱混入配置器分類。\n「FIFO」：LFU、FIFO、LRU、堆疊等在這組選項中不是這兩種核心配置器；不要把頁面置換或資料結構名稱混入配置器分類。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 91,
+      "sourceId": "2234",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "多選題",
+        "stem": "Which are true about the Working-Set?",
+        "options": [
+          "Pages recently used",
+          "Changes over time",
+          "Prevents thrashing",
+          "Size is fixed"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：工作集是某程序最近一段引用視窗使用過的頁面集合。隨程式進入不同階段，使用頁面會改變，所以集合及大小也會變動。\n\n解題步驟：最近使用、動態變化、用來控制抖動三項相互呼應。若總工作集太大，可減少同時活動程序或調整配置。\n\n選項判讀：\n「Pages recently used」：集合由最近一段引用視窗中用過的頁面決定。\n「Changes over time」：程序進入不同階段後，引用模式與工作集成員會隨之改變。\n「Prevents thrashing」：估計足夠的駐留需求，避免近期要用的頁面反覆換入換出。\n「Size is fixed」：大小固定違反工作集隨引用模式與視窗內容變化的特性；固定的是選定的視窗參數，不是頁面集合大小。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 92,
+      "sourceId": "2235",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "單選題",
+        "stem": "如果一個系統支持 TLB，這會影響什麼？",
+        "options": [
+          "加快位址轉換速度",
+          "減少暫存器數量",
+          "增加頁面錯誤率",
+          "增加磁碟容量"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：TLB 保存最近使用的虛擬頁到實體框架轉換。命中時可直接取得映射，減少逐級查頁面表的成本，因此能加快位址轉換。\n\n解題步驟：題目問支持 TLB 直接影響什麼，選轉換速度。命中率與 TLB 覆蓋範圍會影響實際效益。\n\n選項判讀：\n「加快位址轉換速度」：TLB 保存最近使用的虛擬頁到實體框架轉換。\n「減少暫存器數量」：磁碟容量、CPU 核心數或增加暫存器數量都不是 TLB 提供的直接改變；也不能說它會直接降低所有 page fault。\n「增加頁面錯誤率」：磁碟容量、CPU 核心數或增加暫存器數量都不是 TLB 提供的直接改變；也不能說它會直接降低所有 page fault。\n「增加磁碟容量」：磁碟容量、CPU 核心數或增加暫存器數量都不是 TLB 提供的直接改變；也不能說它會直接降低所有 page fault。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 93,
+      "sourceId": "2236",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "多選題",
+        "stem": "Components of Second-chance algorithm?",
+        "options": [
+          "Reference bit",
+          "FIFO queue",
+          "Modify bit",
+          "LIFO stack"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：二次機會以 FIFO 順序挑候選頁，再看 reference bit。參照位為 1 就清成 0 並略過一次；為 0 時才可選為被置換頁。\n\n解題步驟：因此基本組成是 FIFO 佇列與參照位，目的在低成本保留近期曾用過的頁面。\n\n選項判讀：\n「Reference bit」：記錄清位後是否曾被引用；為 1 時清成 0 並給予第二次機會。\n「FIFO queue」：保留循環的先進先出掃描順序，決定下一個候選頁。\n「Modify bit」：LIFO 堆疊不是此算法的候選順序；modify bit 代表是否寫髒，屬增強型二次機會可考慮的額外資訊，不是這個基本版本必需的參照位。\n「LIFO stack」：LIFO 堆疊不是此算法的候選順序；modify bit 代表是否寫髒，屬增強型二次機會可考慮的額外資訊，不是這個基本版本必需的參照位。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 94,
+      "sourceId": "2237",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "多選題",
+        "stem": "Possible implementations of LRU?",
+        "options": [
+          "Counters",
+          "Stack",
+          "Linked list",
+          "Hash table"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：精確 LRU 常用兩種描述：計數器／時間戳記記下最後使用時間；堆疊則在每次引用時把頁面移到頂部，底部就是最久未使用者。\n\n解題步驟：來源答案按這兩種策略名稱收錄「計數器、堆疊」。它們都要更新每次引用所造成的歷史資訊，成本可能較高。\n\n選項判讀：\n「Counters」：以時間戳記記錄最後一次引用，置換時找時間最舊的頁面。\n「Stack」：每次引用就把頁面移到頂部，底部保留最久未用者；此堆疊可以由雙向鏈結串列實作。\n「Linked list」：鏈結串列可以實作 LRU 堆疊，雜湊表也可輔助快速定位節點；它們是底層資料結構，不是與上述策略平行的兩個課程名稱。因此保留本題分類，但不能推論鏈結串列無法實作 LRU。\n「Hash table」：鏈結串列可以實作 LRU 堆疊，雜湊表也可輔助快速定位節點；它們是底層資料結構，不是與上述策略平行的兩個課程名稱。因此保留本題分類，但不能推論鏈結串列無法實作 LRU。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 95,
+      "sourceId": "2238",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "多選題",
+        "stem": "哪些硬體支持對虛擬記憶體至關重要？",
+        "options": [
+          "頁面表 (Page Table)",
+          "TLB",
+          "次級儲存 (Disk)",
+          "聲卡"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：頁面表記錄虛擬頁到實體頁框的映射；TLB 快取最近使用的轉換；次級儲存可保存暫時不駐留的頁面。它們分別負責映射、加速與後備儲存。\n\n解題步驟：依這組課程選項選頁面表、TLB 與次級儲存。頁面表本身是由硬體與系統使用的資料結構；TLB 是加速元件，並非所有虛擬記憶體系統的必要前提。\n\n選項判讀：\n「頁面表 (Page Table)」：記錄虛擬頁與實體框架的映射，屬翻譯所需的資料結構。\n「TLB」：快取最近使用的位址轉換，省下部分查表成本。\n「次級儲存 (Disk)」：保存暫時不駐留的頁面，作為 RAM 以外的後備儲存。\n「聲卡」：聲卡處理音訊，不負責位址映射、轉換快取或頁面後備儲存。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 96,
+      "sourceId": "2239",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Slab",
+        "type": "單選題",
+        "stem": "A Slab in the Slab allocator consists of what?",
+        "options": [
+          "One or more physically contiguous pages",
+          "Virtual address space",
+          "Registers",
+          "Disk blocks"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：此題採經典 Slab 模型：一個 slab 由一個或多個連續頁面組成，再切成適合同型物件的槽位。cache 是上層的同型物件管理者，可擁有多個 slab。\n\n解題步驟：題目問 slab 由什麼組成，選一個或多個物理連續頁面；不等於整個虛擬位址空間。\n\n選項判讀：\n「One or more physically contiguous pages」：此題採經典 Slab 模型：一個 slab 由一個或多個連續頁面組成，再切成適合同型物件的槽位。\n「Virtual address space」：硬碟區塊是儲存裝置單位，暫存器是 CPU 小型儲存元件，虛擬位址空間是程序看到的抽象範圍，都不是此 slab 的實體頁組成。\n「Registers」：硬碟區塊是儲存裝置單位，暫存器是 CPU 小型儲存元件，虛擬位址空間是程序看到的抽象範圍，都不是此 slab 的實體頁組成。\n「Disk blocks」：硬碟區塊是儲存裝置單位，暫存器是 CPU 小型儲存元件，虛擬位址空間是程序看到的抽象範圍，都不是此 slab 的實體頁組成。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 97,
+      "sourceId": "2240",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "單選題",
+        "stem": "Which hardware unit handles address translation in paging?",
+        "options": [
+          "MMU",
+          "DMA Register",
+          "Control Unit",
+          "ALU"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：MMU 是 Memory Management Unit，負責依頁面表等資訊把 CPU 產生的虛擬位址轉成實體位址，並配合檢查存取狀態與權限。\n\n解題步驟：題目問位址轉換硬體，選 MMU。頁面表是它使用的映射資料；TLB 則是轉換的快取，不應混成任意一個控制元件。\n\n選項判讀：\n「MMU」：MMU 是 Memory Management Unit，負責依頁面表等資訊把 CPU 產生的虛擬位址轉成實體位址，並配合檢查存取狀態與權限。\n「DMA Register」：控制單元負責指令控制流程，ALU 做算術邏輯，DMA 暫存器保存裝置傳輸狀態；它們不是分頁位址轉換單元。\n「Control Unit」：控制單元負責指令控制流程，ALU 做算術邏輯，DMA 暫存器保存裝置傳輸狀態；它們不是分頁位址轉換單元。\n「ALU」：控制單元負責指令控制流程，ALU 做算術邏輯，DMA 暫存器保存裝置傳輸狀態；它們不是分頁位址轉換單元。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 98,
+      "sourceId": "2241",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "填空題",
+        "stem": "頁面置換中的 [__1__] 位元可以減少不必要的磁碟寫入次數。(請用小寫英文回答)",
+        "options": [],
+        "answer": "modify",
+        "explanation": "核心觀念：modify bit／dirty bit 記錄頁面自載入或最近同步後是否被寫入。乾淨頁仍與後備副本相同，換出時通常不必再寫回，寫髒頁則可能需要寫回保存變更。\n\n解題步驟：空格後已有 bit／位元，填小寫 modify。判讀時要把是否修改與是否駐留、是否近期被參照分開。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 100,
+      "sourceId": "2243",
+      "existingId": null,
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "填空題",
+        "stem": "在 [__1__] 分配策略中，框架是根據程序的優先級而不是大小來分配的。(請用小寫英文回答)",
+        "options": [],
+        "answer": "priority",
+        "explanation": "核心觀念：優先權分配會用程序的重要性決定頁框配額，而不是只按照程序大小。重要程序可能取得較多框架，以降低其缺頁或等待成本。\n\n解題步驟：空格後面已有 allocation／分配策略，填小寫 priority。分配依據是優先權時，不要誤填表示比例的 proportional。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 101,
+      "sourceId": "2244",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Slab",
+        "type": "多選題",
+        "stem": "Why Slab is more efficient than Buddy?",
+        "options": [
+          "Objects pre-initialized",
+          "Less fragmentation",
+          "Avoid paging",
+          "Less code"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：Slab 可重用同型物件及既有頁面，通常減少逐一建立物件與取得／釋放底層頁面的操作，並減輕直接以 Buddy 大小配置小物件的內部浪費。\n\n解題步驟：保留來源所列的預先初始化、減少碎片、Avoid paging／避免頻繁分頁。最後一項應限縮理解成減少重複底層頁面配置需求，不能解讀為保證不發生 page fault 或完全不分頁。\n\n選項判讀：\n「Objects pre-initialized」：重用已建立的物件，減少反覆建構成本。\n「Less fragmentation」：依小物件大小安排槽位，比直接用較大的 2 次方區塊更省空間；不代表完全沒有碎片。\n「Avoid paging」：依來源保留此項，但應解作降低反覆底層頁面配置的需求，不能宣稱永遠不 page fault 或不用分頁。\n「Less code」：程式碼一定更少不是效率保證；配置器可能更複雜，效率好處主要來自重用與物件大小管理。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 102,
+      "sourceId": "2245",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "填空題",
+        "stem": "Virtual to physical address translation is handled by[__1__]. (Please answer using English abbreviations in uppercase.)",
+        "options": [],
+        "answer": "MMU",
+        "explanation": "核心觀念：虛擬位址轉為實體位址由 MMU 配合頁面表執行。若可由 TLB 命中映射，便能省去部分查表成本。\n\n解題步驟：題目要求英文大寫縮寫，填 MMU，不要填負責快取映射的 TLB，因為問的是位址轉換的管理單元。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 103,
+      "sourceId": "2246",
+      "existingId": null,
+      "question": {
+        "category": "記憶體映射檔案",
+        "type": "多選題",
+        "stem": "記憶體映射文件 (Memory-mapped files) 的特點？",
+        "options": [
+          "將磁碟塊映射到內存頁",
+          "加快文件讀寫",
+          "可用於進程間通訊",
+          "不佔用虛擬位址"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：映射檔案以頁面對應檔案內容，程序直接引用映射位址。多個程序可共享同一後備檔案的頁面，因此也能提供共享資料的通訊方式。\n\n解題步驟：檔案區塊到記憶體頁、可能加快存取、可供程序間通訊都符合。速度好處來自減少部分呼叫／複製及重用快取，不代表每次隨機存取都比所有檔案 I/O 快。\n\n選項判讀：\n「將磁碟塊映射到內存頁」：把檔案內容對應到程序可引用的記憶體頁。\n「加快文件讀寫」：直接引用映射位址並重用頁面快取，可能減少部分系統呼叫與複製成本，但不保證每種負載都較快。\n「可用於進程間通訊」：多個程序可映射同一份檔案後備頁，形成共享資料區；同步仍需另行處理。\n「不佔用虛擬位址」：不使用虛擬位址與映射的定義相反：正是透過程序的虛擬位址範圍來存取。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 104,
+      "sourceId": "2247",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "單選題",
+        "stem": "LRU 的堆疊實作法中，最近使用的頁面在哪裡？",
+        "options": [
+          "堆疊頂部",
+          "堆疊中間",
+          "堆疊底部",
+          "隨機位置"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：在此 LRU 堆疊模型中，每次引用某頁，就把它從原位置移到頂部；其他較舊頁依序往下，最久未用的頁在底部。\n\n解題步驟：題目問最近使用的頁面，沿著「每次引用移到頂部」直接判斷，答案是 Top／堆疊頂部。\n\n選項判讀：\n「堆疊頂部」：在此 LRU 堆疊模型中，每次引用某頁，就把它從原位置移到頂部；其他較舊頁依序往下，最久未用的頁在底部。\n「堆疊中間」：底部是最久未使用者；中間與隨機位置都沒有固定代表最近使用的意義。\n「堆疊底部」：底部是最久未使用者；中間與隨機位置都沒有固定代表最近使用的意義。\n「隨機位置」：底部是最久未使用者；中間與隨機位置都沒有固定代表最近使用的意義。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 105,
+      "sourceId": "2248",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-1",
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "多選題",
+        "stem": "Virtual memory can be implemented via?",
+        "options": [
+          "Demand paging",
+          "Demand segmentation",
+          "Software only",
+          "Hardware only"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：虛擬記憶體可讓頁面或區段按需求載入。因此 demand paging 以頁面為單位，demand segmentation 則以邏輯區段為單位，兩者都能描述不必一次全載入的機制。\n\n解題步驟：分清楚題目是在問實現方式，還是在問所需元件。應選按需分頁與按需分段。\n\n選項判讀：\n「Demand paging」：以頁為單位，在真正需要時才載入所需頁面。\n「Demand segmentation」：以邏輯區段為單位，使用時才載入所需區段。\n「Software only」：只有軟體或只有硬體不是這兩種實現方式；實務通常要位址轉換硬體配合作業系統處理缺頁與配置。\n「Hardware only」：只有軟體或只有硬體不是這兩種實現方式；實務通常要位址轉換硬體配合作業系統處理缺頁與配置。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 106,
+      "sourceId": "2249",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "多選題",
+        "stem": "Components of TLB Reach?",
+        "options": [
+          "TLB entries",
+          "Page size",
+          "CPU cores",
+          "Disk speed"
+        ],
+        "answer": "A、B",
+        "explanation": "核心觀念：TLB reach 是所有有效 TLB 項目合計能涵蓋的記憶體範圍。在每項對應相同頁面大小的簡化模型中，reach=項目數×頁面大小。\n\n解題步驟：因此應選 TLB 項目數與頁面大小。例如 64 項、每頁 4 KB，覆蓋範圍是 64×4=256 KB；這是位址涵蓋量，不是資料快取大小。\n\n選項判讀：\n「TLB entries」：項目越多，可同時保存越多頁面的映射；與頁面大小相乘得到 reach。\n「Page size」：每個項目代表一頁，頁越大，每項可涵蓋的位址範圍越大。\n「CPU cores」：磁碟速度與 CPU 核心數不在這個乘法定義裡；它們可能影響別的效能因素，但不決定這個覆蓋容量。\n「Disk speed」：磁碟速度與 CPU 核心數不在這個乘法定義裡；它們可能影響別的效能因素，但不決定這個覆蓋容量。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 107,
+      "sourceId": "2250",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "填空題",
+        "stem": "[__1__] 頁面置換演算法會取代最近最少使用的頁面。(請用英文簡寫並用大寫回答)",
+        "options": [],
+        "answer": "LRU",
+        "explanation": "核心觀念：LRU 是 Least Recently Used，選出過去最長時間沒有被使用的駐留頁。每次使用頁面都會改變其新舊順序，與只記載入順序的 FIFO 不同。\n\n解題步驟：題目強調過去最近的使用時間，填大寫 LRU；不要與看未來的 Optimal 或看總次數的 LFU 混淆。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 108,
+      "sourceId": "2251",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "單選題",
+        "stem": "當物理記憶體不足以支撐當前活動程序的集合時，會發生什麼？",
+        "options": [
+          "抖動 (Thrashing)",
+          "程序合併",
+          "加速執行",
+          "自動關機"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：若實體記憶體無法支撐同時活動程序的工作集，頻繁換頁可能使執行進度大幅下降，形成 Thrashing／抖動。這題採用的就是典型工作集不足情況。\n\n解題步驟：不是只要 RAM 使用量高就必然抖動；仍須觀察持續高缺頁率與執行受 I/O 拖累。\n\n選項判讀：\n「抖動 (Thrashing)」：若實體記憶體無法支撐同時活動程序的工作集，頻繁換頁可能使執行進度大幅下降，形成 Thrashing／抖動。\n「程序合併」：程序不會因此自動合併，也不是一定自動關機，更不會因為記憶體不足而自然加速執行。\n「加速執行」：程序不會因此自動合併，也不是一定自動關機，更不會因為記憶體不足而自然加速執行。\n「自動關機」：程序不會因此自動合併，也不是一定自動關機，更不會因為記憶體不足而自然加速執行。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 109,
+      "sourceId": "2252",
+      "existingId": null,
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "單選題",
+        "stem": "What is the primary purpose of virtual memory?",
+        "options": [
+          "Separate logical memory from physical memory",
+          "Replace L1 cache",
+          "Reduce CPU load",
+          "Increase disk speed"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：虛擬記憶體的主要抽象是把程式使用的邏輯記憶體與實體記憶體配置分開。RAM 不必容納程序的全部位址空間，實體頁框可由系統動態配置。\n\n解題步驟：題目問主要目的，先找「邏輯與實體分離」，不要把其他可能的效能效果當成定義。\n\n選項判讀：\n「Separate logical memory from physical memory」：虛擬記憶體的主要抽象是把程式使用的邏輯記憶體與實體記憶體配置分開。\n「Replace L1 cache」：增加磁碟速度、降低 CPU 負載與取代 L1 快取都不是此抽象的主要目的；快取與虛擬記憶體可以同時存在。\n「Reduce CPU load」：增加磁碟速度、降低 CPU 負載與取代 L1 快取都不是此抽象的主要目的；快取與虛擬記憶體可以同時存在。\n「Increase disk speed」：增加磁碟速度、降低 CPU 負載與取代 L1 快取都不是此抽象的主要目的；快取與虛擬記憶體可以同時存在。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 110,
+      "sourceId": "2253",
+      "existingId": null,
+      "question": {
+        "category": "缺頁成本與有效存取時間",
+        "type": "填空題",
+        "stem": "請求分頁的性能主要取決於 [__1__] 錯誤率。(請用小寫英文回答)",
+        "options": [],
+        "answer": "page",
+        "explanation": "核心觀念：需求分頁的效能對缺頁率 p 很敏感：EAT=(1-p)×正常存取成本+p×缺頁成本。因為缺頁常包含昂貴 I/O，即使 p 很小，也可能顯著拉高平均時間。\n\n解題步驟：空格後面已有 fault rate／錯誤率，填 page，組成 page fault rate。判讀時要同時注意缺頁頻率與每次缺頁成本。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 111,
+      "sourceId": "2254",
+      "existingId": null,
+      "question": {
+        "category": "預分頁與效能調整",
+        "type": "單選題",
+        "stem": "What is the purpose of prepaging?",
+        "options": [
+          "Reduce initial page faults",
+          "Prevent viruses",
+          "Simplify compiler",
+          "Increase disk space"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：預分頁會在程序真正逐一引用之前，先載入預測將使用的一組頁面，嘗試減少啟動後接連觸發的初始缺頁。\n\n解題步驟：找「減少初始頁面錯誤次數」。提前載入也要付出 I/O，不保證整體啟動時間一定縮短。\n\n選項判讀：\n「Reduce initial page faults」：預分頁會在程序真正逐一引用之前，先載入預測將使用的一組頁面，嘗試減少啟動後接連觸發的初始缺頁。\n「Prevent viruses」：防病毒、簡化編譯器與增加磁碟剩餘空間都不是預測並提早載入頁面的直接目的。\n「Simplify compiler」：防病毒、簡化編譯器與增加磁碟剩餘空間都不是預測並提早載入頁面的直接目的。\n「Increase disk space」：防病毒、簡化編譯器與增加磁碟剩餘空間都不是預測並提早載入頁面的直接目的。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 112,
+      "sourceId": "2255",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-24",
+      "question": {
+        "category": "缺頁處理流程",
+        "type": "多選題",
+        "stem": "導致頁面錯誤的常見原因？",
+        "options": [
+          "頁面不在物理記憶體",
+          "程式邏輯錯誤 (無效訪問)",
+          "頁面被換出",
+          "CPU 過熱"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：頁面尚未載入或先前被換出，都會使引用無法直接由 RAM 完成。非法位址或不允許的存取也可能觸發同類硬體例外，但後續處理不同。\n\n解題步驟：先分成「合法但不駐留」與「非法存取」兩類。前者可載入再重啟，後者通常要拒絕或終止，不是每次 fault 都去讀磁碟。\n\n選項判讀：\n「頁面不在物理記憶體」：合法頁目前不在 RAM，無法直接完成此次引用，因此需要缺頁處理。\n「程式邏輯錯誤 (無效訪問)」：非法存取可能引發頁面相關例外，但通常要拒絕存取，不能只讀頁後繼續。\n「頁面被換出」：先前被換出的頁面再次被使用時，必須重新建立駐留內容。\n「CPU 過熱」：CPU 過熱是硬體狀況，並不是頁面表翻譯中所判斷的缺頁原因。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 113,
+      "sourceId": "2256",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "填空題",
+        "stem": "[__1__] algorithm is a modified FIFO that checks the reference bit.(Please answer in lowercase English, leaving a space between each word)",
+        "options": [],
+        "answer": "second chance",
+        "explanation": "核心觀念：Second chance 是 FIFO 的改良：遇到參照位為 1 的候選頁，先清位元並移向下一個候選，讓該頁再留一次；遇到 0 才換出。\n\n解題步驟：題目問算法名稱，填 second chance，全部小寫且中間一個空白；此題要求空白格式，不要自行改成連字號。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 114,
+      "sourceId": "2257",
+      "existingId": null,
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "單選題",
+        "stem": "Which allocation strategy divides frames equally among all processes?",
+        "options": [
+          "Equal allocation",
+          "Dynamic",
+          "Proportional",
+          "Priority"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：等額分配把可供分配的頁框數除以程序數，例如 100 個框分給 5 個程序，各得 20 個。它與按程序大小成比例、或按優先權分配不同。\n\n解題步驟：英文題選 Equal allocation。中文來源用「固定分配」代表此題的固定相同配額；一般而言固定配額不一定每個程序相等，此題應依「平均分配」辨認等額策略。\n\n選項判讀：\n「Equal allocation」：等額分配把可供分配的頁框數除以程序數，例如 100 個框分給 5 個程序，各得 20 個。\n「Dynamic」：比例分配依程序大小，優先權分配依重要性；動態分配則可隨執行情況改變，這些都不是題目所說每程序平均分配。\n「Proportional」：比例分配依程序大小，優先權分配依重要性；動態分配則可隨執行情況改變，這些都不是題目所說每程序平均分配。\n「Priority」：比例分配依程序大小，優先權分配依重要性；動態分配則可隨執行情況改變，這些都不是題目所說每程序平均分配。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 115,
+      "sourceId": "2258",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Buddy",
+        "type": "多選題",
+        "stem": "What are pros/cons of the Buddy System?",
+        "options": [
+          "Fast merging",
+          "Internal fragmentation",
+          "Easy implementation",
+          "Heavy external fragmentation"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：Buddy 的等大伙伴關係容易計算，可快速拆分與合併。配置大小取 2 的次方，若請求 33 KB 卻拿到 64 KB，未使用的 31 KB 就是內部碎片。\n\n解題步驟：依據來源，快速合併、內部碎片、實作相對簡單三項描述了其取捨。相鄰但非對應 buddy 的空塊不能直接合併。\n\n選項判讀：\n「Fast merging」：同大小伙伴關係易計算，兩者都空閒時能合併成較大區塊。\n「Internal fragmentation」：向上取整為 2 的次方區塊，可能讓區塊內一部分空間未被使用。\n「Easy implementation」：以大小分級的空閒串列與規則化二等分，管理邏輯相對直接。\n「Heavy external fragmentation」：此題重點不是一概宣稱嚴重外部碎片。Buddy 仍可能因區塊分散而無法供應大塊，但題目用 2 的次方向上取整主要說明內部碎片。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 116,
+      "sourceId": "2259",
+      "existingId": null,
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "填空題",
+        "stem": "With partial loading, [__1__] utilization and throughput increase. (Please answer using English abbreviations in uppercase.)",
+        "options": [],
+        "answer": "CPU",
+        "explanation": "核心觀念：只載入目前需要的程式頁面，可以讓更多程序同時留在記憶體。當某程序等待 I/O，CPU 可執行另一程序，因此有機會提升處理器利用率與系統吞吐量；這是資源利用的改善，不是讓處理器時脈變快。\n\n解題步驟：題目把 utilization 與 throughput 放在一起，應辨認被更充分使用的執行資源。填入 CPU，依題幹使用大寫。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 117,
+      "sourceId": "2260",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-11",
+      "question": {
+        "category": "抖動與工作集",
+        "type": "單選題",
+        "stem": "工作集模型 (Working-set model) 主要是為了防止什麼？",
+        "options": [
+          "抖動 (Thrashing)",
+          "分段錯誤",
+          "死結",
+          "優先權反轉"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：工作集模型希望讓活動程序擁有足夠頁框，避免近期需要的頁面反覆換出與載回。因此主要針對的問題是 Thrashing／抖動。\n\n解題步驟：從工作集推算駐留需求，再限制過高多工程度，才是這個模型的用途。\n\n選項判讀：\n「抖動 (Thrashing)」：工作集模型希望讓活動程序擁有足夠頁框，避免近期需要的頁面反覆換出與載回。\n「分段錯誤」：死結涉及等待資源形成循環；優先權反轉涉及排程與鎖；非法位址造成的分段錯誤也不是靠工作集模型解決。\n「死結」：死結涉及等待資源形成循環；優先權反轉涉及排程與鎖；非法位址造成的分段錯誤也不是靠工作集模型解決。\n「優先權反轉」：死結涉及等待資源形成循環；優先權反轉涉及排程與鎖；非法位址造成的分段錯誤也不是靠工作集模型解決。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 118,
+      "sourceId": "2261",
+      "existingId": null,
+      "question": {
+        "category": "預分頁與效能調整",
+        "type": "多選題",
+        "stem": "Ways to reduce page fault rate?",
+        "options": [
+          "Increase frames",
+          "Better algorithm",
+          "Improve locality",
+          "Disable virtual memory"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：更符合程序局部性的配置、足夠頁框及適當置換策略，都可能減少合法引用找不到駐留頁的次數。比較策略時須在相同參考序列與配置條件下評估。\n\n解題步驟：選改善局部性、增加頁框與較好的置換策略。更多頁框對某些非堆疊策略如 FIFO 不保證單調減少缺頁，因此這裡說的是一般改善方向。\n\n選項判讀：\n「Increase frames」：通常能多保留需要的頁面；但 FIFO 等策略存在 Belady 異常，並非無條件保證。\n「Better algorithm」：在相同輸入與配置下，更適合參考模式的犧牲頁選擇可減少後續缺頁。\n「Improve locality」：讓短期引用集中在較小頁面集合，較容易由既有頁框容納。\n「Disable virtual memory」：增加缺頁率正好與目標相反；減少暫存器或增加磁碟容量都沒有直接增加所需頁面的駐留能力；關閉虛擬記憶體也不是一般缺頁控制策略。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 119,
+      "sourceId": "2262",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-7",
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "單選題",
+        "stem": "全域置換 (Global Replacement) 的特點是？",
+        "options": [
+          "可從所有框架中挑選",
+          "只從程序自身的框架中挑選",
+          "不准置換",
+          "僅置換核心頁面"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：全域置換可從較廣的可置換頁框集合選犧牲頁，不限於目前程序原有的頁框，故程序實際占用的框數可能隨競爭而改變。\n\n解題步驟：選「可從所有框架中挑選」是課程的範圍對比；實務仍可能排除核心不可換出頁、釘選頁或其他受保護框架。\n\n選項判讀：\n「可從所有框架中挑選」：全域置換可從較廣的可置換頁框集合選犧牲頁，不限於目前程序原有的頁框，故程序實際占用的框數可能隨競爭而改變。\n「只從程序自身的框架中挑選」：只從自己的框架選是局部置換；不准置換與只置換核心頁面都不是全域置換的定義。\n「不准置換」：只從自己的框架選是局部置換；不准置換與只置換核心頁面都不是全域置換的定義。\n「僅置換核心頁面」：只從自己的框架選是局部置換；不准置換與只置換核心頁面都不是全域置換的定義。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 120,
+      "sourceId": "2263",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "單選題",
+        "stem": "Which page-replacement algorithm approximates LRU using a reference bit?",
+        "options": [
+          "Second-chance",
+          "FIFO",
+          "Random",
+          "Optimal"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：二次機會使用參照位辨認頁面是否近期使用過，再依循環 FIFO 順序掃描，因此能以較低記錄成本近似 LRU，而不必完整保存每次引用的排序。\n\n解題步驟：「近似 LRU」加上「參照位」共同指向 Second-chance／二次機會。\n\n選項判讀：\n「Second-chance」：二次機會使用參照位辨認頁面是否近期使用過，再依循環 FIFO 順序掃描，因此能以較低記錄成本近似 LRU，而不必完整保存每次引用的排序。\n「FIFO」：隨機置換不依參照位；原始 FIFO 不給近期使用者第二次機會；Optimal 依賴未來資訊。\n「Random」：隨機置換不依參照位；原始 FIFO 不給近期使用者第二次機會；Optimal 依賴未來資訊。\n「Optimal」：隨機置換不依參照位；原始 FIFO 不給近期使用者第二次機會；Optimal 依賴未來資訊。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 121,
+      "sourceId": "2264",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "單選題",
+        "stem": "修改位元 (Modify bit / Dirty bit) 的主要用途是？",
+        "options": [
+          "減少頁面換出的寫入次數",
+          "加快 CPU 運算",
+          "檢查頁面權限",
+          "排序頁面"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：修改位元記錄頁面內容是否被寫髒。若頁面沒有修改，換出可直接捨棄其副本；若有修改且必須保存，才需寫回，因此可減少不必要的換出寫入。\n\n解題步驟：選減少 page-out 寫入，不是用此位元加速 CPU 運算。唯讀程式頁常是理解乾淨頁可直接捨棄的例子。\n\n選項判讀：\n「減少頁面換出的寫入次數」：修改位元記錄頁面內容是否被寫髒。\n「加快 CPU 運算」：檢查讀寫權限使用保護資訊；排序頁面是置換策略；CPU 運算速度由其他因素決定，都不是 dirty bit 的直接用途。\n「檢查頁面權限」：檢查讀寫權限使用保護資訊；排序頁面是置換策略；CPU 運算速度由其他因素決定，都不是 dirty bit 的直接用途。\n「排序頁面」：檢查讀寫權限使用保護資訊；排序頁面是置換策略；CPU 運算速度由其他因素決定，都不是 dirty bit 的直接用途。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 122,
+      "sourceId": "2265",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "填空題",
+        "stem": "如果一個頁面在 TLB 中找不到，則會發生[__1__]。(請用小寫英文回答字母間留一個空白)",
+        "options": [],
+        "answer": "tlb miss",
+        "explanation": "核心觀念：TLB miss 表示快取中找不到這個虛擬頁的轉換。系統接著可查頁面表；若頁面本來就在 RAM，只須補入映射，不必讀磁碟。\n\n解題步驟：填 tlb miss，小寫且兩字間一個空白。TLB miss 不等於 page fault，只有查表後發現不駐留或其他違規時，才可能進入相應例外處理。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 123,
+      "sourceId": "2266",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Slab",
+        "type": "多選題",
+        "stem": "為什麼 Slab 分配器比 Buddy 效率高？",
+        "options": [
+          "物件已預先初始化",
+          "減少碎片化",
+          "避免頻繁的分頁操作",
+          "程式碼量少"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：Slab 可重用同型物件及既有頁面，通常減少逐一建立物件與取得／釋放底層頁面的操作，並減輕直接以 Buddy 大小配置小物件的內部浪費。\n\n解題步驟：保留來源所列的預先初始化、減少碎片、Avoid paging／避免頻繁分頁。最後一項應限縮理解成減少重複底層頁面配置需求，不能解讀為保證不發生 page fault 或完全不分頁。\n\n選項判讀：\n「物件已預先初始化」：重用已建立的物件，減少反覆建構成本。\n「減少碎片化」：依小物件大小安排槽位，比直接用較大的 2 次方區塊更省空間；不代表完全沒有碎片。\n「避免頻繁的分頁操作」：依來源保留此項，但應解作降低反覆底層頁面配置的需求，不能宣稱永遠不 page fault 或不用分頁。\n「程式碼量少」：程式碼一定更少不是效率保證；配置器可能更複雜，效率好處主要來自重用與物件大小管理。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 124,
+      "sourceId": "2267",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-3",
+      "question": {
+        "category": "抖動與工作集",
+        "type": "多選題",
+        "stem": "How to monitor thrashing?",
+        "options": [
+          "Low CPU utilization",
+          "High page fault rate",
+          "Slow response",
+          "High disk activity"
+        ],
+        "answer": "A、B、C、D",
+        "explanation": "核心觀念：抖動時系統把大量時間用在反覆換頁，常見現象是缺頁率高、儲存裝置忙、程序等待 I/O、反應變慢，CPU 反而可能因等待而利用率下降。\n\n解題步驟：這四項可一起作為抖動的線索，但單看其中一項不能確診；例如硬碟很忙也可能只是正常大量檔案 I/O。\n\n選項判讀：\n「Low CPU utilization」：程序常等讀頁，CPU 可能缺少可執行工作而利用率下降。\n「High page fault rate」：需要的頁面反覆不駐留，導致每單位引用的缺頁比例上升。\n「Slow response」：大量讀頁等待使使用者觀察到程序回應緩慢。\n「High disk activity」：反覆換頁造成儲存裝置 I/O 繁忙；需與缺頁率等指標一起判讀。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 125,
+      "sourceId": "2268",
+      "existingId": null,
+      "question": {
+        "category": "頁面置換基本觀念",
+        "type": "多選題",
+        "stem": "下列哪些屬於頁面置換演算法？",
+        "options": [
+          "FIFO",
+          "LRU",
+          "Optimal",
+          "SJF"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：頁面置換策略負責決定哪一頁先離開 RAM。FIFO 依載入先後，LRU 依最近使用時間，Optimal 依未來下一次使用時間，各自採不同選擇依據。\n\n解題步驟：逐項找真正決定被換出頁面的策略；這組來源答案列 FIFO、LRU、Optimal。\n\n選項判讀：\n「FIFO」：以最早進入記憶體的頁面作為置換候選。\n「LRU」：以過去最久未被使用的頁面作為候選。\n「Optimal」：以未來最久才會再次使用的頁面作為候選，是理想最少缺頁基準。\n「SJF」：SJF 是 CPU 排程策略，不是頁面置換。若選項出現 Second-chance／二次機會，它其實也是近似 LRU 的頁面置換策略；本題來源答案未列入，不能因此說它不是置換演算法。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 126,
+      "sourceId": "2269",
+      "existingId": null,
+      "question": {
+        "category": "Optimal 頁面置換",
+        "type": "填空題",
+        "stem": "[__1__] algorithm is a benchmark for lowest page faults.(Please answer in lowercase English)",
+        "options": [],
+        "answer": "optimal",
+        "explanation": "核心觀念：Optimal 對已知參考序列可產生最少缺頁次數，常作為其他演算法的比較基準；一般線上執行時無法精確預知所有未來引用。\n\n解題步驟：空格問提供最低缺頁率比較基準的策略，填小寫 optimal。它是理想基準，不代表作業系統總能直接實作完全相同的預知行為。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 127,
+      "sourceId": "2354",
+      "existingId": null,
+      "question": {
+        "category": "缺頁處理流程",
+        "type": "單選題",
+        "stem": "What occurs when a process references a page that is not currently in physical memory?",
+        "options": [
+          "Page Fault",
+          "Kernel panic",
+          "System crash",
+          "Segmentation fault"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：程序引用合法但尚未駐留的頁面時，硬體會產生 page fault，由核心判斷原因並處理。若是合法的非駐留頁，載入完成後可重啟原指令。\n\n解題步驟：看到「引用的頁面目前不在實體記憶體」，應辨認為頁面錯誤。若位址非法，則必須拒絕存取，不能靠載入頁面修復。\n\n選項判讀：\n「Page Fault」：程序引用合法但尚未駐留的頁面時，硬體會產生 page fault，由核心判斷原因並處理。\n「Kernel panic」：核心恐慌與系統當機不是正常缺頁處理的必然結果；分段錯誤常用於非法存取的回報，不能代替合法非駐留頁的 page fault。\n「System crash」：核心恐慌與系統當機不是正常缺頁處理的必然結果；分段錯誤常用於非法存取的回報，不能代替合法非駐留頁的 page fault。\n「Segmentation fault」：核心恐慌與系統當機不是正常缺頁處理的必然結果；分段錯誤常用於非法存取的回報，不能代替合法非駐留頁的 page fault。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 128,
+      "sourceId": "2355",
+      "existingId": null,
+      "question": {
+        "category": "虛擬位址空間",
+        "type": "單選題",
+        "stem": "When does a sparse address space occur?",
+        "options": [
+          "Contains large unused holes",
+          "Only one page",
+          "Large physical memory",
+          "Memory full"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：稀疏位址空間是可定址範圍內有許多未使用的孔洞，例如 heap 與 stack 中間的大段範圍。沒有使用的位址不必真的配置 RAM。\n\n解題步驟：先找「位址範圍中大量未使用的空洞」，而不是看機器裝了多少實體記憶體。\n\n選項判讀：\n「Contains large unused holes」：稀疏位址空間是可定址範圍內有許多未使用的孔洞，例如 heap 與 stack 中間的大段範圍。\n「Only one page」：RAM 全滿或特別大描述實體容量與使用量；只有一頁描述頁數，都不能定義位址空間是否稀疏。\n「Large physical memory」：RAM 全滿或特別大描述實體容量與使用量；只有一頁描述頁數，都不能定義位址空間是否稀疏。\n「Memory full」：RAM 全滿或特別大描述實體容量與使用量；只有一頁描述頁數，都不能定義位址空間是否稀疏。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 129,
+      "sourceId": "2356",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Slab",
+        "type": "填空題",
+        "stem": "Slab 分配器利用 [__1__] 來存放相同類型的物件，如 process descriptors。(請用小寫英文回答)",
+        "options": [],
+        "answer": "cache",
+        "explanation": "核心觀念：Slab allocator 以 cache 管理相同型別、相同大小的物件，例如程序描述器。每個 cache 可包含多個 slab，每個 slab 再提供多個物件槽位。\n\n解題步驟：空格問存放同型物件的管理單位，填小寫 cache；不要把它與 CPU 的資料快取硬體完全混為一談。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 130,
+      "sourceId": "2357",
+      "existingId": null,
+      "question": {
+        "category": "虛擬位址空間",
+        "type": "填空題",
+        "stem": "虛擬記憶體的大小受到 [__1__] 系統的位址限制，而非物理記憶體的限制。(請用小寫英文回答)",
+        "options": [],
+        "answer": "computer",
+        "explanation": "核心觀念：虛擬位址空間的可定址範圍受到電腦架構、位址位元數及作業系統配置限制，並不是直接等於安裝的 RAM 容量。\n\n解題步驟：空格後面已有 system，因此填 computer，組成 computer system。若有 b 個有效位址位元，理論上最多區分 2^b 個位址；實作還可能保留部分範圍。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 131,
+      "sourceId": "2358",
+      "existingId": null,
+      "question": {
+        "category": "FIFO 與 Belady 異常",
+        "type": "填空題",
+        "stem": "The phenomenon where page fault rate increases with more frames is called [__1__] anomaly.(Please answer in lowercase English)",
+        "options": [],
+        "answer": "belady's",
+        "explanation": "核心觀念：Belady's anomaly 指某些置換策略在增加可用頁框後，缺頁次數反而上升。這不是所有策略都有的性質；具有包含性質的 LRU 與 Optimal 不會出現這種異常。\n\n解題步驟：題幹空格後已有 anomaly／異常，因此填 belady's，保留英文所有格的撇號；不必再把 anomaly 重複寫入空格。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 132,
+      "sourceId": "2359",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-16",
+      "question": {
+        "category": "Optimal 頁面置換",
+        "type": "多選題",
+        "stem": "Limits of Optimal algorithm?",
+        "options": [
+          "Needs future knowledge",
+          "Used as benchmark",
+          "Not implementable",
+          "Worst performance"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：Optimal 的選擇依賴未來頁面參考。完整預知一般線上程序的未來不可行，所以常在已知 trace 上離線比較，作為能達到的最低缺頁數基準。\n\n解題步驟：需要未來資訊、一般線上無法完美實作、常作基準三項是相連的原因與用途。已知完整 trace 時仍然可以模擬，並非完全不能計算。\n\n選項判讀：\n「Needs future knowledge」：必須知道未來每個頁面的下一次使用位置。\n「Used as benchmark」：已知完整參考序列時可離線模擬，提供最低缺頁數的比較基準。\n「Not implementable」：一般執行中的程序無法完整預知未來引用，因此不能直接完美實作這種預知選擇。\n「Worst performance」：「效能最差」與其最少缺頁次數的理想性質相反；不可實作的限制來自資訊不足，不是它的缺頁數最差。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 133,
+      "sourceId": "2360",
+      "existingId": null,
+      "question": {
+        "category": "記憶體映射檔案",
+        "type": "填空題",
+        "stem": "Memory-mapped file I/O is handled by [__1__].(Please answer in lowercase English, leaving a space between each word)",
+        "options": [],
+        "answer": "demand paging",
+        "explanation": "核心觀念：映射檔案的頁面可在第一次實際引用時，經由缺頁機制由檔案載入。這是以 demand paging 支援映射區的按需 I/O。\n\n解題步驟：題目問的是映射之後的頁面載入機制，填 demand paging，全小寫並留一個空白。建立映射本身仍需系統介面，不代表整個功能完全不用系統呼叫。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 134,
+      "sourceId": "2361",
+      "existingId": null,
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "單選題",
+        "stem": "What is a characteristic of Global Replacement?",
+        "options": [
+          "Pick from all frames",
+          "No replacement allowed",
+          "Pick from process's own frames",
+          "Only replace kernel pages"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：全域置換可從較廣的可置換頁框集合選犧牲頁，不限於目前程序原有的頁框，故程序實際占用的框數可能隨競爭而改變。\n\n解題步驟：選「可從所有框架中挑選」是課程的範圍對比；實務仍可能排除核心不可換出頁、釘選頁或其他受保護框架。\n\n選項判讀：\n「Pick from all frames」：全域置換可從較廣的可置換頁框集合選犧牲頁，不限於目前程序原有的頁框，故程序實際占用的框數可能隨競爭而改變。\n「No replacement allowed」：只從自己的框架選是局部置換；不准置換與只置換核心頁面都不是全域置換的定義。\n「Pick from process's own frames」：只從自己的框架選是局部置換；不准置換與只置換核心頁面都不是全域置換的定義。\n「Only replace kernel pages」：只從自己的框架選是局部置換；不准置換與只置換核心頁面都不是全域置換的定義。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 135,
+      "sourceId": "2362",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "多選題",
+        "stem": "導致抖動 (Thrashing) 的因素可能有哪些？",
+        "options": [
+          "多工程序程度過高",
+          "頻繁的頁面置換",
+          "物理記憶體嚴重不足",
+          "CPU 運算太快"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：當同時活動的程序太多，其工作集總和超過可用頁框，頁面剛換出又被引用，就會頻繁缺頁與置換。實體記憶體不足及過高多工程度因此容易促成抖動。\n\n解題步驟：用「可用框數是否容得下活動工作集」連結多工程度、RAM 不足及頻繁置換三項。\n\n選項判讀：\n「多工程序程度過高」：同時活動程序太多，總工作集需求可能超過可用頁框。\n「頻繁的頁面置換」：頁面剛移出又要移回，頻繁置換與缺頁形成低效率循環。\n「物理記憶體嚴重不足」：可用實體框不足以容納目前經常使用的頁面。\n「CPU 運算太快」：CPU 太快不是此機制的充分原因；關鍵是工作集與頁框不足造成的反覆 I/O，不是處理器時脈本身。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 136,
+      "sourceId": "2363",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-2",
+      "question": {
+        "category": "虛擬記憶體基本觀念",
+        "type": "單選題",
+        "stem": "虛擬記憶體的主要目的是什麼？",
+        "options": [
+          "分離邏輯記憶體與物理記憶體",
+          "增加硬碟速度",
+          "取代 L1 快取",
+          "減少 CPU 負載"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：虛擬記憶體的主要抽象是把程式使用的邏輯記憶體與實體記憶體配置分開。RAM 不必容納程序的全部位址空間，實體頁框可由系統動態配置。\n\n解題步驟：題目問主要目的，先找「邏輯與實體分離」，不要把其他可能的效能效果當成定義。\n\n選項判讀：\n「分離邏輯記憶體與物理記憶體」：虛擬記憶體的主要抽象是把程式使用的邏輯記憶體與實體記憶體配置分開。\n「增加硬碟速度」：增加磁碟速度、降低 CPU 負載與取代 L1 快取都不是此抽象的主要目的；快取與虛擬記憶體可以同時存在。\n「取代 L1 快取」：增加磁碟速度、降低 CPU 負載與取代 L1 快取都不是此抽象的主要目的；快取與虛擬記憶體可以同時存在。\n「減少 CPU 負載」：增加磁碟速度、降低 CPU 負載與取代 L1 快取都不是此抽象的主要目的；快取與虛擬記憶體可以同時存在。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 137,
+      "sourceId": "2364",
+      "existingId": null,
+      "question": {
+        "category": "FIFO 與 Belady 異常",
+        "type": "填空題",
+        "stem": "指的是在增加框架數量時，分頁錯誤率反而上升的現象，稱為 [__1__] 異常。(請用小寫英文回答)",
+        "options": [],
+        "answer": "belady's",
+        "explanation": "核心觀念：Belady's anomaly 指某些置換策略在增加可用頁框後，缺頁次數反而上升。這不是所有策略都有的性質；具有包含性質的 LRU 與 Optimal 不會出現這種異常。\n\n解題步驟：題幹空格後已有 anomaly／異常，因此填 belady's，保留英文所有格的撇號；不必再把 anomaly 重複寫入空格。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 138,
+      "sourceId": "2365",
+      "existingId": null,
+      "question": {
+        "category": "LRU 與近似策略",
+        "type": "單選題",
+        "stem": "Which page-replacement algorithm tracks the count of page references?",
+        "options": [
+          "LFU",
+          "FIFO",
+          "Second-chance",
+          "LRU"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：LFU 是 Least Frequently Used，記錄頁面參照次數，置換計數較少的頁。它看頻率，不是只看最後一次使用的時間。\n\n解題步驟：看到「使用計數／count of page references」，這組選項中應選 LFU。\n\n選項判讀：\n「LFU」：LFU 是 Least Frequently Used，記錄頁面參照次數，置換計數較少的頁。\n「FIFO」：FIFO 看載入先後，LRU 看最後使用時間，Optimal 看未來下一次使用；它們與引用次數的判斷不同。\n「Second-chance」：FIFO 看載入先後，LRU 看最後使用時間，Optimal 看未來下一次使用；它們與引用次數的判斷不同。\n「LRU」：FIFO 看載入先後，LRU 看最後使用時間，Optimal 看未來下一次使用；它們與引用次數的判斷不同。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 139,
+      "sourceId": "2366",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "單選題",
+        "stem": "In demand paging, what does it mean when the valid bit is 0?",
+        "options": [
+          "Page is invalid or on disk",
+          "Page is in cache",
+          "Page is protected",
+          "Page is corrupted"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：在本題的需求分頁模型裡，valid bit 為 0 表示不能直接把該項當作可存取的駐留頁。原因可能是合法頁尚在磁碟，也可能是位址本來就無效。\n\n解題步驟：選「頁面無效或在磁碟上」涵蓋這兩種情況；核心還須檢查是否合法，再決定載入或回報非法存取。\n\n選項判讀：\n「Page is invalid or on disk」：在本題的需求分頁模型裡，valid bit 為 0 表示不能直接把該項當作可存取的駐留頁。\n「Page is in cache」：頁面損毀、受保護與在快取中是不同性質，不能單憑此位元為 0 推論。\n「Page is protected」：頁面損毀、受保護與在快取中是不同性質，不能單憑此位元為 0 推論。\n「Page is corrupted」：頁面損毀、受保護與在快取中是不同性質，不能單憑此位元為 0 推論。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 140,
+      "sourceId": "2371",
+      "existingId": null,
+      "question": {
+        "category": "Optimal 頁面置換",
+        "type": "多選題",
+        "stem": "最優置換演算法 (Optimal) 的限制？",
+        "options": [
+          "需要預知未來",
+          "無法在現實中完美實作",
+          "常用作基準測試",
+          "效能最差"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：Optimal 的選擇依賴未來頁面參考。完整預知一般線上程序的未來不可行，所以常在已知 trace 上離線比較，作為能達到的最低缺頁數基準。\n\n解題步驟：需要未來資訊、一般線上無法完美實作、常作基準三項是相連的原因與用途。已知完整 trace 時仍然可以模擬，並非完全不能計算。\n\n選項判讀：\n「需要預知未來」：必須知道未來每個頁面的下一次使用位置。\n「無法在現實中完美實作」：一般執行中的程序無法完整預知未來引用，因此不能直接完美實作這種預知選擇。\n「常用作基準測試」：已知完整參考序列時可離線模擬，提供最低缺頁數的比較基準。\n「效能最差」：「效能最差」與其最少缺頁次數的理想性質相反；不可實作的限制來自資訊不足，不是它的缺頁數最差。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 141,
+      "sourceId": "2372",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-6",
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "填空題",
+        "stem": "For faster translation, hardware uses [__1__]. (Please answer using English abbreviations in uppercase.)",
+        "options": [],
+        "answer": "tlb",
+        "explanation": "核心觀念：TLB 是 Translation Lookaside Buffer，保存最近用過的位址轉換，讓 MMU 省下部分查頁面表的時間。它快取的是映射，不是一般程式資料本身。\n\n解題步驟：來源與既有題庫收錄答案均為 tlb，本題依你的決定保留小寫。題幹同時要求大寫，實際在原系統作答時請注意其大小寫規則，標準縮寫通常寫 TLB。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 142,
+      "sourceId": "2373",
+      "existingId": null,
+      "question": {
+        "category": "核心記憶體：Slab",
+        "type": "單選題",
+        "stem": "Slab 分配器中的「Slab」由什麼組成？",
+        "options": [
+          "物理上連續的一或多個頁面",
+          "硬碟區塊",
+          "虛擬位址空間",
+          "暫存器"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：此題採經典 Slab 模型：一個 slab 由一個或多個連續頁面組成，再切成適合同型物件的槽位。cache 是上層的同型物件管理者，可擁有多個 slab。\n\n解題步驟：題目問 slab 由什麼組成，選一個或多個物理連續頁面；不等於整個虛擬位址空間。\n\n選項判讀：\n「物理上連續的一或多個頁面」：此題採經典 Slab 模型：一個 slab 由一個或多個連續頁面組成，再切成適合同型物件的槽位。\n「硬碟區塊」：硬碟區塊是儲存裝置單位，暫存器是 CPU 小型儲存元件，虛擬位址空間是程序看到的抽象範圍，都不是此 slab 的實體頁組成。\n「虛擬位址空間」：硬碟區塊是儲存裝置單位，暫存器是 CPU 小型儲存元件，虛擬位址空間是程序看到的抽象範圍，都不是此 slab 的實體頁組成。\n「暫存器」：硬碟區塊是儲存裝置單位，暫存器是 CPU 小型儲存元件，虛擬位址空間是程序看到的抽象範圍，都不是此 slab 的實體頁組成。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 144,
+      "sourceId": "2375",
+      "existingId": null,
+      "question": {
+        "category": "需求分頁與有效位元",
+        "type": "單選題",
+        "stem": "What is the main use of the modify bit (dirty bit)?",
+        "options": [
+          "Reduce writes on page-out",
+          "Check permissions",
+          "Sort pages",
+          "Speed up CPU"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：修改位元記錄頁面內容是否被寫髒。若頁面沒有修改，換出可直接捨棄其副本；若有修改且必須保存，才需寫回，因此可減少不必要的換出寫入。\n\n解題步驟：選減少 page-out 寫入，不是用此位元加速 CPU 運算。唯讀程式頁常是理解乾淨頁可直接捨棄的例子。\n\n選項判讀：\n「Reduce writes on page-out」：修改位元記錄頁面內容是否被寫髒。\n「Check permissions」：檢查讀寫權限使用保護資訊；排序頁面是置換策略；CPU 運算速度由其他因素決定，都不是 dirty bit 的直接用途。\n「Sort pages」：檢查讀寫權限使用保護資訊；排序頁面是置換策略；CPU 運算速度由其他因素決定，都不是 dirty bit 的直接用途。\n「Speed up CPU」：檢查讀寫權限使用保護資訊；排序頁面是置換策略；CPU 運算速度由其他因素決定，都不是 dirty bit 的直接用途。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 145,
+      "sourceId": "2376",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "多選題",
+        "stem": "What factors contribute to thrashing?",
+        "options": [
+          "High degree of multiprogramming",
+          "Frequent page replacement",
+          "Insufficient physical memory",
+          "CPU too fast"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：當同時活動的程序太多，其工作集總和超過可用頁框，頁面剛換出又被引用，就會頻繁缺頁與置換。實體記憶體不足及過高多工程度因此容易促成抖動。\n\n解題步驟：用「可用框數是否容得下活動工作集」連結多工程度、RAM 不足及頻繁置換三項。\n\n選項判讀：\n「High degree of multiprogramming」：同時活動程序太多，總工作集需求可能超過可用頁框。\n「Frequent page replacement」：頁面剛移出又要移回，頻繁置換與缺頁形成低效率循環。\n「Insufficient physical memory」：可用實體框不足以容納目前經常使用的頁面。\n「CPU too fast」：CPU 太快不是此機制的充分原因；關鍵是工作集與頁框不足造成的反覆 I/O，不是處理器時脈本身。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 146,
+      "sourceId": "2377",
+      "existingId": "community-71b05599-232b-4ffd-b0cd-464b64f67b99-19",
+      "question": {
+        "category": "頁框分配與置換範圍",
+        "type": "多選題",
+        "stem": "常見的分頁分配演算法包括？",
+        "options": [
+          "固定分配",
+          "比例分配",
+          "優先權分配",
+          "動態隨機分配"
+        ],
+        "answer": "A、B、C",
+        "explanation": "核心觀念：頁框可採固定配額、按程序大小比例分配，或按優先權決定配額。這些策略回答的是「每個程序能拿到多少實體頁框」。\n\n解題步驟：逐項辨認配額的依據：固定、比例、優先權。它們不同於在配額內決定換出哪一頁的 FIFO 或 LRU。\n\n選項判讀：\n「固定分配」：為程序設定固定配額；在本題教材的等額情境中，各程序取得同量頁框。\n「比例分配」：按程序大小等比例決定頁框配額。\n「優先權分配」：按程序重要性分配頁框。\n「動態隨機分配」：動態隨機分配不是這組教材列出的分配規則；動態調整本身可能存在，但「隨機」沒有提供此題的配額依據。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 147,
+      "sourceId": "2378",
+      "existingId": null,
+      "question": {
+        "category": "位址轉換與 TLB",
+        "type": "填空題",
+        "stem": "TLB [__1__] 是指 TLB 條目數乘以頁面大小。(請用小寫英文回答)",
+        "options": [],
+        "answer": "reach",
+        "explanation": "核心觀念：在相同頁面大小模型中，TLB reach=TLB entries×page size，表示 TLB 可以同時涵蓋多少位址空間的映射。\n\n解題步驟：題幹已給 entries times page size，空格填 reach。例如 128 項×4 KB=512 KB；混用不同頁面大小時則要加總各項覆蓋量。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 148,
+      "sourceId": "2379",
+      "existingId": null,
+      "question": {
+        "category": "缺頁處理流程",
+        "type": "多選題",
+        "stem": "What steps handle a page fault?",
+        "options": [
+          "Update page table",
+          "Check internal table",
+          "Find free frame",
+          "Read page into frame"
+        ],
+        "answer": "A、B、C、D",
+        "explanation": "核心觀念：缺頁後先檢查內部表格與位址合法性；合法時找空閒頁框，必要時置換，讀入頁面，再更新頁面表並重啟原指令。\n\n解題步驟：四項都屬於這條處理路徑。操作順序是先確認能否存取，再配置與讀入，不能在尚未完成讀入時就把表項標成可用。\n\n選項判讀：\n「Update page table」：讀入完成後更新映射及狀態，讓重新執行的指令能找到頁面。\n「Check internal table」：先查位址是否合法，以及頁面資料在哪裡，避免替非法存取載入資料。\n「Find free frame」：載入之前必須有可用的實體頁框；沒有空框時需先安排置換。\n「Read page into frame」：把合法頁面的資料從後備儲存讀到配置好的頁框。",
+        "images": []
+      }
+    },
+    {
+      "sourceNumber": 149,
+      "sourceId": "2380",
+      "existingId": null,
+      "question": {
+        "category": "抖動與工作集",
+        "type": "單選題",
+        "stem": "The Working-set model is primarily designed to prevent what?",
+        "options": [
+          "Thrashing",
+          "Deadlock",
+          "Segmentation fault",
+          "Priority inversion"
+        ],
+        "answer": "A",
+        "explanation": "核心觀念：工作集模型希望讓活動程序擁有足夠頁框，避免近期需要的頁面反覆換出與載回。因此主要針對的問題是 Thrashing／抖動。\n\n解題步驟：從工作集推算駐留需求，再限制過高多工程度，才是這個模型的用途。\n\n選項判讀：\n「Thrashing」：工作集模型希望讓活動程序擁有足夠頁框，避免近期需要的頁面反覆換出與載回。\n「Deadlock」：死結涉及等待資源形成循環；優先權反轉涉及排程與鎖；非法位址造成的分段錯誤也不是靠工作集模型解決。\n「Segmentation fault」：死結涉及等待資源形成循環；優先權反轉涉及排程與鎖；非法位址造成的分段錯誤也不是靠工作集模型解決。\n「Priority inversion」：死結涉及等待資源形成循環；優先權反轉涉及排程與鎖；非法位址造成的分段錯誤也不是靠工作集模型解決。",
+        "images": []
+      }
+    }
+  ],
+  "decisions": {
+    "skip": [
+      64,
+      99,
+      143
+    ],
+    "tlb": "preserve lowercase; explain uppercase prompt",
+    "ambiguousLRUAndSlab": "preserve source answer with explicit limits",
+    "replacementAlgorithms": "preserve source; explicitly state second chance is also a replacement algorithm"
+  },
+  "references": [
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+    "https://www.kernel.org/doc/gorman/html/understand/understand011.html",
+    "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/9_VirtualMemory.html",
+    "https://learn.microsoft.com/en-us/windows/win32/memory/working-set"
+  ]
+}

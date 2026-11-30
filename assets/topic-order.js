@@ -11,6 +11,7 @@
   'os/synchronization':['臨界區與核心','同步風險','硬體原子指令','Peterson’s Solution','同步工具','Semaphore','Monitor','經典同步案例','Bounded-Buffer','Readers-Writers','Dining Philosophers','系統實作','替代同步方法'],
   'os/deadlocks':['死結定義與影響','死結範例','資源類型','死結必要條件','資源分配圖','處理方法總覽','死結預防','死結避免','安全狀態','銀行家演算法','死結偵測','死結恢復','死結偵測與恢復'],
   'os/L9':['記憶體保護','位址繫結','連續配置與碎片','非連續配置方式','分頁與 TLB','頁表結構','分段','載入、交換與連結','架構案例：ARM／Intel'],
+  'os/L10':['虛擬記憶體基本觀念','虛擬位址空間','位址轉換與 TLB','需求分頁與有效位元','缺頁處理流程','缺頁成本與有效存取時間','頁面置換基本觀念','FIFO 與 Belady 異常','Optimal 頁面置換','LRU 與近似策略','頁框分配與置換範圍','抖動與工作集','寫入時複製','記憶體映射檔案','預分頁與效能調整','核心記憶體分配','核心記憶體：Buddy','核心記憶體：Slab','作業系統實作：Windows'],
   'algorithms/L2':['演算法分析 / RAM','漸進符號與定義','單調性','Floor / Ceiling / 模運算','函數增長率 / Log','Iterative Log / Fibonacci','Factorial / Stirling','Insertion Sort','Merge Sort'],
   'algorithms/L3':['基礎觀念','漸進符號','代入法','遞迴樹','大師定理','技術細節','特殊遞迴','綜合方法'],
   'algorithms/L4':['Heap 基礎','Heap 索引','Heap Property','Max-Heapify','Build-Max-Heap','Heapsort','Priority Queue','Heap 效率','Heap 應用'],
