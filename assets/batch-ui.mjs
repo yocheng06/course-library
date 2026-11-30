@@ -1,6 +1,6 @@
 import "./question-sync.js?v=consistency-20261126";
 import {choiceAnswerMarkup} from './batch-answer.mjs?v=choice-columns-20261127';
-import {resultNextStep} from './batch-next-step.mjs?v=lookup-guidance-20261127';
+import {resultNextStep} from './batch-next-step.mjs?v=source-error-row-20261130';
 import './sync-summary.js?v=flow-clarity-20261103';
 import {createUnitCatalog} from './unit-catalog.mjs?v=admin-units-20261103';
 import {comparisonMarkup,mismatchLabel} from './question-comparison.mjs?v=workflow-improvements-20261102';
@@ -13,9 +13,9 @@ import {
   applyBuiltinOverrides,
   MAX_TEXT,
   normalizeText,
-} from "./batch-model.mjs?v=numeric-slots-20261127";
-import { parseBatchInput } from "./batch-import.mjs?v=quiz-course-transfer-20261125";
-import { setupBatchImport } from "./batch-import-ui.mjs?v=quiz-course-transfer-20261125";
+} from "./batch-model.mjs?v=source-error-row-20261130";
+import { parseBatchInput } from "./batch-import.mjs?v=source-error-row-20261130";
+import { setupBatchImport } from "./batch-import-ui.mjs?v=source-error-row-20261130";
 import {checkResponse,responseKey} from './batch-response.mjs?v=response-check-20261125';
 import { stageUnmatched } from "./submission-inbox.mjs?v=draft-transfer-20261020";
 const $ = (id) => document.getElementById(id);
