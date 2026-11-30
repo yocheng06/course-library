@@ -643,8 +643,8 @@ function withoutFillBlanks(value) {
   return normalizeStem(
     normalizeStem(value).replace(
       /___|(?<![A-Za-z0-9_])\[\d+\](?![A-Za-z0-9_])/gu,
-      "",
-    ),
+      "___",
+    ).replace(/\s*___\s*/g, ""),
   );
 }
 function splitTopLevelAnswer(text, separator) {
