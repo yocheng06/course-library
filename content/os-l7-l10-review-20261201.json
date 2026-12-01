@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
   "course": "os",
-  "status": "approved; publication pending",
+  "status": "published; live content and ordering verified",
   "sourceRevision": "db19b48d027ed3dce8a361c86288b2e18964b6399b5faee1e98133521ce3a7a7",
   "units": [
     {
@@ -4168,5 +4168,21 @@
       "improved": false,
       "categoryChanged": true
     }
-  ]
+  ],
+  "deployment": {
+    "versionId": "36281638-4386-47d2-9b72-abaa22abdb7d",
+    "url": "https://course-library-submissions.orange06.workers.dev/course-library/os.html",
+    "sourceCommit": "1b8b0ed",
+    "verifiedAt": "2026-12-01T11:48:06.779Z",
+    "verifiedAssets": [
+      "os.html",
+      "assets/os-content-explanations.json",
+      "assets/topic-order.js",
+      "assets/course-snapshots/os.json",
+      "assets/batch-library.json"
+    ],
+    "apiExplanationsBackfilled": 33,
+    "protectedQuestionChanges": 0,
+    "unrelatedExplanationChanges": 0
+  }
 }
