@@ -523,18 +523,32 @@ async function parseCoursePracticeHtml(doc, raw, name, imageFiles = [], options 
   const selectedSkips = options.skipPracticeQuestions || [];
   const issueFor = ({block,questionNumber}) => ({fileName:name,number:questionNumber,
     stem:cleanQuestionStem(staticHtmlText(block)),reason:'沒有可辨識的作答欄位'});
-  const missing = candidates.filter(entry => !entry.responseInputs.length &&
+  // Recover only an explicit one-slot text question with a unique, identical
+  // result stem and one nonempty correct answer. No answer is inferred by order.
+  const recovered = candidates.filter(entry => {
+    if(entry.responseInputs.length || entry.shared) return false;
+    const stem=cleanQuestionStem(staticHtmlText(entry.block));
+    if(!/(?:請用[^。\n]*回答|Please answer)/i.test(stem) ||
+       (stem.match(/\[\d+\]|\[__\d+__\]|_{3,}/g)||[]).length!==1 ||
+       !/\[1\]|\[__1__\]|_{3,}/.test(stem)) return false;
+    const key=practiceStemKey(stem);
+    if(candidates.filter(other=>practiceStemKey(cleanQuestionStem(staticHtmlText(other.block)))===key).length!==1) return false;
+    const matches=(options.practiceResultAnswers||[]).filter(result=>practiceStemKey(result.stem)===key);
+    return matches.length===1 && matches[0].correctLines.length===1 && Boolean(matches[0].correctLines[0].trim());
+  });
+  const missing = candidates.filter(entry => !entry.responseInputs.length && !recovered.includes(entry) &&
     !selectedSkips.some(skip => skip.fileName === name && skip.number === entry.questionNumber));
   if (missing.length) {
     const error = new Error(`第 ${missing.map(entry=>entry.questionNumber).join('、')} 個題目區塊的作答欄位無法辨識，沒有匯入任何題目。`);
     error.code = 'practice_questions_without_inputs';
     error.practiceImportIssues = missing.map(issueFor);
-    error.availableQuestionCount = candidates.filter(entry=>entry.responseInputs.length).length;
+    error.availableQuestionCount = candidates.filter(entry=>entry.responseInputs.length||recovered.includes(entry)).length;
     throw error;
   }
-  const skipped = candidates.filter(entry=>!entry.responseInputs.length).map(issueFor);
+  const skipped = candidates.filter(entry=>!entry.responseInputs.length&&!recovered.includes(entry)).map(issueFor);
   for (const {block,shared,responseInputs,questionNumber} of candidates) {
-    if (!responseInputs.length) continue;
+    const recoveredText = recovered.some(entry=>entry.block===block);
+    if (!responseInputs.length && !recoveredText) continue;
     const questionImages = [];
     for (const image of [...(shared?.querySelectorAll("img") || []),...block.querySelectorAll("img")]) {
       if (hidden(image)) continue;
@@ -579,7 +593,7 @@ async function parseCoursePracticeHtml(doc, raw, name, imageFiles = [], options 
     }
     const context = sharedCopy ? staticHtmlText(sharedCopy).split(/\r?\n/).map(cleanText).join('\n').replace(/\n{3,}/g,'\n\n').trim() : '';
     const stem = context ? context + '\n\n' + localStem : localStem;
-    const types = new Set(responseInputs.map((input) => input.type));
+    const types = new Set(recoveredText ? ['text'] : responseInputs.map((input) => input.type));
     if (types.size !== 1 || !["radio", "checkbox", "text"].includes([...types][0]))
       throw new Error(`第 ${questionNumber} 題的題型無法辨識，沒有匯入任何題目。`);
     const inputType = [...types][0];
@@ -608,6 +622,7 @@ async function parseCoursePracticeHtml(doc, raw, name, imageFiles = [], options 
   return {
     __htmlQuestionImport: true,
     __skippedPracticeQuestions: skipped,
+    __recoveredPracticeQuestions: recovered.map(issueFor),
     course,
     unit,
     title,
@@ -783,7 +798,8 @@ function combineCoursePracticeHtml(questionImport, resultImport) {
   }
   return {
     ...questionImport,
-    source: "題目與交卷結果 HTML 已配對；解析留白，送出前請核對答案。",
+    source: "題目與交卷結果 HTML 已配對；解析留白，送出前請核對答案。" +
+      (questionImport.__recoveredPracticeQuestions?.length ? ` 其中 ${questionImport.__recoveredPracticeQuestions.length} 題原檔缺少作答欄位，已依明確填空位置與結果正解恢復匯入。` : ''),
     __answerImportSummary: {
       matchedQuestionCount,
       totalQuestionCount: questionImport.questions.length,
@@ -799,9 +815,12 @@ async function parseCoursePracticeHtmlPair(rawFiles, names, imageFiles = [], opt
     throw new Error("配對匯入需同時選取題目 HTML 與交卷結果 HTML。");
   let questionImport = null,
     resultImport = null;
+  const docs=rawFiles.map(raw=>new DOMParser().parseFromString(raw,"text/html"));
+  const resultPages=docs.map(doc=>parseCoursePracticeResultsHtml(doc));
+  if(resultPages.filter(Boolean).length>1)throw new Error("找到兩份答案結果頁；請只選一份答案 HTML。");
+  const practiceResultAnswers=resultPages.find(Boolean)?.answers||[];
   for (let index = 0; index < rawFiles.length; index++) {
-    const doc = new DOMParser().parseFromString(rawFiles[index], "text/html"),
-      result = parseCoursePracticeResultsHtml(doc);
+    const doc = docs[index], result = resultPages[index];
     if (result) {
       if (resultImport) throw new Error("找到兩份答案結果頁；請只選一份答案 HTML。");
       resultImport = result;
@@ -812,7 +831,7 @@ async function parseCoursePracticeHtmlPair(rawFiles, names, imageFiles = [], opt
       rawFiles[index],
       names[index],
       imageFiles,
-      options,
+      {...options,practiceResultAnswers},
     );
     if (question) {
       if (questionImport) throw new Error("找到兩份題目頁；請只選一份題目 HTML。");
