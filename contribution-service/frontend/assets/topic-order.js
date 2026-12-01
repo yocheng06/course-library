@@ -8,7 +8,7 @@
   'os/threads':['基本觀念','多執行緒優點','多核心與平行程式設計',"Amdahl's Law",'執行緒模型','執行緒函式庫','Java Threads','OpenMP / Implicit Threading','Grand Central Dispatch','Thread Pools / Server','fork / exec','訊號 / Signals','執行緒取消','Thread-local Storage','Windows Threads','Linux Threads'],
   'os/scheduling':['排程基本觀念','評估指標','FCFS／SJF','RR 時間片','優先權／飢餓','多處理器','即時排程','Linux／Windows／Solaris','排程評估模型','進階排程'],
   'os/treasure':['FCFS／FIFO 計算','SJF／SRTF 計算','Round Robin 計算','優先權排程','Rate Monotonic 即時排程','EDF 即時排程','即時排程可行性'],
-  'os/synchronization':['臨界區與核心','同步風險','硬體原子指令','Peterson’s Solution','同步工具','Semaphore','Monitor','經典同步案例','Bounded-Buffer','Readers-Writers','Dining Philosophers','系統實作','替代同步方法'],
+  'os/synchronization':['臨界區與核心','同步風險','硬體原子指令','Peterson’s Solution','同步工具','Semaphore','Monitor','經典同步案例','Bounded-Buffer','Readers-Writers','Dining Philosophers','系統實作','替代同步方法','執行週期與等待佇列'],
   'os/deadlocks':['死結定義與影響','死結範例','資源類型','死結必要條件','資源分配圖','處理方法總覽','死結預防','死結避免','安全狀態','銀行家演算法','死結偵測','死結恢復','死結偵測與恢復'],
   'os/L9':['記憶體保護','位址繫結','連續配置與碎片','非連續配置方式','分頁與 TLB','頁表結構','分段','載入、交換與連結','架構案例：ARM／Intel'],
   'os/L10':['虛擬記憶體基本觀念','虛擬位址空間','位址轉換與 TLB','需求分頁與有效位元','缺頁處理流程','缺頁成本與有效存取時間','頁面置換基本觀念','FIFO 與 Belady 異常','Optimal 頁面置換','LRU 與近似策略','頁框分配與置換範圍','抖動與工作集','寫入時複製','記憶體映射檔案','預分頁與效能調整','核心記憶體分配','核心記憶體：Buddy','核心記憶體：Slab','作業系統實作：Windows'],
@@ -26,7 +26,7 @@
   'os/basics':{'Computer System':'系統組成與硬體資源',Booting:'開機',Interrupt:'中斷',Storage:'儲存與快取','I/O':'I/O 與裝置',Multiprocessing:'多處理器',Cluster:'叢集系統',Multiprogramming:'多程式與分時',Timesharing:'多程式與分時',Process:'程序',Memory:'記憶體',Protection:'保護與安全','Kernel Data Structures':'核心資料結構',P2P:'分散式系統與 P2P',Distributed:'分散式系統與 P2P',Virtualization:'虛擬化',Cloud:'雲端服務','Real-time':'即時系統','Open Source':'開放原始碼'},
   'os/synchronization':{"Peterson's Solution":'Peterson’s Solution'}
  };
- const generic=new Set(['','其他','課程觀念','HTML 匯入','OS 基礎','作業系統基礎','作業系統架構','程序與 IPC','執行緒與多執行緒','CPU 排程','L6 · CPU 排程','L8 · 死結','死結','記憶體管理','基礎與漸進分析','LMS 精確格式','堆積、堆積排序與優先佇列','排序演算法','排序基礎','中位數與順序統計量']);
+ const generic=new Set(['','其他','課程觀念','HTML 匯入','OS 基礎','作業系統基礎','作業系統架構','程序與 IPC','程序同步','虛擬記憶','虛擬記憶體','執行緒與多執行緒','CPU 排程','L6 · CPU 排程','L8 · 死結','死結','記憶體管理','基礎與漸進分析','LMS 精確格式','堆積、堆積排序與優先佇列','排序演算法','排序基礎','中位數與順序統計量']);
  // Rules are used only for generic import categories, never to replace a custom topic.
  const rules={
   'algorithms/L10':[[/裝配線|assembly.line/i,1],[/矩陣|MATRIX_CHAIN/i,2],[/最長共同|LCS|longest.common.subsequence/i,3],[/背包|knapsack|水果/i,4]],
@@ -36,9 +36,10 @@
   'os/threads':[[/Amdahl/i,3],[/signal|信號|訊號/i,11],[/cancel|取消/i,12],[/thread.local|TLS|本地儲存/i,13],[/fork|exec/i,10],[/Windows|TEB|ETHREAD|KTHREAD/i,14],[/Linux|clone\(/i,15],[/Grand.Central|GCD|dispatch.queue/i,8],[/thread.pool|執行緒池|server|伺服器/i,9],[/OpenMP|implicit|隱式/i,7],[/many.to|one.to|two.level|多對|一對|兩層|映射|model/i,4],[/Java/i,6],[/library|函式庫|Pthread/i,5],[/parallel|多核心|平行/i,2],[/benefit|優點|responsiv/i,1]],
   'os/scheduling':[[/Solaris|Windows|Linux|SCHED_/i,7],[/evaluat|deterministic.model|simulation|queueing.model|評估|確定性模型|模擬/i,8],[/real.time|EDF|deadline|Rate.Monotonic|即時|截止|期限/i,6],[/affinity|多處理器|multiprocess|load.balanc|負載平衡|migration|遷移|NUMA/i,5],[/Round.Robin|\bRR\b|時間片|time.quantum/i,3],[/multilevel|多層|priority|優先|starvat|飢餓|aging|老化/i,4],[/SJF|SRTF|FCFS|first.come|shortest|短工作|先到先做|burst.*估計|估計.*burst/i,2],[/waiting.time|turnaround|response.time|throughput|utilization|等待時間|迴轉|周轉|回應時間|吞吐|利用率|latency|延遲/i,1]],
   'os/treasure':[[/Rate.Monotonic|rate.monotonic|\bRM\b|單調速率/i,4],[/Earliest.Deadline|\bEDF\b/i,5],[/Round.Robin|\bRR\b|time.quantum/i,2],[/SJF|SRTF|shortest/i,1],[/FCFS|FIFO|first.come/i,0],[/priority|優先權/i,3],[/deadline|schedulab|feasib|可行性|即時/i,6]],
-  'os/synchronization':[[/Peterson/i,3],[/test.and.set|compare.and.swap|CAS|原子.*指令/i,2],[/bounded.buffer|buffer.*problem|有界緩衝|界限緩衝|生產者|消費者/i,8],[/readers.writers|讀者|寫者/i,9],[/philosopher|哲學家|chopstick|筷子/i,10],[/monitor|監視器/i,6],[/semaphore|信號量|訊號量/i,5],[/Linux|Windows|Java|futex/i,11],[/transaction|memory.transaction|functional|功能式|功能性|immutable|不可變/i,12],[/critical.section|臨界區|progress|bounded.waiting|有限等待/i,0],[/race|競爭|inversion|反轉|deadlock|死結|starvat|飢餓|livelock|活鎖/i,1],[/mutex|spinlock|互斥鎖|自旋/i,4]],
-  'os/deadlocks':[[/Banker|銀行家|Need|Allocation|Available|Max.*矩陣/i,8],[/safe.sequence|safe.state|unsafe|安全序列|安全狀態|不安全/i,7],[/resource.allocation.graph|wait.for|資源分配圖|等待圖|request.edge|assign.*edge/i,3],[/recover|恢復|rollback|回滾|victim|犧牲|process.termination/i,10],[/prevent|預防|打破|破壞/i,5],[/avoidance|避免/i,6],[/detect|偵測/i,9],[/necessary.condition|必要條件|hold.and.wait|circular.wait|mutual.exclusion|no.preemption|佔用與等待|循環等待|無搶佔|互斥/i,2],[/philosopher|哲學家|場景|範例|文件鎖|檔案鎖/i,12],[/resource.type|資源類型/i,1],[/method|策略|處理方法|handling/i,4]],
-  'os/L9':[[/ARM|Intel|x86|PAE/i,8],[/dynamic|swapping|stub|動態|交換|載入|連結/i,7],[/segment|分段/i,6],[/inverted|hashed|hierarch|倒置|雜湊|分層.*頁|頁表結構/i,5],[/TLB|page.number|page.offset|頁號|偏移|frame|分頁/i,4],[/fragment|contiguous|compaction|碎片|連續|壓縮/i,2],[/binding|繫結|綁定|absolute|relocat/i,1],[/base|limit|protection|保護|合法/i,0]],
+  'os/synchronization':[[/CPU.*(?:I\/O|io|等待).*週期|CPU.*執行.*等待.*週期|喚醒.*佇列|awaken.*queue/i,13],[/Peterson/i,3],[/test.and.set|compare.and.swap|CAS|atomic.hardware.instructions|atomic.instructions|原子.*指令/i,2],[/bounded.buffer|buffer.*problem|有界緩衝|界限緩衝|生產者|消費者/i,8],[/readers.writers|讀者|寫者/i,9],[/philosopher|哲學家|chopstick|筷子/i,10],[/monitor|監視器/i,6],[/semaphore|信號量|訊號量|wait\(\).*signal\(\)/i,5],[/Linux|Windows|Solaris|Java|futex/i,11],[/transaction|memory.transaction|functional|功能式|功能性|immutable|不可變/i,12],[/race|競爭|inversion|反轉|deadlock|死結|starvat|飢餓|livelock|活鎖/i,1],[/mutex|spinlock|互斥鎖|自旋/i,4],[/critical.section|臨界區|progress|bounded.waiting|有限等待/i,0]],
+  'os/deadlocks':[[/Banker|銀行家|\bNeed\b|\bAvailable\b|Allocation.*(?:matrix|矩陣)/i,9],[/detect.*recover|偵測.*恢復|handling.*unsafe|處理方法.*不安全/i,12],[/prevent|預防/i,6],[/recover|恢復|rollback|回滾|victim|犧牲|process.termination|process terminates|終止.*(?:程序|進程)/i,11],[/avoidance|避免/i,7],[/safe.sequence|safe.state|unsafe|安全序列|安全狀態|不安全/i,8],[/detect|偵測/i,10],[/resource.allocation.graph|wait.for|資源分配圖|等待圖|request.edge|assign.*edge/i,4],[/necessary.condition|必要條件|hold.and.wait|circular.wait|mutual.exclusion|no.preemption|佔用與等待|循環等待|無搶佔|互斥/i,3],[/philosopher|哲學家|場景|範例|文件鎖|檔案鎖/i,1],[/resource.type|資源類型|preemptable.resources/i,2],[/method|策略|處理方法|handling|非結構化/i,5]],
+  'os/L9':[[/ARM|Intel|x86|PAE/i,8],[/binding|繫結|綁定|absolute|relocat/i,1],[/register.*starting.*physical|暫存器.*起始物理|base.register|limit.register|基底|限制暫存器|valid.?invalid|有效.?無效|保護|合法/i,0],[/dynamic|swapping|stub|動態|交換|載入|連結/i,7],[/segment|分段/i,6],[/inverted|hashed|hierarch|倒置|雜湊|分層.*頁|頁表結構/i,5],[/non.contiguous|非連續.*(?:分配|配置)/i,3],[/fragment|compaction|碎片|壓縮|contiguous|連續/i,2],[/TLB|page.number|page.offset|頁號|偏移|frame|分頁|page.table.*(?:lookup|cache)|頁表.*查詢|地址.*兩部分/i,4]],
+  'os/L10':[[/(?=.*buddy)(?=.*slab)|核心常使用|allocator or/i,15],[/copy.on.write|寫入時複製|parent and child.*share/i,12],[/buddy/i,16],[/slab/i,17],[/page.replacement|頁面置換|沒有空閒框架|no free frames/i,6],[/TLB|MMU|address.translation|位址轉換|地址轉換/i,2],[/thrash|working.set|抖動|工作集/i,11],[/demand.pag|需求分頁|valid|invalid/i,3],[/page.fault|缺頁/i,4],[/核心.*(?:配置|分配)|kernel.*(?:allocation|allocator)/i,15]],
   'algorithms/L2':[[/Stirling|factorial|n!|階乘|史特林/i,6],[/Fibonacci|費氏|Iterative|lg\*|重複對數/i,5],[/Insertion|插入排序/i,7],[/Merge|合併排序|2T\(n\/2\)/i,8],[/monoton|單調|f\(m\)/i,2],[/floor|ceiling|地板|樓板|天花板|模運算|modulo|mod n/i,3],[/RAM|analyz|資源|分析.*(?:目的|時間|空間)|分治法|worst.case|最壞情況.*原因/i,0],[/asymptot|漸進|Θ|Ω|上界|下界|O\(|o\(|ω\(|對稱/i,1],[/log|lg|對數|指數|多項式|exponen/i,4]],
   'algorithms/L3':[[/n\/2\s*\+\s*17|sqrt|平方根|T\(n.?1\)|特殊|變數變換/i,6],[/Master|大師|主定理|Case\s*[123]/i,4],[/substitut|代入|induct|歸納/i,2],[/floor|ceiling|取整|技術細節|邊界/i,5],[/tree|遞迴樹|葉節點|層.*成本/i,3],[/漸進符號|Θ.*Ω|上界.*下界/i,1],[/方法/i,7]],
   'algorithms/L4':[[/Build.Max.Heap|建立.*堆積|建堆/i,4],[/Heapify/i,3],[/Heapsort|堆積排序/i,5],[/priority.queue|優先佇列|Extract.Max|Increase.Key|Insert|Underflow/i,6],[/索引|index|parent|left|right|父節點/i,1],[/property|性質|最小.最大|Min.Max|合法|正確.*heap/i,2],[/應用|application/i,8],[/效率|complexity|複雜度/i,7]],
@@ -48,12 +49,12 @@
  };
  const cache=new WeakMap(),views=new WeakMap();
  function topic(question,course,unit){
-  const key=course+'/'+unit,raw=String(((course==='os'&&['synchronization','deadlocks','L9'].includes(unit)||course==='algorithms'&&unit==='L8')?(typeof window==='object'?window:globalThis).courseExplanationContent?.category(question):null)??question.category??'').trim(),stem=String(question.stem??question.q??'');
+  const key=course+'/'+unit,raw=String(((course==='os'&&['synchronization','deadlocks','L9','L10'].includes(unit)||course==='algorithms'&&unit==='L8')?(typeof window==='object'?window:globalThis).courseExplanationContent?.category(question):null)??question.category??'').trim(),stem=String(question.stem??question.q??'');
   const old=cache.get(question);if(old?.key===key&&old.raw===raw&&old.stem===stem)return old.result;
   const names=catalogs[key]??[],alias=aliases[key]?.[raw];let label=alias||raw;
   if(!alias&&generic.has(raw)){
    const found=rules[key]?.find(([pattern])=>pattern.test(stem));
-   const fallback={'os/basics':0,'os/architecture':1,'os/process':0,'os/threads':0,'os/scheduling':0,'os/treasure':6,'os/synchronization':4,'os/deadlocks':0,'os/L9':3,'algorithms/L2':0,'algorithms/L3':0,'algorithms/L4':0,'algorithms/L5':0,'algorithms/L6':0,'algorithms/L7':0,'algorithms/L10':0};
+   const fallback={'os/basics':0,'os/architecture':1,'os/process':0,'os/threads':0,'os/scheduling':0,'os/treasure':6,'os/synchronization':4,'os/deadlocks':0,'os/L9':3,'os/L10':0,'algorithms/L2':0,'algorithms/L3':0,'algorithms/L4':0,'algorithms/L5':0,'algorithms/L6':0,'algorithms/L7':0,'algorithms/L10':0};
    label=names[found?.[1]??fallback[key]]||raw||'其他主題';
   }
   const result={label,rank:names.includes(label)?names.indexOf(label):names.length};cache.set(question,{key,raw,stem,result});return result;
@@ -102,7 +103,7 @@
   const ordered=[],byUnit=new Map();
   for(const item of decorated){const id=item.entry.unit.id;if(!byUnit.has(id))byUnit.set(id,[]);byUnit.get(id).push(item);}
   for(const [unitId,items]of byUnit){
-   if(course==='os'&&['synchronization','deadlocks','L9'].includes(unitId)||course==='algorithms'&&unitId==='L10'){
+   if(course==='os'&&['synchronization','deadlocks','L9','L10'].includes(unitId)||course==='algorithms'&&unitId==='L10'){
     const blocks=new Map();
     items.forEach((item,position)=>{
      const premise=premiseKey(item.entry.q),key=premise===null?item:JSON.stringify([item.topic.label,premise]);

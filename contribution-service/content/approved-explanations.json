@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-10-16",
+  "reviewedOn": "2026-12-01",
   "sources": {
     "cpu-basics": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/6_CPU_Scheduling.html",
     "cfs": "https://www.kernel.org/doc/html/v6.6/scheduler/sched-design-CFS.html",
@@ -9,7 +9,14 @@
     "ums": "https://learn.microsoft.com/en-us/windows/win32/procthread/user-mode-scheduling",
     "solaris": "https://docs.oracle.com/cd/E53394_01/html/E54815/psched-82475.html",
     "solaris-classes": "https://docs.oracle.com/cd/E26502_01/html/E35303/gen-51573.html",
-    "posix": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap02.html"
+    "posix": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap02.html",
+    "os-sync-20261201": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/6_Synchronization.html",
+    "os-deadlocks-20261201": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html",
+    "os-memory-20261201": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/8_MainMemory.html",
+    "os-virtual-20261201": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/9_VirtualMemory.html",
+    "linux-futex-20261201": "https://man7.org/linux/man-pages/man2/futex.2.html",
+    "linux-5level-20261201": "https://docs.kernel.org/arch/x86/x86_64/5level-paging.html",
+    "kernel-slab-20261201": "https://www.kernel.org/doc/gorman/html/understand/understand011.html"
   },
   "entries": [
     {
@@ -1092,6 +1099,519 @@
       "explanation": "虛擬化存在兩層分派：guest 先挑選自己的程序，hypervisor 再決定對應 vCPU 何時真正使用實體 CPU。若 vCPU 暫時沒被排到，guest 內的重要工作也只能等，可能拉長回應並抵消 guest 的排程安排。\n\n延後的計時器或 vCPU 暫停也可能影響 guest 對時間的觀察，因此選 A、B、D。CPU 密集型任務仍可在 VM 中執行；虛擬時鐘等機制能緩解問題，但不是完全沒有這些影響。",
       "sources": [
         "cpu-basics"
+      ]
+    },
+    {
+      "id": "community-0c3b6bb9-86b1-484c-ba56-635dfae393eb-2",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "In Peterson's Solution, which variable is used to indicate if a process is ready to enter the critical section?",
+      "options": [
+        "flag[i]",
+        "lock",
+        "turn",
+        "mutex"
+      ],
+      "answer": "A",
+      "explanation": "核心觀念：Peterson 解法用 flag 表示想不想進入臨界區，用 turn 解決兩人同時想進入時要讓誰先走。\n\n解題步驟：程序先設 flag[i]=true，表示自己想進入，再把 turn 設成另一程序。若另一人的 flag 也為 true，且 turn 指向對方，自己才等待。題目問的是『準備進入的意願』，所以看 flag[i]，不是 turn。\n\n選項判讀：\n「flag[i]」：記錄程序 i 是否有意願進入臨界區，符合題目。\n「lock」：是一般鎖狀態名稱，不是這個演算法用來記錄各程序意願的陣列。\n「turn」：表示同時競爭時讓哪一位優先，不能單獨代表某程序正在申請進入。\n「mutex」：是互斥工具的通用名稱，不是 Peterson 這裡的意願變數。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-0c3b6bb9-86b1-484c-ba56-635dfae393eb-3",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "一個記憶體事務（memory transaction）是一個對記憶體的讀寫操作序列，這些操作會被以什麼方式執行？",
+      "options": [
+        "原子地",
+        "隨機地",
+        "循序地",
+        "並行地"
+      ],
+      "answer": "A",
+      "explanation": "核心觀念：記憶體事務把一串讀寫視為一個整體：成功就提交，發生衝突時可能中止並重試。\n\n解題步驟：例如把甲帳戶扣 100、乙帳戶加 100 視為同一個事務。其他執行緒應看到提交前或提交後的完整狀態，不能看到只扣錢卻還沒入帳的半成品。這就是原子性；不表示實體 CPU 只用一條指令完成整串操作。\n\n選項判讀：\n「原子地」：符合全部提交或全部中止的整體效果。\n「隨機地」：隨機安排不能保證其他執行緒看不到一半更新的狀態。\n「循序地」：同一執行緒依序執行仍可能與其他執行緒交錯，不等於整串具有原子性。\n「並行地」：事務之間可以並行，但並行本身不是這串讀寫要提供的正確性保證。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-e1e79a8a-9831-47dc-a967-0317ce46db1c-2",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "當一個程序從等待佇列中被喚醒時，它會被放入哪一個佇列？",
+      "options": [
+        "阻塞佇列",
+        "就緒佇列",
+        "運行佇列",
+        "終止佇列"
+      ],
+      "answer": "B",
+      "explanation": "核心觀念：等待事件與等待 CPU 是兩件事：事件還沒完成時是阻塞，事件完成後才有資格競爭 CPU。\n\n解題步驟：先看程序為什麼停下來，再看喚醒代表什麼。磁碟讀取完成或等待的條件成立後，程序由 waiting 轉為 ready，加入就緒佇列；排程器選到它後才變成 running。喚醒不代表立即取得 CPU。\n\n選項判讀：\n「阻塞佇列」：事件還沒完成時才留在這裡；已喚醒表示原等待原因已解除。\n「就緒佇列」：已能執行但尚未取得 CPU，正是喚醒後的去處。\n「運行佇列」：正在 CPU 上執行才是 running；喚醒後通常還要等排程。\n「終止佇列」：程序結束才進入終止狀態，與被喚醒不同。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-e1e79a8a-9831-47dc-a967-0317ce46db1c-4",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "臨界區（Critical-section）是指程序中哪一部分的程式碼？",
+      "options": [
+        "呼叫系統服務的區段",
+        "執行I/O操作的區段",
+        "產生新行程的區段",
+        "改變共享變數的區段"
+      ],
+      "answer": "D",
+      "explanation": "核心觀念：臨界區是程式中存取同一份可變共享資料、需要同步保護的區段。\n\n解題步驟：假設兩個程序都對 counter 加一：先讀值、再加一、最後寫回。若兩者都讀到 5，再各自寫回 6，就少了一次更新。需要保護的是這段共享資料操作，而不是只憑程式是否做 I/O 或系統呼叫判斷。\n\n選項判讀：\n「呼叫系統服務的區段」：系統呼叫內可能有臨界區，但不是所有系統呼叫區段都在改同一共享狀態。\n「執行I/O操作的區段」：I/O 可能牽涉共享裝置，但 I/O 這個功能名稱不是臨界區的定義。\n「產生新行程的區段」：建立程序不必然就是被多個執行者共同存取的那段區域。\n「改變共享變數的區段」：描述了會修改共享資料、必須防止不當交錯的區段，符合題目。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-f1d6201d-3b66-48e3-a229-f47179b9b1e8-2",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "In the Solaris operating system, when does an adaptive mutex switch from busy waiting to blocking?",
+      "options": [
+        "When the lock is held by a non-run-state thread",
+        "When the lock is held by a thread on another CPU",
+        "When the lock is held for a short period",
+        "When the lock is not held"
+      ],
+      "answer": "A",
+      "explanation": "核心觀念：Solaris adaptive mutex 會觀察持鎖執行緒是否正在其他 CPU 上執行，再選擇短暫自旋或阻塞。\n\n解題步驟：持鎖者正在跑時，可能很快釋放鎖，短暫自旋有機會省下切換成本。若持鎖者沒有在任何 CPU 上跑，自己一直轉圈也不能讓它往前完成，因此改成阻塞，把 CPU 讓給可執行工作。這裡要看實際執行狀態，不是只看它是否有資格進入就緒佇列。\n\n選項判讀：\n「When the lock is held by a non-run-state thread」：持鎖者未在執行時，繼續自旋通常無助於釋放鎖，因此應阻塞。\n「When the lock is held by a thread on another CPU」：持鎖者正在另一顆 CPU 執行，正是可能先自旋、等待其很快釋放的情況。\n「When the lock is held for a short period」：預期持鎖時間短通常支持短暫自旋，不能單憑短就決定阻塞。\n「When the lock is not held」：鎖沒有被持有時可直接取得，不需要先自旋或阻塞等待。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-202a3ef2-da3f-47af-91d0-b9ef0c010ede-3",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "Which synchronization tool provides two atomic operations, wait() and signal()?",
+      "options": [
+        "Spinlock",
+        "Monitor",
+        "Mutex Lock",
+        "Semaphore"
+      ],
+      "answer": "D",
+      "explanation": "核心觀念：Semaphore 以一個計數值搭配 wait()、signal() 管理可用資源與等待者；對其狀態的檢查及修改必須具原子性。\n\n解題步驟：例如有 2 個相同資源，初值設為 2。取得一個資源前呼叫 wait，歸還後呼叫 signal；資源用盡時，新的申請者必須等待。題目直接給出這兩個標準操作名稱，因此判斷為 Semaphore。\n\n選項判讀：\n「Spinlock」：重點是鎖忙時持續重試；wait 與 signal 這一對計數操作不是它的標準定義。\n「Monitor」：是封裝共享資料與操作的高階結構；可使用條件變數，但不等同這裡的 semaphore 操作。\n「Mutex Lock」：通常以 acquire/release 或 lock/unlock 表示取得與釋放互斥鎖。\n「Semaphore」：以 wait/signal 操作同步計數與等待，符合題幹。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-e1e79a8a-9831-47dc-a967-0317ce46db1c-3",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "In the monitor solution to the Dining Philosophers Problem, which methods does each philosopher call when trying to eat?",
+      "options": [
+        "test(i)",
+        "pickup(i)",
+        "putdown(i)",
+        "eat()"
+      ],
+      "answer": "B、C",
+      "explanation": "核心觀念：哲學家監視器解法由 pickup(i) 處理申請用餐，putdown(i) 處理用餐後釋放，監視器內部再判斷是否允許相鄰哲學家用餐。\n\n解題步驟：完整生命週期是 pickup(i) → 在監視器外用餐 → putdown(i)。pickup 會設定飢餓狀態並檢查左右鄰居，不能用餐時等待；putdown 會改回思考狀態，並檢查是否可喚醒鄰居。題目列出的是兩個對外協定呼叫；若嚴格只問『開始吃之前』，那個時點呼叫的是 pickup，putdown 是吃完之後。\n\n選項判讀：\n「test(i)」：通常是監視器內用來檢查鄰居狀態的輔助方法，不是每位哲學家的兩個主要對外協定呼叫。\n「pickup(i)」：用餐前申請叉子並等待條件成立，是對外協定的一部分。\n「putdown(i)」：用餐後歸還叉子並讓鄰居有機會進入，是另一個對外協定呼叫。\n「eat()」：代表實際用餐動作；通常在取得允許後、監視器外執行，不是取得與歸還資源的監視器介面。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-202a3ef2-da3f-47af-91d0-b9ef0c010ede-1",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "Which locking mechanisms are implemented using atomic hardware instructions?",
+      "options": [
+        "Read-write locks",
+        "Spinlocks",
+        "Mutexes",
+        "Semaphores"
+      ],
+      "answer": "B、C",
+      "explanation": "核心觀念：鎖必須把『檢查是否空閒』與『宣告自己持有』安全地連在一起，常用 test-and-set 或 compare-and-swap 等硬體原子指令。\n\n解題步驟：若先讀 lock=0、之後才寫 lock=1，兩個 CPU 可能都以為自己拿到鎖。原子讀改寫讓只有一方能成功取得；Spinlock 失敗時重試，Mutex 則可配合等待佇列與阻塞。本題以這兩種鎖原語為分類重點，不能推成其他高階同步工具完全不會用原子指令。\n\n選項判讀：\n「Read-write locks」：是區分讀者與寫者的高階鎖語意，常可建構在原子操作或其他鎖之上；本題未把它列為要辨識的兩種基本鎖原語。\n「Spinlocks」：通常用原子指令競爭鎖狀態，失敗時保持自旋，符合這裡的分類。\n「Mutexes」：取得鎖狀態需要原子性，競爭時還可配合核心阻塞，符合這裡的分類。\n「Semaphores」：是計數與等待的同步抽象，其底層也可能用原子指令或鎖；未選它是在區分抽象層次，不表示它的實作可以不保證原子性。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-0c3b6bb9-86b1-484c-ba56-635dfae393eb-1",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "在非搶佔式核心中，由於程序會執行直到它 ____________ 或 ____________ ，所以臨界區問題不會發生。(請用小寫英文回答 字母間留一個空白)",
+      "options": [],
+      "answer": "exits kernel mode/blocks",
+      "explanation": "核心觀念：非搶佔式核心不會在一般核心程式執行到一半時，任意換成另一個一般核心執行緒。\n\n解題步驟：兩格依序填 exits kernel mode / blocks：目前程序先執行到離開核心模式，或因等待事件而阻塞，才讓其他程序取得執行機會。這裡採單處理器、一般核心執行路徑的簡化模型；多核心並行、核心中斷處理與主動睡眠等情況，仍要處理共享資料同步。題幹的『不會發生』不能擴張成任何系統都不需要鎖。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-0c3b6bb9-86b1-484c-ba56-635dfae393eb-4",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "互斥鎖（Mutex Lock）是一種保護臨界區的簡單工具，透過先 ____________ 鎖然後 ____________ 鎖來實現。(請用英文小寫回答)",
+      "options": [],
+      "answer": "acquire/release",
+      "explanation": "核心觀念：互斥鎖把同一份共享資料的使用權交給單一持有者，其他申請者必須等待。\n\n解題步驟：依序填 acquire / release。先 acquire 取得鎖，再操作受保護的臨界區，完成後 release 釋放。只呼叫 acquire 卻忘記 release，後續申請者可能永遠進不去；先 release 再做操作則沒有真正保護到共享資料。離開臨界區的所有程式路徑都應妥善釋放鎖。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-e1e79a8a-9831-47dc-a967-0317ce46db1c-1",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "The ____________ requirement states that a bound must exist on the number of times that other processes are allowed to enter their critical sections after a process has made a request to enter its critical section and before that request is granted.(請用小寫英文回答 字母間留一個空白)",
+      "options": [],
+      "answer": "bounded waiting",
+      "explanation": "核心觀念：bounded waiting（有限等待）限制的是某程序提出請求後，被其他程序超越的次數。\n\n解題步驟：填 bounded waiting。抓住題幹的『提出請求之後、獲准進入之前、其他人進入的次數有上限』。互斥只限制同時進入的人數；進度只要求臨界區空著時能作出下一位的決定。即使每次都有別人順利進入，若同一人一直被插隊，仍可能滿足進度卻違反有限等待。它也不是固定的毫秒等待上限。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-e1e79a8a-9831-47dc-a967-0317ce46db1c-5",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "In Linux, a ____________ is a hybrid synchronization mechanism that provides efficient mutex between user space and the kernel.(Please answer in lowercase English)",
+      "options": [],
+      "answer": "futex",
+      "explanation": "核心觀念：futex 是 fast user-space locking 的機制，讓沒有競爭時的同步盡量留在使用者空間，必要時才進核心睡眠或喚醒。\n\n解題步驟：填 futex。先在使用者空間用原子操作嘗試取得鎖；成功就不用為這次取得呼叫核心。若發現必須等待，透過 futex 的比較並阻塞操作避免『剛檢查完、通知卻已發生』而漏掉喚醒。釋放方可再喚醒等待者。它支援鎖的實作，但不等於每次上鎖都一定要做系統呼叫。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-e1e79a8a-9831-47dc-a967-0317ce46db1c-6",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "監視器是一種高階抽象概念，它是一個 ____________ 資料型別，其內部變數只能被監視器內的程式碼存取。(請用小寫英文回答)",
+      "options": [],
+      "answer": "abstract",
+      "explanation": "核心觀念：監視器是 abstract data type（抽象資料型別），把共享資料與允許操作該資料的方法封裝在一起。\n\n解題步驟：空格只填 abstract，因為後面已經有『資料型別』。外部程式透過監視器提供的方法存取，不能任意直接改內部變數；監視器並提供互斥執行的安排，必要時用條件變數等待。abstract 表示對外提供介面、隱藏內部實作，不是說資料本身不會改變。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-e1e79a8a-9831-47dc-a967-0317ce46db1c-7",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "In a non-preemptive kernel, the critical-section problem does not occur because a process will run until it ____________ or ____________ .(Please answer in lowercase English, leaving a space between each word)",
+      "options": [],
+      "answer": "exits kernel mode/blocks",
+      "explanation": "核心觀念：非搶佔式核心不會在一般核心程式執行到一半時，任意換成另一個一般核心執行緒。\n\n解題步驟：兩格依序填 exits kernel mode / blocks：目前程序先執行到離開核心模式，或因等待事件而阻塞，才讓其他程序取得執行機會。這裡採單處理器、一般核心執行路徑的簡化模型；多核心並行、核心中斷處理與主動睡眠等情況，仍要處理共享資料同步。題幹的『不會發生』不能擴張成任何系統都不需要鎖。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-f1d6201d-3b66-48e3-a229-f47179b9b1e8-1",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "If process Pi is executing in its ____________ , then no other processes can be executing in their ____________ .(Please answer in lowercase English, leaving a space between each word)",
+      "options": [],
+      "answer": "critical section/critical section",
+      "explanation": "核心觀念：同一共享資源的臨界區必須互斥：有人正在操作它時，其他程序不能同時進入對應的受保護區段。\n\n解題步驟：兩格都填 critical section。重點是保護同一共享資料，例如共同帳戶餘額的讀、改、寫；不是只要程序名稱不同，就能同時改同一份資料。程序的其餘不衝突區段仍可並行。這個要求叫 mutual exclusion；critical section 則是題目兩格要填的程式區段名稱。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-202a3ef2-da3f-47af-91d0-b9ef0c010ede-2",
+      "course": "os",
+      "unit": "synchronization",
+      "stem": "如果程序Pi正在其 ____________ 中執行，則沒有其他程序可以在其 ____________ 中執行。(請用小寫英文回答 字母間留一個空白)",
+      "options": [],
+      "answer": "critical section/critical section",
+      "explanation": "核心觀念：同一共享資源的臨界區必須互斥：有人正在操作它時，其他程序不能同時進入對應的受保護區段。\n\n解題步驟：兩格都填 critical section。重點是保護同一共享資料，例如共同帳戶餘額的讀、改、寫；不是只要程序名稱不同，就能同時改同一份資料。程序的其餘不衝突區段仍可並行。這個要求叫 mutual exclusion；critical section 則是題目兩格要填的程式區段名稱。",
+      "sources": [
+        "os-sync-20261201"
+      ]
+    },
+    {
+      "id": "community-49eea5c8-6d64-4681-8f6f-5d3b0f8fa453-1",
+      "course": "os",
+      "unit": "deadlocks",
+      "stem": "以下哪兩種方法通常被視為死結處理的「非結構化」方法?",
+      "options": [
+        "死結偵測與恢復",
+        "終止程序",
+        "死結預防",
+        "死結避免"
+      ],
+      "answer": "A 、B",
+      "explanation": "核心觀念：本題用『非結構化』指不先靠固定的資源申請規則排除死結，而是在發現問題後偵測或終止程序等處理方式。\n\n解題步驟：先分清處理時機：預防與避免偏向事前限制；偵測後恢復偏向事後處理。程序終止是恢復的其中一個手段，並不是與恢復完全互斥的另一個大類；因此這裡要按照題目採用的分類層次理解，不能背成兩者互不相關。\n\n選項判讀：\n「死結偵測與恢復」：允許先運行、偵測死結後再恢復，符合本題所稱的事後處理。\n「終止程序」：可直接中止死結程序、釋放其持有資源，是本題列入的具體事後手段。\n「死結預防」：事先破壞死結必要條件，屬有規則的預防方式。\n「死結避免」：分配前檢查安全性，屬事前維持安全的安排。",
+      "sources": [
+        "os-deadlocks-20261201"
+      ]
+    },
+    {
+      "id": "community-4718445d-27e0-42d3-ada3-dc83dc590bf1-1",
+      "course": "os",
+      "unit": "deadlocks",
+      "stem": "When a process terminates which resources are released?",
+      "options": [
+        "Resources it requested but did not get",
+        "Resources it may need in the future",
+        "Resources it has already released",
+        "All resources it currently holds"
+      ],
+      "answer": "D",
+      "explanation": "核心觀念：程序終止後會回收它目前仍持有的資源，這也是透過程序終止來解除死結的基礎。\n\n解題步驟：先區分『已持有』與『尚未取得』。終止程序後，它持有的記憶體、檔案參照或鎖等可依系統規則回收，其他程序才有機會繼續。釋放某程序對共享物件的持有權，不等於把所有程序仍在使用的共享物件一併銷毀。\n\n選項判讀：\n「Resources it requested but did not get」：請求但還沒取得的資源不在該程序手中，沒有可由它釋放的持有權。\n「Resources it may need in the future」：未來可能需要不表示目前已分配給它。\n「Resources it has already released」：已釋放的資源已不由它持有，不必再次釋放。\n「All resources it currently holds」：是程序目前真正占用、終止時需要回收的資源，符合。",
+      "sources": [
+        "os-deadlocks-20261201"
+      ]
+    },
+    {
+      "id": "community-c245175e-f801-474b-a887-ba632c616350-1",
+      "course": "os",
+      "unit": "deadlocks",
+      "stem": "Which of the following are advantages of deadlock handling methods?",
+      "options": [
+        "Deadlock prevention: simple to implement",
+        "Deadlock detection and recovery: practical and no prior information needed",
+        "Deadlock avoidance: can handle multiple resource instances",
+        "Deadlock avoidance: high resource utilization"
+      ],
+      "answer": "B、C、D",
+      "explanation": "核心觀念：比較死結處理法時，要看需要哪些事前資訊、適用的資源模型，以及資源利用率與處理成本。\n\n解題步驟：偵測與恢復不必要求每個程序先宣告最大需求，但仍須目前分配與等待資訊。銀行家等避免演算法可處理多實例資源，較保守的全拿資源規則有機會提高利用率；代價是每次配置要做安全檢查。『實用』與『高利用率』都要看情境，不是絕對保證。\n\n選項判讀：\n「Deadlock prevention: simple to implement」：預防可能以簡單規則實作，也可能牽涉難以改造的資源或程式，因此不能籠統保證容易實作。\n「Deadlock detection and recovery: practical and no prior information needed」：在可接受事後偵測及恢復成本的系統中可行，也不必預先宣告全部最大需求，符合本題比較。\n「Deadlock avoidance: can handle multiple resource instances」：銀行家演算法用向量與矩陣追蹤多類、多實例資源，符合。\n「Deadlock avoidance: high resource utilization」：相對於一次取得所有資源等保守預防規則，動態安全分配有機會提升利用率；不是所有工作負載都必然最高。",
+      "sources": [
+        "os-deadlocks-20261201"
+      ]
+    },
+    {
+      "id": "community-c245175e-f801-474b-a887-ba632c616350-2",
+      "course": "os",
+      "unit": "deadlocks",
+      "stem": "Which of the following conditions is the most difficult to address in deadlock prevention?",
+      "options": [
+        "No Preemption",
+        "Circular Wait",
+        "Mutual Exclusion",
+        "Hold and Wait"
+      ],
+      "answer": "C",
+      "explanation": "核心觀念：死結預防要破壞四項必要條件至少一項；其中互斥往往最難直接取消，因為某些資源本質上不能同時共享。\n\n解題步驟：例如列印到一半的裝置或需一致更新的資料，不能任意讓所有程序同時使用。相較之下，可用資源全拿或先放再拿處理佔用並等待，用固定申請順序處理循環等待。每種做法仍有適用限制，不能解讀成其他三項永遠容易處理。\n\n選項判讀：\n「No Preemption」：對可保存、可恢復的資源可設計搶佔；某些資源仍困難，但不是本題採用的主要分類答案。\n「Circular Wait」：可透過所有程序遵守相同資源取得順序來破壞。\n「Mutual Exclusion」：非共享資源仍需互斥使用，無法一概取消，因此符合本題。\n「Hold and Wait」：可要求先一次取得全部所需資源，或申請前釋放既有資源，但會犧牲利用率或造成飢餓風險。",
+      "sources": [
+        "os-deadlocks-20261201"
+      ]
+    },
+    {
+      "id": "community-870107c5-7c5d-431e-aeab-395ac24c57f5-1",
+      "course": "os",
+      "unit": "deadlocks",
+      "stem": "Which deadlock handling method is the simplest but can lead to the lowest resource utilization?",
+      "options": [
+        "Recovery",
+        "Avoidance",
+        "Detection",
+        "Prevention"
+      ],
+      "answer": "D",
+      "explanation": "核心觀念：死結預防採事先限制資源取得的規則，能降低死結形成的機會，但保守限制可能讓資源空著卻不能有效使用。\n\n解題步驟：例如要求一次取得全部所需資源，程序可能先占住稍後才會使用的裝置，別人卻不能使用它；或因湊不齊整組資源而一直等。這解釋了題目所說的低利用率。實際哪種方法最簡單仍依系統而定。\n\n選項判讀：\n「Recovery」：是死結已發生後終止、搶佔或回滾的處理，不是題目這種事前保守規則。\n「Avoidance」：依最大需求等資訊動態檢查安全分配，需要額外計算。\n「Detection」：定期或依事件檢查是否已死結，本身不等於預先限制所有資源取得。\n「Prevention」：可採簡單且保守的申請限制，因此可能降低利用率，符合這裡的比較。",
+      "sources": [
+        "os-deadlocks-20261201"
+      ]
+    },
+    {
+      "id": "community-49eea5c8-6d64-4681-8f6f-5d3b0f8fa453-3",
+      "course": "os",
+      "unit": "deadlocks",
+      "stem": "Deadlock prevention strategies such as breaking the Hold and Wait condition can be implemented by which methods?",
+      "options": [
+        "Allowing processes to request new resources at any time",
+        "Ordering resources and requesting them in a specific order",
+        "Requiring processes to request all resources at once",
+        "When a process requests a new resource, it must release all resources it currently holds"
+      ],
+      "answer": "C、D",
+      "explanation": "核心觀念：破壞 hold and wait 的目標是：程序等待新資源時，不要還持有一批舊資源。\n\n解題步驟：可要求工作開始前一次取得全部所需資源，或在申請新資源前先釋放目前持有的資源。前者避免邊拿邊等，後者讓等待時不占住舊資源。固定申請順序主要破壞的是 circular wait，雖然也是預防法，卻不是本題特別問的條件。\n\n選項判讀：\n「Allowing processes to request new resources at any time」：允許隨時申請新資源仍可能一邊持有、一邊等待，不能保證破壞 hold and wait。\n「Ordering resources and requesting them in a specific order」：固定順序主要防止循環等待，與本題針對的佔用並等待不同。\n「Requiring processes to request all resources at once」：把申請集中到開始前一次完成，符合破壞佔用並等待的做法。\n「When a process requests a new resource, it must release all resources it currently holds」：申請前先放掉舊資源，避免等待時還占用它們，符合。",
+      "sources": [
+        "os-deadlocks-20261201"
+      ]
+    },
+    {
+      "id": "community-352fdebc-473d-4cb0-ae71-f5289ebc5459-4",
+      "course": "os",
+      "unit": "L9",
+      "stem": "Memory protection is implemented by a pair of registers: the ____________ register holds the smallest legal physical address, and the ____________ register specifies the size of the program's address range. (Please answer in English lowercase, one space between letters)",
+      "options": [],
+      "answer": "base/limit",
+      "explanation": "核心觀念：base 暫存器表示程序可用範圍的起點，limit 表示範圍大小，兩者一起決定合法存取界線。\n\n解題步驟：依序填 base / limit。若 base=1000、limit=400，合法實體位址為 1000 到 1399；1400 等於上界，已不合法。以邏輯位移 d 表示時，先檢查 0≤d<limit，再形成 base+d。limit 是大小，不是最後一個合法位址；載入這些暫存器也必須由有權限的核心控制。",
+      "sources": [
+        "os-memory-20261201"
+      ]
+    },
+    {
+      "id": "community-19c0584d-b17e-45d7-a3d4-1d8c769558c9-1",
+      "course": "os",
+      "unit": "L9",
+      "stem": "Load Time address binding requires the compiler to generate ____________ code. (Please answer in English lowercase)",
+      "options": [],
+      "answer": "relocatable",
+      "explanation": "核心觀念：載入時才決定實體起點，編譯器就不能把所有地址事先寫死，必須產生 relocatable（可重定位）程式碼。\n\n解題步驟：填 relocatable。例：程式內的某資料距離起點 40，若載入起點是 1000，最後位址變成 1040；若改載入 3000，則調整成 3040。編譯時已知固定起點才適合 absolute code；若要求執行途中還能搬動，則需要執行時位址轉換支援，不只是載入時重定位。",
+      "sources": [
+        "os-memory-20261201"
+      ]
+    },
+    {
+      "id": "community-bd7ac568-e861-4bf9-aa68-4fca30aa1f0d-1",
+      "course": "os",
+      "unit": "L9",
+      "stem": "Which register is used in contiguous memory allocation to mark the starting physical address of a program?",
+      "options": [
+        "Index Register",
+        "Program Counter",
+        "Base Register",
+        "Limit Register"
+      ],
+      "answer": "C",
+      "explanation": "核心觀念：連續配置模型中，Base Register 保存程序在實體記憶體的起始位置，可用來重定位並配合 Limit Register 保護範圍。\n\n解題步驟：先找題目的關鍵字 starting physical address。若基底是 5000，邏輯位移是 20，轉換後為 5020；位移是否小於 limit 還要另外檢查。起點看 base，大小看 limit。\n\n選項判讀：\n「Index Register」：通常用於陣列等索引計算，不是這個連續配置模型專門保存程序起點的暫存器。\n「Program Counter」：保存接下來要執行的指令位置，不能當成整個程序配置範圍的起點。\n「Base Register」：保存基底或起始位置，符合題幹。\n「Limit Register」：保存可用範圍的大小或界限資訊；在本題模型中不負責表示起點。",
+      "sources": [
+        "os-memory-20261201"
+      ]
+    },
+    {
+      "id": "community-352fdebc-473d-4cb0-ae71-f5289ebc5459-2",
+      "course": "os",
+      "unit": "L9",
+      "stem": "What is the primary purpose of the Valid/Invalid Bit in the page table in paging?",
+      "options": [
+        "I/O control",
+        "Sharing mechanism",
+        "Caching mechanism",
+        "Memory protection"
+      ],
+      "answer": "D",
+      "explanation": "核心觀念：本題的 Valid/Invalid Bit 是分頁保護資訊，用來指出某頁是否屬於程序的合法位址範圍。\n\n解題步驟：CPU 產生位址後，硬體查詢對應頁表條目，並檢查合法性及權限；違反規則時陷入核心處理，而非任意存取別人的記憶體。需求分頁章節也可能用 invalid 表示合法但尚未駐留的頁，核心仍須區分非法存取與需要讀頁，不能把每個 invalid 都直接當成可載入。\n\n選項判讀：\n「I/O control」：I/O 控制涉及裝置與傳輸，不是頁表合法性位元的主要目的。\n「Sharing mechanism」：頁面可否共享由映射與權限等機制安排，這個位元本身不等於共享機制。\n「Caching mechanism」：TLB 等快取可加速查表；合法性位元不是用來快取資料的硬體。\n「Memory protection」：限制程序能存取哪些頁面，符合記憶體保護的用途。",
+      "sources": [
+        "os-memory-20261201"
+      ]
+    },
+    {
+      "id": "community-e8f35dd8-50c7-4479-99e9-a2a066d2fb8e-2",
+      "course": "os",
+      "unit": "L9",
+      "stem": "地址轉換時，CPU 產生的邏輯地址被分為兩部分： ____________ 和 ____________ 。 (請用小寫英文回答，字母間留一個空白)",
+      "options": [],
+      "answer": "page number/page offset",
+      "explanation": "核心觀念：分頁把邏輯位址拆成 page number 與 page offset：前者決定查哪個頁表條目，後者決定頁內哪個位置。\n\n解題步驟：依序填 page number / page offset。若頁大小是 1024 bytes，邏輯位址為 2500，頁號是 floor(2500/1024)=2，位移是 2500 mod 1024=452。查頁表得到頁框 f 後，實體位址是 f×1024+452。轉換改的是頁號對應的頁框，頁內位移保留。",
+      "sources": [
+        "os-memory-20261201"
+      ]
+    },
+    {
+      "id": "community-352fdebc-473d-4cb0-ae71-f5289ebc5459-1",
+      "course": "os",
+      "unit": "L9",
+      "stem": "The ____________ is a special, fast lookup hardware cache used to speed up page table entry lookups. Please answer using English abbreviations in uppercase.",
+      "options": [],
+      "answer": "TLB",
+      "explanation": "核心觀念：TLB 是 Translation Lookaside Buffer，保存最近使用過的頁號到頁框映射，是加速位址轉換的硬體快取。\n\n解題步驟：填大寫 TLB。CPU 需要映射時先查 TLB；命中可較快取得頁框，未命中才依架構查頁表並可能補入 TLB。MMU 是負責執行位址轉換的硬體單元，TLB 是協助它加速的映射快取；TLB miss 也不等於 page fault，因為頁表中的頁面可能已在記憶體。",
+      "sources": [
+        "os-memory-20261201"
+      ]
+    },
+    {
+      "id": "community-7b3028ea-e1a7-4509-9e91-d05ec466bf2b-1",
+      "course": "os",
+      "unit": "L9",
+      "stem": "交換 (Swapping) 將程序從主記憶體移到 ____________ ，這通常是一種快速 ____________ 設備。 (請用小寫英文回答，字母間留一個空白)",
+      "options": [],
+      "answer": "backing store/disk",
+      "explanation": "核心觀念：傳統 swapping 將程序由主記憶體換到 backing store（後備儲存區），需要時再換回。\n\n解題步驟：依序填 backing store / disk。程序暫時不用的內容寫到後備儲存區，可以騰出主記憶體；再次執行前要把所需內容載回並恢復對應。搬移大量資料的磁碟 I/O 是重要成本。這裡描述整個程序換入換出的教學模型，與需求分頁只移動個別頁面的粒度不同。",
+      "sources": [
+        "os-memory-20261201"
+      ]
+    },
+    {
+      "id": "community-352fdebc-473d-4cb0-ae71-f5289ebc5459-3",
+      "course": "os",
+      "unit": "L9",
+      "stem": "為了將 32 位元應用程式的物理地址空間擴展到 4GB 以上，Intel 發展了什麼技術？",
+      "options": [
+        "地址綁定 (Address Binding)",
+        "動態載入 (Dynamic Loading)",
+        "倒置頁表 (Inverted Page Table)",
+        "頁地址擴展 (PAE)"
+      ],
+      "answer": "D",
+      "explanation": "核心觀念：PAE 是 Physical Address Extension，擴大可描述的實體位址範圍，讓 32 位元系統有機會管理超過 4 GB 的實體記憶體。\n\n解題步驟：32 個位元只能直接表示 2^32 個 byte 位址，即 4 GiB。傳統 PAE 改變頁表格式並增加實體位址位元，使系統可映射更大的實體記憶體；它不是把單一 32 位元程序的所有指標自動變成 64 位元。能否實際使用仍與 CPU、作業系統及版本限制有關。\n\n選項判讀：\n「地址綁定 (Address Binding)」：是把程式位址對應到記憶體位址的時機與機制，不是 Intel 這項實體位址擴展技術名稱。\n「動態載入 (Dynamic Loading)」：是需要時才載入常式以減少佔用，不會直接增加硬體可表示的實體位址位元。\n「倒置頁表 (Inverted Page Table)」：是依實體頁框組織頁表的方法，主要涉及頁表空間與查詢，不是這項擴展名稱。\n「頁地址擴展 (PAE)」：正是題目所問的 Physical Address Extension。",
+      "sources": [
+        "os-memory-20261201"
+      ]
+    },
+    {
+      "id": "community-e8f35dd8-50c7-4479-99e9-a2a066d2fb8e-1",
+      "course": "os",
+      "unit": "L9",
+      "stem": "Regarding paging in the Intel x86-64 architecture, which statements are correct?",
+      "options": [
+        "Only 48 bits of addressing are practically implemented",
+        "Uses a four-level paging hierarchy",
+        "Page sizes include 4 KB, 2 MB, and 1 GB",
+        "Does not support Page Address Extension (PAE)"
+      ],
+      "answer": "A、B、C",
+      "explanation": "核心觀念：本題採四級 x86-64 分頁模型：四層索引各取 9 位，加上 4 KB 頁面的 12 位位移，共 9×4+12=48 位有效虛擬位址。\n\n解題步驟：先辨認題目採用的分頁層數，再核對位址寬度與頁大小。四級分頁可配合 4 KB、2 MB、1 GB 頁面；大頁支援須看處理器與配置。現代也有五級分頁擴大位址範圍，因此不能把本題的 48 位推成所有 x86-64 都永遠只有 48 位。\n\n選項判讀：\n「Only 48 bits of addressing are practically implemented」：在本題採用的傳統四級模型中成立；這是模型範圍，不是對所有現代處理器的通則。\n「Uses a four-level paging hierarchy」：四層各負責一部分虛擬頁號索引，符合本題模型。\n「Page sizes include 4 KB, 2 MB, and 1 GB」：是 x86-64 常見的標準頁與大頁大小；硬體支援及配置條件仍須滿足。\n「Does not support Page Address Extension (PAE)」：否定了 PAE 相關的頁表與位址擴展機制，與 x86-64 的分頁設計不符；不能因為已是 64 位元就說完全不支援。",
+      "sources": [
+        "os-memory-20261201",
+        "linux-5level-20261201"
+      ]
+    },
+    {
+      "id": "community-6eb0b022-d74b-4afd-bfdc-b2ee646cc872-1",
+      "course": "os",
+      "unit": "L10",
+      "stem": "為了處理核心記憶體分配，核心常使用 ____________ 分配器或 ____________ 分配器。(請用小寫英文回答)",
+      "options": [],
+      "answer": "buddy/slab",
+      "explanation": "核心觀念：核心配置的需求大小與使用方式不同，Buddy 著重頁框區塊的分割與合併，Slab 著重重複使用固定類型的核心物件。\n\n解題步驟：依序填 buddy / slab。Buddy 從較大的 2 的冪次區塊一路對半切，釋放時檢查同階 buddy 是否也空閒，再嘗試合併。Slab 則把一批頁面切成物件槽，例如重複配置同類核心結構，釋放後可留在快取供下次重用。兩者可分層配合，不是頁面置換演算法，也不能把 slab 的優點解讀成保證完全不發生分頁。",
+      "sources": [
+        "os-virtual-20261201",
+        "kernel-slab-20261201"
+      ]
+    },
+    {
+      "id": "community-f9eb3716-5add-47ce-b7f4-c7ab469498f3-1",
+      "course": "os",
+      "unit": "L10",
+      "stem": "For kernel memory allocation, the kernel often uses the ____________ allocator or ____________ allocator.(Please answer in lowercase English)",
+      "options": [],
+      "answer": "buddy/slab",
+      "explanation": "核心觀念：核心配置的需求大小與使用方式不同，Buddy 著重頁框區塊的分割與合併，Slab 著重重複使用固定類型的核心物件。\n\n解題步驟：依序填 buddy / slab。Buddy 從較大的 2 的冪次區塊一路對半切，釋放時檢查同階 buddy 是否也空閒，再嘗試合併。Slab 則把一批頁面切成物件槽，例如重複配置同類核心結構，釋放後可留在快取供下次重用。兩者可分層配合，不是頁面置換演算法，也不能把 slab 的優點解讀成保證完全不發生分頁。",
+      "sources": [
+        "os-virtual-20261201",
+        "kernel-slab-20261201"
+      ]
+    },
+    {
+      "id": "community-28fd8d84-1515-41b9-8ed6-eb55667392d8-1",
+      "course": "os",
+      "unit": "L10",
+      "stem": "當一個程序需要新框架但沒有空閒框架時，必須執行 [1]。(請用小寫英文回答字母間留一個空白)",
+      "options": [],
+      "answer": "page replacement",
+      "explanation": "核心觀念：需要把合法但不在主記憶體的頁面載入，而可用頁框又用盡時，必須先選出可替換的頁面，這就是 page replacement。\n\n解題步驟：填 page replacement。先選犧牲頁；若內容已修改且需要保留，先寫回後備儲存，再把需要的頁讀進騰出的頁框，更新頁表與相關 TLB 狀態，最後重啟原指令。若尚有空閒頁框則可直接使用；只是 TLB 未命中但頁已在記憶體，也不必因此置換頁面。",
+      "sources": [
+        "os-virtual-20261201"
+      ]
+    },
+    {
+      "id": "community-5149c4ab-7781-431b-84f7-a871017f6ecf-1",
+      "course": "os",
+      "unit": "L10",
+      "stem": "Using [1], parent and child share pages until modification.(Please answer in lowercase English, leaving a space between each word)",
+      "options": [],
+      "answer": "copy on write",
+      "explanation": "核心觀念：copy on write（寫入時複製）先讓父子程序共用同一份實體頁面，直到其中一方真正修改時才複製。\n\n解題步驟：填 copy on write。fork 後先讓兩邊映射到同一實體頁，並用唯讀權限等方式偵測寫入；若一方寫入，核心為它建立私人副本、複製原內容，再更新映射並允許寫入。沒有被修改的頁面就能繼續共用，節省不必要的複製。它與所有修改都立即互相可見的一般共享記憶體不同。",
+      "sources": [
+        "os-virtual-20261201"
       ]
     }
   ]

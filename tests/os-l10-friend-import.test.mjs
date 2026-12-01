@@ -25,7 +25,7 @@ test('reviewed import honors all skip and answer-preservation decisions and supp
 });
 
 test('all 146 source variants can find their answers in batch lookup, including old blank markers and shuffled choices',()=>{
- const rows=snapshot.data.questions.filter(r=>r.unit==='L10');assert.equal(rows.length,146);
+ const rows=snapshot.data.questions.filter(r=>r.unit==='L10');assert.equal(rows.length,150);
  const index=buildIndex(rows.flatMap(row=>expandLibraryQuestion('os','L10',row.question)));
  for(const {sourceNumber,question:q} of review.records){
   const result=matchQuestion({stem:q.stem,type:q.type,options:q.options.map((text,i)=>({label:String.fromCharCode(65+i),text})),issues:[]},index,{course:'os',unit:'L10'});
@@ -35,10 +35,10 @@ test('all 146 source variants can find their answers in batch lookup, including 
 });
 
 test('OS L10 snapshot and runtime have complete explanations, 19 grouped topics and single/multiple/fill order',async()=>{
- const h=await loadCourse('os'),entries=h.config.examEntries(['L10']);assert.equal(entries.length,146);assert.deepEqual(orderingIssues(entries,h.window.courseTopicOrder,'os'),[]);
+ const h=await loadCourse('os'),entries=h.config.examEntries(['L10']);assert.equal(entries.length,150);assert.deepEqual(orderingIssues(entries,h.window.courseTopicOrder,'os'),[]);
  assert.equal(new Set(entries.map(e=>e.topicLabel)).size,19);
  assert(entries.every(e=>h.window.courseQuestionTools.explanationText(e.q).trim()));
  assert(entries.every(e=>e.q.submissionReview?.status!=='pending'));
  assert.deepEqual(JSON.parse(h.document.getElementById('course-community-snapshot').textContent),snapshot);
- const batch=JSON.parse(await read('assets/batch-library.json'));assert.equal(batch.publicSnapshots.os.data.questions.filter(r=>r.unit==='L10').length,146);
+ const batch=JSON.parse(await read('assets/batch-library.json'));assert.equal(batch.publicSnapshots.os.data.questions.filter(r=>r.unit==='L10').length,150);
 });

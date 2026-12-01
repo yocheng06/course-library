@@ -914,7 +914,30 @@ test("approval retries a publication collision and publishes only the remaining 
   );
 });
 
-test("all 76 approved explanations appear in the public API and reviewer view without changing questions or answers", async () => {
+test("L7-L10 reviewed additions backfill all 35 exact question versions, including dynamic units and original submission positions", async () => {
+  const env=await setup();
+  const content=JSON.parse(await readFile(new URL('../content/approved-explanations.json',import.meta.url),'utf8'));
+  const additions=content.entries.filter(e=>e.sources.some(s=>/^os-(?:sync|deadlocks|memory|virtual)-20261201$/.test(s)));
+  assert.equal(additions.length,35);
+  const groups=new Map(),expected=new Map();
+  for(const [i,e] of additions.entries()){
+    const match=e.id.match(/^community-([0-9a-f-]{36})-(\d+)$/),submissionId=match[1],position=Number(match[2])-1;
+    const q={id:e.id,category:'HTML 匯入',type:e.options.length?'多選題':'填空題',stem:e.stem,options:e.options,answer:e.answer,explanation:'',answerProvided:true};
+    const group=groups.get(submissionId)||{course:e.course,unit:e.unit,title:'L7-L10 reviewed fixture',questions:[]};
+    while(group.questions.length<=position)group.questions.push({category:'fixture',type:'填空題',stem:'Unrelated fixture '+group.questions.length,options:[],answer:'fixture',explanation:''});
+    group.questions[position]=q;groups.set(submissionId,group);expected.set(e.id,{q,explanation:e.explanation,index:i,submissionId,unit:e.unit});
+  }
+  for(const [id,payload] of groups)env.sql.prepare("INSERT INTO submissions (id,course,unit,title,payload,status,revision,created_at,note) VALUES (?,?,?,?,?,'approved',2,0,'')").run(id,payload.course,payload.unit,payload.title,JSON.stringify(payload));
+  for(const [id,{q,index,submissionId,unit}] of expected)env.sql.prepare('INSERT INTO public_questions (id,fingerprint,submission_id,course,unit,data,created_at) VALUES (?,?,?,?,?,?,?)').run(id,'l7-l10-review-'+index,submissionId,'os',unit,JSON.stringify(q),index);
+  const result=await call(env,'/api/questions?course=os');assert.equal(result.response.status,200);assert.equal(result.data.questions.length,35);
+  for(const row of result.data.questions){const before=expected.get(row.question.id);assert(before);assert.deepEqual(row.question,{...before.q,explanation:before.explanation});assert.equal(row.unit,before.unit);}
+  const review=await call(env,'/api/review?status=approved',{reviewer:true});assert.equal(review.response.status,200);
+  const visible=new Set();for(const item of review.data.items)for(const q of item.payload.questions){const before=expected.get(q.id);if(!before)continue;assert.equal(q.explanation,before.explanation);visible.add(q.id);}assert.equal(visible.size,35);
+  assert.equal(env.sql.prepare('SELECT count(*) AS n FROM question_history').get().n,35);
+  await call(env,'/api/questions?course=os');assert.equal(env.sql.prepare('SELECT count(*) AS n FROM question_history').get().n,35);
+});
+
+test("original 76 scheduling explanations appear in the public API and reviewer view without changing questions or answers", async () => {
   const env = await setup();
   const content = JSON.parse(
     await readFile(
@@ -922,6 +945,7 @@ test("all 76 approved explanations appear in the public API and reviewer view wi
       "utf8",
     ),
   );
+  content.entries = content.entries.filter(entry => entry.id.startsWith("community-65307e6c-1612-4c30-b48f-0489756453b5-"));
   assert.equal(content.entries.length, 76);
   const submissionId = "65307e6c-1612-4c30-b48f-0489756453b5";
   const questions = content.entries.map((entry) => ({

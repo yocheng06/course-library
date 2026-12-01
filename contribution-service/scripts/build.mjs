@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir, rm, cp } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { questionKey, COURSE_UNITS } from "../worker/model.js";
+import { questionKey, COURSE_UNITS, normalizeUnit } from "../worker/model.js";
 const root = resolve(import.meta.dirname, ".."),
   library = resolve(root, "frontend");
 await rm(resolve(root, "dist"), { recursive: true, force: true });
@@ -32,11 +32,14 @@ const reviewed = JSON.parse(
   await readFile(resolve(root, "content/approved-explanations.json"), "utf8"),
 );
 const explanations = {};
+const validReviewedUnit = (course, unit) => {
+  try { return normalizeUnit(course, unit) === unit; } catch { return false; }
+};
 for (const entry of reviewed.entries) {
   if (
     !/^community-[0-9a-f-]{36}-[1-9]\d*$/.test(entry.id) ||
     explanations[entry.id] ||
-    !COURSE_UNITS[entry.course]?.units[entry.unit] ||
+    !validReviewedUnit(entry.course, entry.unit) ||
     typeof entry.stem !== "string" ||
     !Array.isArray(entry.options) ||
     typeof entry.answer !== "string" ||
