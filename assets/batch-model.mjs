@@ -836,10 +836,15 @@ function imageHashKey(hashes) {
   return Array.isArray(hashes) && hashes.length>0 && hashes.length<=8 && hashes.every(h=>/^[a-f0-9]{64}$/.test(h)) ? JSON.stringify(hashes) : null;
 }
 export function matchQuestion(question, index, { course, unit = "all", completeOnly = false } = {}) {
-  if (question.sourceError === 'missing-answer-control') return {
-    status:'invalid',answer:'',references:[],conditions:[],
-    reason:'原檔缺少作答欄位，無法作答。請核對原頁面；此題保留原題號，後續答案不往前遞補。',
-  };
+  if (question.sourceError === 'missing-answer-control') {
+    const result=matchQuestion({...question,sourceError:undefined},index,{course,unit,completeOnly:true});
+    return {...result,
+      ...(result.status==='matched'?{}:{status:'invalid',answer:'',choiceKey:null,conditions:[],outsideScope:false}),
+      sourceWarning:true,
+      reason:'⚠ 原頁面缺少作答欄位，請核對原頁面。'+
+        (result.status==='matched'?'已依完整題幹、填空數與題庫版本確認答案。':result.reason||'尚無可確認答案。'),
+    };
+  }
   const imageKey = imageHashKey(question.imageHashes);
   const imageMatches = entry => Boolean(imageKey && imageHashKey(entry.imageHashes) === imageKey && entry.imageType && entry.imageType === imageQuestionType(question.type,question.options,null));
   if (imageKey) {

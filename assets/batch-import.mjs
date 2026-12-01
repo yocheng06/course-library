@@ -5,7 +5,7 @@ import {
   normalizeText,
   MAX_TEXT,
   MAX_QUESTIONS,
-} from "./batch-model.mjs?v=source-error-row-20261130";
+} from "./batch-model.mjs?v=warning-answer-20261201";
 import JSON5 from "./vendor/json5.mjs?v=2.2.3";
 
 // Saved exam HTML includes page assets/markup well beyond the question text.
@@ -873,7 +873,7 @@ function htmlQuestions(raw, doc, warnings, metadata) {
           const inferredTextAnswer = !inputs.length && /_{3,}|\[__\d+__\]/.test(prompt);
           const missingControl = !inputs.length && !inferredTextAnswer;
           if (missingControl)
-            warnings.push(`原第 ${number} 題缺少作答欄位，已保留在答案總表並標示無法作答。`);
+            warnings.push(`原第 ${number} 題缺少作答欄位，已保留在答案總表並加上警告，可確認的答案照常顯示。`);
           if (types.size > 1)
             fail(`第 ${number} 題的作答欄位無法辨識，沒有匯入任何題目。`);
           const inputType = inferredTextAnswer || missingControl ? "text" : [...types][0];

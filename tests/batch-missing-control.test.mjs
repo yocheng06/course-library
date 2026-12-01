@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseHTML} from 'linkedom';
 import {parseBatchInput,prepareImport} from '../assets/batch-import.mjs';
-import {buildIndex,matchRecordedQuestions,parseQuestions,formatQuestions} from '../assets/batch-model.mjs';
+import {buildIndex,expandLibraryQuestion,matchRecordedQuestions,parseQuestions,formatQuestions} from '../assets/batch-model.mjs';
 const parse=html=>parseBatchInput(html,{name:'quiz.html',document:parseHTML('<html><body></body></html>').document});
 const block=(n,body)=>`<div class="question-block"><p class="question-text">妖獸 ${n}. </p><div class="question-text">${body}</div></div>`;
 
@@ -39,4 +39,17 @@ test('missing-control markers survive text, draft round trips, and never inherit
  assert.equal(restored[0].stem,'需要新框架 [1]');
  const rows=matchRecordedQuestions(restored,buildIndex([]),{course:'os'});
  assert.equal(rows[0].status,'invalid');assert.equal(rows[0].answer,'');assert.deepEqual(rows[0].references,[]);
+});
+
+
+test('missing controls permit only complete, unambiguous bank matches and retain the source warning',()=>{
+ const prompt='需要新框架 [1]。(請用小寫英文回答)';
+ const parsed=parse('<form id="practice-quiz-form">'+block(22,prompt)+'</form>');
+ const entry=(id,answer,stem=prompt)=>expandLibraryQuestion('os','L10',{id,stem,answer,type:'填空題',options:[]});
+ const lookup=entries=>matchRecordedQuestions(parsed.questions,buildIndex(entries),{course:'os'})[0];
+ const result=lookup(entry('one','page replacement'));
+ assert.equal(result.status,'matched');assert.equal(result.answer,'page replacement');assert(result.sourceWarning);
+ assert.match(result.reason,/原頁面缺少作答欄位/);assert.equal(result.question.sourceError,'missing-answer-control');
+ assert.equal(lookup([...entry('one','page replacement'),...entry('two','other')]).status,'invalid');
+ assert.equal(lookup(entry('different','page replacement',prompt+' 條件不同')).status,'invalid');
 });

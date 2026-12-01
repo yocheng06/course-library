@@ -13,9 +13,9 @@ import {
   applyBuiltinOverrides,
   MAX_TEXT,
   normalizeText,
-} from "./batch-model.mjs?v=source-error-row-20261130";
-import { parseBatchInput } from "./batch-import.mjs?v=source-error-row-20261130";
-import { setupBatchImport } from "./batch-import-ui.mjs?v=source-error-row-20261130";
+} from "./batch-model.mjs?v=warning-answer-20261201";
+import { parseBatchInput } from "./batch-import.mjs?v=warning-answer-20261201";
+import { setupBatchImport } from "./batch-import-ui.mjs?v=warning-answer-20261201";
 import {checkResponse,responseKey} from './batch-response.mjs?v=response-check-20261125';
 import { stageUnmatched } from "./submission-inbox.mjs?v=draft-transfer-20261020";
 const $ = (id) => document.getElementById(id);
@@ -126,7 +126,7 @@ function markChanged() {
     );
   } catch {}
 }
-function statusLabel(row) { return row.status === "unmatched" && !snapshotCoverage ? "待同步" : labels[row.status]; }
+function statusLabel(row) { if(row.question.sourceError)return row.status==="matched"?"已收錄 ⚠":"尚無可確認答案 ⚠"; return row.status === "unmatched" && !snapshotCoverage ? "待同步" : labels[row.status]; }
 let snapshotCoverage = false;
 let snapshotUnit = "all";
 let restoreUnit = null;
@@ -393,7 +393,7 @@ function combineCourseMatches(questions) {
       return {...matched[0], references: matched.flatMap(row => row.references)};
     }
     return {
-      question: first.question, status: "unmatched", answer: "", exactConflict: true,
+      question: first.question, status: first.question.sourceError ? "invalid" : "unmatched", answer: "", exactConflict: true,
       reason: "兩科都找到符合的題目，但答案或成立條件無法確認一致，請核對下方原題。",
       references: rows.flatMap(row => row.references.map(ref =>
         row.status === "matched" ? {...ref, candidateAnswer: row.answer} : ref)),
@@ -408,7 +408,7 @@ function bankAnswer(row) {
   return esc(row.answer || "尚無可確認答案");
 }
 function renderAnswer(row) {
-  if(row.status==='invalid')return `<strong class="source-error-message">⚠ 原檔缺少作答欄位，請核對原頁面</strong>`;
+  if(row.question.sourceError)return `${bankAnswer(row)}<p class="source-error-message">⚠ 原頁面缺少作答欄位，請核對原頁面</p>`;
   if($("answerMode").value!=='check')return bankAnswer(row);
   const response=imageQuestions.find(q=>responseKey(q)===responseKey(row.question))?.savedResponse;
   const check=checkResponse(row,response);
@@ -429,15 +429,15 @@ function renderResults() {
   $("responseSummary").hidden=!checking;
   $("resultsHeading").textContent=checking?'作答核對結果':'答案總表';
   $("responseSummary").textContent=`共 ${results.length} 題：符合 ${checks.filter(c=>c.status==='same').length} 題、不同 ${checks.filter(c=>c.status==='different').length} 題、未作答或未填完整 ${checks.filter(c=>c.status==='unanswered').length} 題、無法確認 ${checks.filter(c=>c.status==='unknown').length} 題。填空依題庫文字核對；其他正確寫法請對照原題與解析確認。`;
-  const shown = results.filter((r,i) => (filter === "all" || r.status === filter) && (!checking || !$("responseOnlyProblems").checked || checks[i].status!=='same'));
-  const invalidRows=results.filter(r=>r.status==='invalid');
+  const shown = results.filter((r,i) => (filter === "all" || (filter === "invalid" ? !!r.question.sourceError : r.status === filter)) && (!checking || !$("responseOnlyProblems").checked || checks[i].status!=='same'));
+  const invalidRows=results.filter(r=>r.question.sourceError);
   $("sourceErrorNotice").hidden=!invalidRows.length;
   $("sourceErrorNotice").innerHTML=invalidRows.length
-    ? `<strong>本次 ${results.length} 題，其中 ${invalidRows.length} 題無法作答。題號與位置均保留，請勿將後面的答案往前填。</strong><div>${invalidRows.map(row=>`<button type="button" class="text-button" data-source-error-index="${results.indexOf(row)}">查看第 ${esc(row.question.number)} 題</button>`).join(' ')}</div>` : '';
+    ? `<strong>⚠ 本次 ${results.length} 題，其中 ${invalidRows.length} 題原頁面缺少作答欄位。可確認的答案照常顯示；題號與位置均保留，請核對原頁面。</strong><div>${invalidRows.map(row=>`<button type="button" class="text-button" data-source-error-index="${results.indexOf(row)}">查看第 ${esc(row.question.number)} 題</button>`).join(' ')}</div>` : '';
   $("resultRows").innerHTML = shown
     .map(
       (row) =>
-        `<tr id="batch-result-${results.indexOf(row)}"${row.status==='invalid'?' class="source-error-row"':''}><th scope="row">${esc(row.question.number)}</th><td class="answer-text">${renderAnswer(row)}${row.conditions?.length ? `<p class="answer-condition"><strong>成立條件</strong><br>${row.conditions.map(esc).join("<br>")}</p>` : ""}</td><td><span class="result-badge ${row.status}">${esc(statusLabel(row))}</span></td><td><details class="question-detail"${row.status==='invalid'?' open':''}><summary>${esc(row.question.stem.slice(0, 90) || "缺少題幹")}</summary><p>${esc(row.question.stem)}</p>${row.question.options.length ? "<ul>" + row.question.options.map((o) => `<li>${esc(o.label)}. ${esc(o.text)}</li>`).join("") + "</ul>" : ""}<p>${esc(row.reason)}</p>${candidateComparison(row)}${row.references.length ? '<ul class="source-links">' + row.references.map((ref) => `<li><a href="${sourceURL(ref)}" target="_blank" rel="noopener">${esc(names[ref.course])}・${esc(ref.id)}・開啟${row.status === "matched" ? "收錄" : "候選"}原題 ↗</a>${ref.candidateAnswer!==undefined?`<p>此版本答案：${esc(ref.candidateAnswer||"尚未提供")}</p>`:""}</li>`).join("") + "</ul>" : ""}</details></td></tr>`,
+        `<tr id="batch-result-${results.indexOf(row)}"${row.question.sourceError?' class="source-error-row"':''}><th scope="row">${esc(row.question.number)}</th><td class="answer-text">${renderAnswer(row)}${row.conditions?.length ? `<p class="answer-condition"><strong>成立條件</strong><br>${row.conditions.map(esc).join("<br>")}</p>` : ""}</td><td><span class="result-badge ${row.status}">${esc(statusLabel(row))}</span></td><td><details class="question-detail"${row.question.sourceError?' open':''}><summary>${esc(row.question.stem.slice(0, 90) || "缺少題幹")}</summary><p>${esc(row.question.stem)}</p>${row.question.options.length ? "<ul>" + row.question.options.map((o) => `<li>${esc(o.label)}. ${esc(o.text)}</li>`).join("") + "</ul>" : ""}<p>${esc(row.reason)}</p>${candidateComparison(row)}${row.references.length ? '<ul class="source-links">' + row.references.map((ref) => `<li><a href="${sourceURL(ref)}" target="_blank" rel="noopener">${esc(names[ref.course])}・${esc(ref.id)}・開啟${row.status === "matched" ? "收錄" : "候選"}原題 ↗</a>${ref.candidateAnswer!==undefined?`<p>此版本答案：${esc(ref.candidateAnswer||"尚未提供")}</p>`:""}</li>`).join("") + "</ul>" : ""}</details></td></tr>`,
     )
     .join("");
   for(const [position, row] of shown.entries()) {
@@ -535,7 +535,7 @@ async function compare({waitForManualSync = false, forceSync = false} = {}) {
     $("switchCourse").textContent = `改用${names[otherCourse]}比對`;
     const unmatchedLabel = snapshotCoverage ? "未收錄" : "待同步";
     $("resultCount").textContent =
-      `共 ${results.length} 題・${snapshotScopeLabel}・已收錄 ${count("matched")}・${unmatchedLabel} ${count("unmatched")}${count("invalid")?`・無法作答 ${count("invalid")}`:""}`;
+      `共 ${results.length} 題・${snapshotScopeLabel}・已收錄 ${count("matched")}・${unmatchedLabel} ${count("unmatched")}${parsed.some(q=>q.sourceError)?`・原頁面缺少作答欄位 ${parsed.filter(q=>q.sourceError).length}`:""}`;
     $("expandScope").hidden = !results.some((r) => r.outsideScope);
     $("coverageNotice").hidden = snapshotCoverage;
     $("coverageNotice").textContent = incompleteCoverage;
@@ -592,7 +592,7 @@ $("copyAnswers").addEventListener("click", () => {
     results
       .map(
         (r) =>
-          `${r.question.number}｜${r.status==='invalid'?'⚠ 原檔缺少作答欄位，無法作答':r.answer || "尚無可確認答案"}｜${statusLabel(r)}` +
+          `${r.question.number}｜${r.answer || "尚無可確認答案"}${r.question.sourceError?' ⚠ 原頁面缺少作答欄位':''}｜${statusLabel(r)}` +
           (r.references.some(ref=>ref.candidateAnswer!==undefined)?'\n  候選版本：'+r.references.map(ref=>ref.id+'：'+(ref.candidateAnswer||'尚未提供')).join('；'):'') +
           (r.status === "matched" && r.references.length ? `（${unitNames(r)}）` : "") +
           (r.conditions?.length

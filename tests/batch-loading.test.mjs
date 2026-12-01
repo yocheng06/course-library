@@ -433,17 +433,31 @@ test('malformed source question stays in its row, notice, copied answers and fil
  const valid=n=>`${n}. ${stem}\nA. 短程排程器\nB. 長程排程器`;
  ui.$('batchText').value=valid(16)+'\n\n17. 原題無輸入欄位 [1]\n[原檔缺少作答欄位]\n\n'+valid(18);
  ui.fire('batchForm','submit');
- assert.match(ui.$('resultCount').textContent,/共 3 題.*已收錄 2.*無法作答 1/);
+ assert.match(ui.$('resultCount').textContent,/共 3 題.*已收錄 2.*原頁面缺少作答欄位 1/);
  const rows=ui.$('resultRows').querySelectorAll('tr');assert.equal(rows.length,3);
  assert.equal(rows[1].querySelector('th').textContent,'17');assert(rows[1].classList.contains('source-error-row'));
- assert.match(rows[1].textContent,/原檔缺少作答欄位/);assert(rows[1].querySelector('details').hasAttribute('open'));
+ assert.match(rows[1].textContent,/原頁面缺少作答欄位/);assert(rows[1].querySelector('details').hasAttribute('open'));
  assert.equal(rows[2].querySelector('th').textContent,'18');assert(ui.$('transferUnmatched').disabled);
  assert(!ui.$('sourceErrorNotice').hidden);assert.match(ui.$('sourceErrorNotice').textContent,/查看第 17 題/);
  ui.fire('copyAnswers','click');await tick();
- assert.match(ui.copied[0],/16｜[^\n]+\n17｜⚠ 原檔缺少作答欄位，無法作答｜無法作答\n18｜/);
+ assert.match(ui.copied[0],/16｜[^\n]+\n17｜尚無可確認答案 ⚠ 原頁面缺少作答欄位｜尚無可確認答案 ⚠\n18｜/);
  ui.$('resultFilter').value='matched';ui.fire('resultFilter','change');assert.equal(ui.$('resultRows').querySelectorAll('tr').length,2);
  ui.$('sourceErrorNotice').querySelector('button').dispatchEvent(new ui.context.Event('click',{bubbles:true}));
  assert.equal(ui.$('resultFilter').value,'all');assert.equal(ui.$('resultRows').querySelectorAll('tr').length,3);
  ui.$('resultFilter').value='invalid';ui.fire('resultFilter','change');assert.equal(ui.$('resultRows').querySelectorAll('tr').length,1);
- ui.$('answerMode').value='check';ui.fire('answerMode','change');assert.match(ui.$('resultRows').textContent,/原檔缺少作答欄位/);
+ ui.$('answerMode').value='check';ui.fire('answerMode','change');assert.match(ui.$('resultRows').textContent,/原頁面缺少作答欄位/);
+});
+
+
+test('missing controls still display a verified bank answer with a warning in rows, filters and copied results',async()=>{
+ const prompt='當一個程序需要新框架但沒有空閒框架時，必須執行 [1]。(請用小寫英文回答)';
+ const bank={...structuredClone(base),entries:[...base.entries,toLibraryQuestion('os','scheduling',{id:'replacement',type:'填空題',stem:prompt,options:[],answer:'page replacement'},true)]};
+ const ui=await page(async url=>String(url).startsWith('assets/')?{ok:true,json:async()=>bank}:response([]));await tick();
+ ui.$('batchText').value='22. '+prompt+'\n[原檔缺少作答欄位]';ui.fire('batchForm','submit');
+ assert.match(ui.$('resultCount').textContent,/已收錄 1.*原頁面缺少作答欄位 1/);
+ assert.match(ui.$('resultRows').textContent,/page replacement/);assert.match(ui.$('resultRows').textContent,/⚠ 原頁面缺少作答欄位/);
+ assert.match(ui.$('sourceErrorNotice').textContent,/可確認的答案照常顯示/);assert(ui.$('transferUnmatched').disabled);
+ ui.$('resultFilter').value='invalid';ui.fire('resultFilter','change');assert.equal(ui.$('resultRows').querySelectorAll('tr').length,1);
+ ui.fire('copyAnswers','click');await tick();assert.match(ui.copied[0],/22｜page replacement ⚠ 原頁面缺少作答欄位｜已收錄 ⚠/);
+ ui.$('answerMode').value='check';ui.fire('answerMode','change');assert.match(ui.$('resultRows').textContent,/page replacement/);assert.match(ui.$('resultRows').textContent,/⚠ 原頁面缺少作答欄位/);
 });
