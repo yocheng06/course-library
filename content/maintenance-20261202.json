@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "status": "draft",
+  "status": "published",
   "changes": [
     {
       "course": "os",
@@ -488,5 +488,21 @@
       }
     }
   ],
-  "usage": "configured; official analytics API and response parser verified"
+  "usage": "configured; official analytics API and response parser verified",
+  "publishedAt": "2026-12-02T16:47:35.737Z",
+  "verification": {
+    "commit": "0625cf4",
+    "version": "2026.12.03-maintenance-1",
+    "deploymentId": "7519c486-2da7-4c0e-8811-641b8d810942",
+    "tests": {
+      "frontend": 554,
+      "service": 90,
+      "migration": 7,
+      "failed": 0
+    },
+    "live": "Public community data reread; deployed reading pages, snapshots, batch index and version equal verified release",
+    "preserved": "Question stems, choices, answers, ids and total counts",
+    "usage": "Encrypted secret and official GraphQL response parser verified; signed-in admin display not separately verified",
+    "unitLoading": "Evaluation completed; per-unit loading not implemented"
+  }
 }
