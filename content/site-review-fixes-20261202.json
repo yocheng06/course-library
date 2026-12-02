@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "status": "draft",
+  "status": "published",
   "explanations": [
     {
       "course": "os",
@@ -29,5 +29,16 @@
       "id": "community-d971de46-3a05-4f24-a907-2a0363fed5e3-1",
       "category": "核心資料結構"
     }
-  ]
+  ],
+  "verification": {
+    "deployment": "63d2e656-4f0c-404d-914b-161e19f0cc2c",
+    "codeCommit": "b04eda9",
+    "checksPassed": 648,
+    "liveBatchSample": {
+      "questions": 30,
+      "matched": 30,
+      "previouslyUnmatched": 13
+    },
+    "preservedUpstream": "e0bf01d"
+  }
 }
