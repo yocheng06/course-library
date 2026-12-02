@@ -147,7 +147,7 @@ function normalSolution(q,spec){
   }else if(ask==='incomplete'){
     assumptions.push('以下只是示範：假設全部在 0 ms 到達、TQ＝4 ms；題目本身並未提供這兩個條件。');
     calculation='題面沒有時間片 TQ，也沒有到達時間。RR 的隊列與等待時間會隨這些條件改變，無法唯一排出答案。\n若只作示範，取 TQ＝4、全部 0 ms 到達，P1、P2、P3 的等待時間為 '+result.processes.map(p=>`${p.name}：${p.finish}－0－${p.cpu}＝${p.waiting}`).join('；')+'，平均＝（10＋4＋11）÷3＝8.3333 ms。這個示範不能當成原題已給的條件。';
-    expected='條件不足';pitfall='題庫提供 A（6.25）。要解釋為何能得到 6.25，需要補上老師原本的時間片與到達條件；不能把別題四個行程的 6.25 計算搬過來。';
+    expected='條件不足';pitfall='題庫提供 A（6.25）。要解釋為何能得到 6.25，需要補上原題的時間片與到達條件；不能把別題四個行程的 6.25 計算搬過來。';
   }
   const detail=spec.data==='efirst'&&ask==='turnaround'&&spec.mode==='srtf'?'這組資料的平均 CPU 時間是（2＋3＋2＋4＋6）÷5＝3.4；平均等待也是 3.4，因此平均迴轉必為 3.4＋3.4＝6.8。8.2 是這組資料在不可搶先 SJF 下的平均迴轉時間。':'';
   if(spec.pitfall)pitfall=spec.pitfall;
@@ -222,6 +222,10 @@ export function buildTreasureCuration(rows,{updatedAt='2026-11-01'}={}){
     const solution=spec.kind==='normal'?normalSolution(q,spec):realtimeSolution(q,spec);
     const latest=reviewed.find(r=>r.id===q.id&&r.course==='os');
     if(latest){const identity=JSON.parse(latest.identity);if(q.stem===identity[1]&&JSON.stringify(q.options)===JSON.stringify(identity[2])&&q.answer===identity[3])solution.explanation=latest.explanation;}
+    if(spec.ask==='incomplete'&&/^[A-H]$/.test(q.answer)){
+      const answer=q.options[q.answer.charCodeAt(0)-65]?.replace(/^\s*[A-H][.、]\s*/,'');
+      if(answer)solution.explanation=solution.explanation.replace(`題庫提供的答案保留為 ${q.answer}。`,`題庫提供的答案保留為 「${answer}」。`).replace(`題庫提供 ${q.answer}（${answer}）`,`題庫提供 「${answer}」`);
+    }
     questions[q.id]={sourceSignature:signature(q),imageSources:(q.images||[]).map(i=>typeof i==='string'?i:i.src||i.url||''),category:solution.category,explanation:solution.explanation,workedSolution:solution.workedSolution,clearSubmissionReview:true};
     audit.push({id:q.id,answer:q.answer,...solution.audit});
   }

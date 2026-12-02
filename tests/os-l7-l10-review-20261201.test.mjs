@@ -7,18 +7,19 @@ const report=JSON.parse(await read('content/os-l7-l10-review-20261201.json'));
 const recipes=JSON.parse(await read('content/os-l7-l10-supplement-20261201.json')).recipes;
 const snapshot=JSON.parse(await read('assets/course-snapshots/os.json'));
 
-test('all 669 current L7-L10 questions have explanations and retain grouped topics, premises and type order',async()=>{
+test('the 669 reviewed L7-L10 questions remain covered and correctly grouped alongside newer additions',async()=>{
  const h=await loadCourse('os'),units=['synchronization','deadlocks','L9','L10'];
  assert.deepEqual(report.units.map(u=>u.count),[189,180,150,150]);
  assert.equal(report.units.reduce((n,u)=>n+u.filled,0),29);
  assert.equal(report.units.reduce((n,u)=>n+u.improved,0),6);
  assert.equal(report.units.reduce((n,u)=>n+u.categoriesCorrected,0),34);
- for(const unit of report.units){const entries=h.config.examEntries([unit.unit]);assert.equal(entries.length,unit.count);
+ for(const unit of report.units){const entries=h.config.examEntries([unit.unit]);assert(entries.length>=unit.count);
   assert.deepEqual(orderingIssues(entries,h.window.courseTopicOrder,'os'),[]);
-  assert.equal(JSON.stringify(entries.map(e=>e.id)),JSON.stringify(unit.order.map(e=>e.id)));
+  const originalIds=new Set(unit.order.map(e=>e.id));
+  assert.deepEqual(new Set(entries.filter(e=>originalIds.has(e.id)).map(e=>e.id)),originalIds);
   for(const e of entries)assert(h.window.courseQuestionTools.explanationText(e.q).trim(),e.id);
  }
- assert.equal(h.config.examEntries(units).length,669);
+ assert(h.config.examEntries(units).length>=669);
  assert.equal(JSON.stringify(JSON.parse(h.document.getElementById('course-community-snapshot').textContent)),JSON.stringify(snapshot));
  const batch=JSON.parse(await read('assets/batch-library.json'));
  const strip=data=>JSON.stringify(data,(key,value)=>key==='imageHashes'?undefined:value);

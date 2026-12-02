@@ -8426,6 +8426,197 @@
           "category": "寫入時複製"
         }
       ]
+    },
+    "community-0a4bba7b-cc49-4fd7-ac29-595999e4ace9-1": {
+      "versions": [
+        {
+          "identity": "[\"單選題\",\"UNIX系統中，哪一個系統呼叫用來替換程序的記憶體空間，載入一個新程式？\",[\"fork()\",\"exit()\",\"exec()\",\"wait()\"],\"C\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\nexec() 以新程式映像替換目前程序的程式碼、資料與堆疊。\n\n解題步驟\n例如 shell 先 fork 建立子程序，子程序再 exec 載入指定命令。exec 成功時不返回舊程式的下一行，程序識別碼通常保持相同。\n\n選項判讀\n「fork()」建立子程序，原程序仍存在。\n「exit()」終止目前程序。\n「exec()」用新程式替換目前程序映像。\n「wait()」等待子程序狀態變化。"
+        }
+      ]
+    },
+    "community-0a4bba7b-cc49-4fd7-ac29-595999e4ace9-3": {
+      "versions": [
+        {
+          "identity": "[\"單選題\",\"What is the time for a context switch considered?\",[\"overhead for the system\",\"effective time for the process\",\"normal system operation\",\"useful work for the system\"],\"A\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n上下文切換時間屬於 overhead，也就是管理工作的額外成本。\n\n解題步驟\n切換時保存原程序暫存器、載入下一程序的狀態。在這段時間內沒有替任一程序推進其應用程式指令，因此計作系統額外負擔。\n\n選項判讀\n「overhead for the system」符合切換所需的管理成本。\n「effective time for the process」這段時間沒有推進程序的應用工作。\n「normal system operation」雖然是正常必需操作，此名稱未指出本題要辨認的成本分類。\n「useful work for the system」切換有管理用途，但不計為程序的有效運算。"
+        }
+      ]
+    },
+    "community-65bb3285-deaa-4a2b-bd6d-e4d7877e12a1-1": {
+      "versions": [
+        {
+          "identity": "[\"填空題\",\"The process control block (PCB) contains information associated with each process, also known as the ____________ .(Please answer in lowercase English and leave a blank between words)\",[],\"process control block\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\nPCB 是 process control block，保存某個程序的管理狀態。\n\n解題步驟\n依題庫填 process control block，單字間保留空白。內容包括程序狀態、程式計數器、暫存器、排程及記憶體管理資訊。切換程序時，核心利用這些資訊保存與恢復執行。題幹已先寫 PCB 又問同名詞，語句重複，仍依目前填空要求解讀。"
+        }
+      ]
+    },
+    "community-65bb3285-deaa-4a2b-bd6d-e4d7877e12a1-3": {
+      "versions": [
+        {
+          "identity": "[\"單選題\",\"After a process completes its last statement, what system call does it use to request the operating system to delete it?\",[\"exit()\",\"exec()\",\"fork()\",\"abort()\"],\"A\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n一般程序完成工作後，以 exit() 結束執行並回報狀態。\n\n解題步驟\n核心釋放大部分程序資源，父程序可用 wait 類操作取得結束狀態。UNIX 中仍可能暫存少量結束紀錄，直到父程序回收。\n\n選項判讀\n「exit()」表示正常結束並回報狀態。\n「exec()」替換程式映像，不表示結束程序。\n「fork()」建立另一個程序。\n「abort()」通常用於異常終止，並非本題完成最後敘述後的正常結束。"
+        }
+      ]
+    },
+    "community-65bb3285-deaa-4a2b-bd6d-e4d7877e12a1-2": {
+      "versions": [
+        {
+          "identity": "[\"填空題\",\"The long-term scheduler controls the degree of ____________ , which refers to the number of processes existing in memory at the same time. (Please answer in lowercase English)\",[],\"multiprogramming\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\nmultiprogramming 的程度表示同時留在記憶體中的程序數量。\n\n解題步驟\n長程排程器控制哪些工作被接納進系統，會改變記憶體中的程序總數。因此填 multiprogramming。短程排程器是在已就緒者中選下一個使用 CPU 的程序。"
+        }
+      ]
+    },
+    "community-0a4bba7b-cc49-4fd7-ac29-595999e4ace9-2": {
+      "versions": [
+        {
+          "identity": "[\"多選題\",\"以下哪些是命名管道（Named Pipes）的特性？\",[\"單向通訊\",\"雙向通訊\",\"不需要有父行程與子行程關係\",\"需要有父行程與子行程關係\"],\"B、C\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n命名管道有可識別的名稱，讓沒有父子關係的程序也能找到通訊端點。\n\n解題步驟\n依本題採用的支援雙向命名管道模型，選雙向通訊及不需父子關係。平台差異需分清楚，Windows named pipe 可設為 duplex，POSIX FIFO 通常以單向通道理解，雙向通訊常需兩條 FIFO。\n\n選項判讀\n「單向通訊」在部分平台是正確描述，本題採雙向命名管道模型而未選入。\n「雙向通訊」支援 duplex 的命名管道可雙向交換訊息。\n「不需要有父行程與子行程關係」名稱讓非親屬程序也能開啟同一通道。\n「需要有父行程與子行程關係」命名管道不以父子關係作必要條件。"
+        }
+      ]
+    },
+    "community-0a4bba7b-cc49-4fd7-ac29-595999e4ace9-4": {
+      "versions": [
+        {
+          "identity": "[\"填空題\",\"In the Mach IPC system, the message passing system calls include msg_send(), msg_receive(), and ____________ .(Please answer in lowercase English)\",[],\"msg_rpc()\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\nMach IPC 的基本操作涵蓋傳送、接收，以及將請求與回覆結合的 RPC。\n\n解題步驟\nmsg_send() 送出訊息，msg_receive() 接收訊息，msg_rpc() 表示送出請求後等待回覆的組合操作，因此填 msg_rpc()，保留底線與括號。"
+        }
+      ]
+    },
+    "community-1860bdad-f1c5-4886-b704-22bf113b1264-1": {
+      "versions": [
+        {
+          "identity": "[\"填空題\",\"The Readers-Writers Problem allows ____________ readers to access the shared dataset at the same time, but only a ____________ writer.(Please answer in lowercase English)\",[],\"multiple/single\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n讀者只讀取共享資料，多個讀者可共存。寫者會修改資料，因此需要獨占。\n\n解題步驟\n依序填 multiple/single。讀者數可大於一，但寫者進入時需等其他讀者與寫者都離開。這描述存取相容性，優先讀者或優先寫者則屬另一層的排程政策。",
+          "category": "Readers-Writers"
+        }
+      ]
+    },
+    "community-18dda057-9b65-4c19-bdbd-3baea05b29a0-2": {
+      "versions": [
+        {
+          "identity": "[\"填空題\",\"The Windows scheduler uses dispatcher objects such as mutexes, semaphores, and ____________ for synchronization.(Please answer in lowercase English)\",[],\"events\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\nWindows 的 event 是可被設定或重設的同步物件。\n\n解題步驟\n事件未觸發時，等待者可阻塞。另一執行緒將事件設為 signaled 後，等待者依自動重設或手動重設規則被喚醒。與 mutex、semaphore 同列的物件名稱填複數 events。"
+        }
+      ]
+    },
+    "community-98a38853-e7cc-4ad8-b6d5-53e34b7559f9-2": {
+      "versions": [
+        {
+          "identity": "[\"填空題\",\"The sequence of read-write operations in transactional memory are performed ____________ .(Please answer in lowercase English)\",[],\"atomically\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n交易記憶體把一段讀寫操作視為一筆原子交易。\n\n解題步驟\n成功時整筆提交，衝突或失敗時撤銷或重試，其他執行緒不能把交易中途的部分結果當作已完成狀態。因此填 atomically。原子性不表示內部只執行一條 CPU 指令。"
+        }
+      ]
+    },
+    "community-23aa660f-3ca0-4a7d-ad08-f40a3c4ae52d-4": {
+      "versions": [
+        {
+          "identity": "[\"單選題\",\"When a process is woken up from a waiting queue, which queue is it placed in?\",[\"The terminated queue\",\"The blocked queue\",\"The running queue\",\"The ready queue\"],\"D\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n等待事件完成後，程序由 waiting 轉成 ready，接著仍須等待 CPU。\n\n解題步驟\n例如磁碟讀取完成，程序已具備繼續執行的條件，先進入 ready queue。只有排程器選到它時才進入 running。\n\n選項判讀\n「The terminated queue」用於已終止的程序。\n「The blocked queue」阻塞條件已解除，無需繼續留在此處。\n「The running queue」喚醒不保證立即取得 CPU。\n「The ready queue」表示可執行、正等待排程。"
+        }
+      ]
+    },
+    "community-1860bdad-f1c5-4886-b704-22bf113b1264-2": {
+      "versions": [
+        {
+          "identity": "[\"單選題\",\"在Reader-Writer問題中，允許多個Reader同時存取共享資料集，但Writer則如何？\",[\"必須與其他讀者競爭\",\"優先於讀者存取\",\"只能在沒有讀者或寫者時存取\",\"隨時可以存取\"],\"C\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n寫者修改共享資料時必須獨占，不能和讀者或另一寫者同時進入。\n\n解題步驟\n若已有讀者，寫者先等待。最後一位讀者離開且寫者取得存取權後，才能修改資料。優先權由讀者優先、寫者優先或公平政策另外決定。\n\n選項判讀\n「必須與其他讀者競爭」僅描述競爭，未給出寫入的安全進入條件。\n「優先於讀者存取」不是所有讀寫者版本都採寫者優先。\n「只能在沒有讀者或寫者時存取」這正是寫入時所需的互斥條件。\n「隨時可以存取」可能破壞讀者所見資料的一致性。",
+          "category": "Readers-Writers"
+        }
+      ]
+    },
+    "community-98a38853-e7cc-4ad8-b6d5-53e34b7559f9-1": {
+      "versions": [
+        {
+          "identity": "[\"單選題\",\"Which of the following synchronization tools is a busy-waiting lock mechanism?\",[\"Mutex Lock\",\"Monitor\",\"Condition Variable\",\"Semaphore with waiting queue\"],\"A\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n忙碌等待會在鎖尚未取得時持續檢查，占用 CPU。\n\n解題步驟\n本題依自旋式 acquire 的 mutex lock 解讀，所以選 Mutex Lock。實際 mutex 也可採阻塞式或混合實作，不能只靠 mutex 這個名稱斷定所有平台都自旋。\n\n選項判讀\n「Mutex Lock」在本題自旋取得鎖的模型下成立。\n「Monitor」提供高階互斥與條件等待，不以持續輪詢作定義。\n「Condition Variable」通常讓執行緒等待條件並阻塞。\n「Semaphore with waiting queue」明列等待佇列，等待者可睡眠。"
+        }
+      ]
+    },
+    "community-98a38853-e7cc-4ad8-b6d5-53e34b7559f9-4": {
+      "versions": [
+        {
+          "identity": "[\"單選題\",\"下列哪種機制確保只有一個程序可以同時在監視器（monitor）內活躍？\",[\"抽象資料型別\",\"互斥鎖\",\"訊號量\",\"條件變數\"],\"B\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\nmonitor 以互斥機制限制同一時刻只有一個程序或執行緒在內執行。\n\n解題步驟\n進入 monitor 前先取得其互斥鎖，離開時釋放。條件變數負責等待特定條件，並不單獨取代 monitor 的進入互斥。\n\n選項判讀\n「抽象資料型別」封裝型態與操作，本身未指明互斥手段。\n「互斥鎖」提供獨占進入的鎖定機制。\n「訊號量」可作為實作同步的底層工具，本題辨認 monitor 的互斥進入機制。\n「條件變數」用於條件等待及喚醒。"
+        }
+      ]
+    },
+    "community-98a38853-e7cc-4ad8-b6d5-53e34b7559f9-3": {
+      "versions": [
+        {
+          "identity": "[\"多選題\",\"signal(mutex) 和 signal(full) 都是在有界緩衝區問題的哪一個程序中使用的？\",[\"都不使用\",\"生產者\",\"兩者都使用\",\"消費者\"],\"B\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n生產者放入新資料後，釋放緩衝區互斥鎖，再通知有一個新的滿格。\n\n解題步驟\n標準流程為 wait(empty) → wait(mutex) → 放入資料 → signal(mutex) → signal(full)。因此兩個 signal 同時出現在生產者流程。\n\n選項判讀\n「都不使用」流程需要這些同步操作。\n「生產者」放入資料後釋放鎖並增加 full。\n「兩者都使用」兩者都會 signal(mutex)，但只有生產者會 signal(full)。\n「消費者」消費者移除資料後 signal(empty)。"
+        }
+      ]
+    },
+    "community-23aa660f-3ca0-4a7d-ad08-f40a3c4ae52d-1": {
+      "versions": [
+        {
+          "identity": "[\"多選題\",\"wait(full) and signal(empty) are used in which process of the Bounded-Buffer Problem?\",[\"Consumer\",\"Both use it\",\"Producer\",\"Neither uses it\"],\"A\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n消費者取走一項資料前先確認有滿格，取走後再通知多一個空格。\n\n解題步驟\n消費者流程為 wait(full) → wait(mutex) → 取出資料 → signal(mutex) → signal(empty)，所以本題選 Consumer。\n\n選項判讀\n「Consumer」這兩個操作分別對應取出前有資料及取出後釋放空間。\n「Both use it」生產者使用的是 wait(empty) 與 signal(full)。\n「Producer」放入資料會消耗 empty，增加 full。\n「Neither uses it」這兩個操作確實出現在標準消費者流程。"
+        }
+      ]
+    },
+    "community-23aa660f-3ca0-4a7d-ad08-f40a3c4ae52d-2": {
+      "versions": [
+        {
+          "identity": "[\"多選題\",\"signal(mutex) and signal(full) are both used in which process of the Bounded-Buffer Problem?\",[\"Both use it\",\"Neither uses it\",\"Consumer\",\"Producer\"],\"D\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n生產者放入資料後需要釋放互斥鎖，並增加滿格數量。\n\n解題步驟\n生產者先 wait(empty)、wait(mutex)，寫入一項資料後 signal(mutex)、signal(full)。消費者則增加 empty。\n\n選項判讀\n「Both use it」兩者都釋放 mutex，但只有生產者增加 full。\n「Neither uses it」標準流程有這些操作。\n「Consumer」消費者移除資料後增加 empty。\n「Producer」符合放入資料後的兩個釋放操作。"
+        }
+      ]
+    },
+    "community-23aa660f-3ca0-4a7d-ad08-f40a3c4ae52d-3": {
+      "versions": [
+        {
+          "identity": "[\"多選題\",\"In the Bounded-Buffer Problem, the wait() operation is used for which semaphores?\",[\"empty\",\"full\",\"mutex\",\"synch\"],\"A、C\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\nwait 會先取得計數資源，計數不足時等待。\n\n解題步驟\n依現有答案，題目採生產者的取得流程，先 wait(empty) 保證有空格，再 wait(mutex) 保護緩衝區。完整有界緩衝區的消費者也會 wait(full)，原題未明列生產者範圍，需保留這項語意限制。\n\n選項判讀\n「empty」生產者先取得一個空格。\n「full」消費者確實會使用，題目現有答案只選生產者流程。\n「mutex」生產者與消費者都用它取得互斥存取。\n「synch」不是此標準版本中定義的 semaphore。"
+        }
+      ]
+    },
+    "community-5cd208eb-303c-40f7-81e8-5cd90aed51d2-1": {
+      "versions": [
+        {
+          "identity": "[\"單選題\",\"In the Dining Philosophers Problem, what is the shared dataset?\",[\"Forks\",\"Knives\",\"Bread\",\"Rice\"],\"D\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n哲學家共餐情境中，共享食物是 rice，而 forks 是進食時需取得的共享資源。\n\n解題步驟\n先區分「共享資料集」與「造成互斥競爭的資源」。本題問前者，所以依情境選 Rice。每位哲學家需要左右兩支叉子，才引出資源分配與死結問題。\n\n選項判讀\n「Forks」是競爭的工具資源，本題問共享食物。\n「Knives」標準情境使用叉子。\n「Bread」不是本題採用的共享食物。\n「Rice」符合題目所稱的共享資料集。"
+        }
+      ]
+    },
+    "community-18dda057-9b65-4c19-bdbd-3baea05b29a0-1": {
+      "versions": [
+        {
+          "identity": "[\"單選題\",\"The Dining-Philosophers Problem is a classic synchronization problem used to test what?\",[\"Message passing mechanisms\",\"New synchronization schemes\",\"Resource allocation algorithms\",\"Locking performance\"],\"B\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n哲學家共餐能測試同步方案是否兼顧互斥、持續進展與避免飢餓。\n\n解題步驟\n若每人都先拿一支叉子再等另一支，可能形成環狀等待。改進方案還需檢查有沒有人永遠拿不到資源，因此它常用於驗證新的同步方法。\n\n選項判讀\n「Message passing mechanisms」某些解法可採訊息傳遞，但這不是案例唯一測試目標。\n「New synchronization schemes」是此經典案例主要的教學用途。\n「Resource allocation algorithms」案例與資源分配相關，本題問的是較直接的同步方案測試用途。\n「Locking performance」效能可量測，但只看速度無法驗證同步正確性。"
+        }
+      ]
+    },
+    "community-98a38853-e7cc-4ad8-b6d5-53e34b7559f9-5": {
+      "versions": [
+        {
+          "identity": "[\"多選題\",\"Regarding functional programming languages, which of the following statements are correct?\",[\"Variables are immutable\",\"Erlang and Scala are examples of such languages\",\"They can avoid data races\",\"They do not maintain state\"],\"A、B、C、D\",[]]",
+          "sourceExplanation": "",
+          "explanation": "核心觀念\n以不可變資料與純函式為主的程式設計，可以減少共享可變狀態帶來的資料競爭。\n\n解題步驟\nErlang、Scala 都支援函式式程式設計。此題採理想化的純函式模型理解不可變與不維護可變狀態。Scala 等實際語言也允許可變資料，使用它們不會自動消除所有並行風險。\n\n選項判讀\n「Variables are immutable」在此純函式模型下，建立新值而不原地改動舊值。\n「Erlang and Scala are examples of such languages」兩者都支援函式式風格，但也各有其他語言特性。\n「They can avoid data races」避免共享可變狀態可消除一類讀寫競爭。\n「They do not maintain state」指不維護隱藏的可變狀態，仍可用不可變值或參數明確表示狀態。"
+        }
+      ]
     }
   }
 }

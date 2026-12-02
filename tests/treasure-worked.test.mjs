@@ -65,7 +65,8 @@ test('safe visual walkthrough renders a readable table and ordered time blocks w
 test('page contains matching current treasure snapshot and loads walkthrough before lesson renderer',()=>{
   const html=read('os.html'),{document}=parseHTML(html),snapshot=JSON.parse(document.getElementById('course-community-snapshot').textContent);
   assert.deepEqual(snapshot,JSON.parse(read('assets/course-snapshots/os.json')));
-  assert.deepEqual(snapshot.data.questions.filter(r=>r.unit==='treasure'),rows.map(r=>{const latest=reviewed.find(q=>q.id===r.question.id);return latest?{...r,question:{...r.question,explanation:latest.explanation}}:r;}));
+  const wordingUpdates=JSON.parse(read('content/site-review-fixes-20261202.json')).explanations;
+  assert.deepEqual(snapshot.data.questions.filter(r=>r.unit==='treasure'),rows.map(r=>{const latest=wordingUpdates.find(q=>q.id===r.question.id)||reviewed.find(q=>q.id===r.question.id);return latest?{...r,question:{...r.question,explanation:latest.explanation}}:r;}));
   assert.deepEqual(JSON.parse(document.getElementById('course-os-treasure-curation').textContent),JSON.parse(read('assets/os-treasure-curation.json')));
   assert(html.indexOf('assets/scheduling-walkthrough.js')<html.indexOf('assets/os-learning.js'));
 });
@@ -80,7 +81,7 @@ test('real lesson bootstrap shows all 70 explanations and respects later public 
   assert.equal(config.examEntries(['treasure']).length,70);
   const expectedOrder=JSON.parse(read('assets/os-treasure-curation.json')).order;
   assert.equal(JSON.stringify(config.examEntries(['treasure']).map(e=>e.id)),JSON.stringify(expectedOrder));
-  for(const row of rows){const q=config.questionForEdit(row.question.id);assert(q.workedSolution);assert(q.explanation);assert.equal(q.answer,row.question.answer);assert.equal(q.stem,row.question.stem);}
+  for(const row of rows){const q=config.questionForEdit(row.question.id);assert(q.workedSolution,row.question.id);assert(q.explanation);assert.equal(q.answer,row.question.answer);assert.equal(q.stem,row.question.stem);}
   assert(document.querySelector('.worked-solution table'));
   const revised=structuredClone(rows);revised[0].question.explanation='使用者新增的解析，應優先保留。';
   const imageRow=revised.find(r=>r.question.images?.length);imageRow.question.images[0].src+='?changed=1';
