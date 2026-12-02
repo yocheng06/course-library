@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "status": "published-data; frontend-deployment-pending",
+  "status": "published",
   "course": "algorithms",
   "unit": "L11",
   "title": "貪婪演算法",
@@ -1230,5 +1230,11 @@
       "type": "填空題",
       "number": 60
     }
-  ]
+  ],
+  "deployment": {
+    "version": "2305f6f7-97cf-42b7-9ff4-a7a25774e2e5",
+    "codeCommit": "5604277",
+    "verifiedQuestions": 60,
+    "checksPassed": 643
+  }
 }
