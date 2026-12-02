@@ -18,6 +18,7 @@
   'algorithms/L5':['核心概念','Pivot 與 Partition','遞迴與複雜度','特性與優化'],
   'algorithms/L6':['線性排序與穩定性','比較排序與決策樹','計數排序','基數排序','桶排序'],
   'algorithms/L8':["集合與實作比較","堆疊","佇列","鏈結串列基礎","雙向鏈結串列","鏈結串列操作","環狀串列與哨兵","動態配置與垃圾回收"],
+  'algorithms/L11':['貪婪策略與正確性','活動選擇基本觀念','活動選擇虛擬碼','活動選擇逐步計算','霍夫曼編碼基本觀念','霍夫曼演算法虛擬碼','霍夫曼編碼逐步計算','背包問題與貪婪限制'],
   'algorithms/L10':['動態規劃基礎','裝配線排程','矩陣鏈乘法','最長共同子序列','0/1 背包問題'],
   'algorithms/L9':['雜湊基本觀念與應用','雜湊函數與設計','負載因子與效能','碰撞處理與鏈結法','開放定址法','線性探測','二次探測','雙重雜湊','全域雜湊與完全雜湊'],
   'algorithms/L7':['順序統計量與中位數','最小值與最大值','第二小元素','Partition 分割操作','Randomized-Select','確定性 Select 與中位數的中位數']
@@ -29,6 +30,7 @@
  const generic=new Set(['','其他','課程觀念','HTML 匯入','OS 基礎','作業系統基礎','作業系統架構','程序與 IPC','程序同步','虛擬記憶','虛擬記憶體','執行緒與多執行緒','CPU 排程','L6 · CPU 排程','L8 · 死結','死結','記憶體管理','基礎與漸進分析','LMS 精確格式','堆積、堆積排序與優先佇列','排序演算法','排序基礎','中位數與順序統計量']);
  // Rules are used only for generic import categories, never to replace a custom topic.
  const rules={
+  'algorithms/L11':[[/背包/i,7],[/活動[\s\S]*開始時間/i,3],[/活動[\s\S]*虛擬碼/i,2],[/活動/i,1],[/HUFFMAN/,5],[/出現頻率 \(hundred\)/,6],[/哈夫曼|霍夫曼|編碼方式/i,4]],
   'algorithms/L10':[[/裝配線|assembly.line/i,1],[/矩陣|MATRIX_CHAIN/i,2],[/最長共同|LCS|longest.common.subsequence/i,3],[/背包|knapsack|水果/i,4]],
   'os/basics':[[/kernel.*data.structur|核心.*資料結構/i,12],[/resource.management|資源管理/i,1],[/cloud|雲端/i,15],[/virtuali|虛擬化/i,14],[/cluster|叢集/i,7],[/multiprocess|多處理器|對稱.*非對稱/i,6],[/interrupt|中斷|timer|計時器/i,3],[/bootstrap|boot|開機|initializ\w*.*(?:computer|system).*load.*kernel/i,2],[/cache|storage|儲存|位元|byte|register|暫存器/i,4],[/\bI\/O\b|DMA|裝置|device/i,5],[/protection|security|dual.mode|安全|保護|模式|權限|user.id|group.id/i,11],[/memory|記憶體/i,10],[/multiprogram|timeshar|多程式|分時/i,8],[/process|程序|行程/i,9],[/distributed|network|LAN|WAN|MAN|PAN|peer|分散|網路/i,13],[/real.time|即時/i,16],[/open.source|開源|原始碼/i,17],[/component|組成|硬體|hardware/i,1]],
   'os/architecture':[[/Android|iOS|Dalvik|Cocoa|Aqua|Mac OS X.*GUI/i,5],[/FreeBSD|shell.*fork|shell.*exec|UNIX.*結構|multitasking.*Unix|UNIX kernel/i,6],[/boot|開機|bootstrap|firmware|韌體|crash|dump|損毀|DTrace|profil|效能|tuning|instrument|system.generat/i,4],[/system.call|系統呼叫|API|Win32|POSIX|printf|參數.*傳遞/i,2],[/microkernel|微核心|monolithic|hybrid|混合|分層|layer|module|模組|結構|design|設計|mechanism|policy/i,3],[/CLI|GUI|command.line|shell|interface|使用者介面|system.program|系統程式|指令行|指令列|命令列/i,0],[/service|服務|檔案|資源|protection|protect|保護|security|驗證|Accounting|account management/i,1]],
@@ -49,12 +51,12 @@
  };
  const cache=new WeakMap(),views=new WeakMap();
  function topic(question,course,unit){
-  const key=course+'/'+unit,raw=String(((course==='os'&&['synchronization','deadlocks','L9','L10'].includes(unit)||course==='algorithms'&&unit==='L8')?(typeof window==='object'?window:globalThis).courseExplanationContent?.category(question):null)??question.category??'').trim(),stem=String(question.stem??question.q??'');
+  const key=course+'/'+unit,raw=String(((course==='os'&&['synchronization','deadlocks','L9','L10'].includes(unit)||course==='algorithms'&&['L8','L11'].includes(unit))?(typeof window==='object'?window:globalThis).courseExplanationContent?.category(question):null)??question.category??'').trim(),stem=String(question.stem??question.q??'');
   const old=cache.get(question);if(old?.key===key&&old.raw===raw&&old.stem===stem)return old.result;
   const names=catalogs[key]??[],alias=aliases[key]?.[raw];let label=alias||raw;
   if(!alias&&generic.has(raw)){
    const found=rules[key]?.find(([pattern])=>pattern.test(stem));
-   const fallback={'os/basics':0,'os/architecture':1,'os/process':0,'os/threads':0,'os/scheduling':0,'os/treasure':6,'os/synchronization':4,'os/deadlocks':0,'os/L9':3,'os/L10':0,'algorithms/L2':0,'algorithms/L3':0,'algorithms/L4':0,'algorithms/L5':0,'algorithms/L6':0,'algorithms/L7':0,'algorithms/L10':0};
+   const fallback={'os/basics':0,'os/architecture':1,'os/process':0,'os/threads':0,'os/scheduling':0,'os/treasure':6,'os/synchronization':4,'os/deadlocks':0,'os/L9':3,'os/L10':0,'algorithms/L2':0,'algorithms/L3':0,'algorithms/L4':0,'algorithms/L5':0,'algorithms/L6':0,'algorithms/L7':0,'algorithms/L10':0,'algorithms/L11':0};
    label=names[found?.[1]??fallback[key]]||raw||'其他主題';
   }
   const result={label,rank:names.includes(label)?names.indexOf(label):names.length};cache.set(question,{key,raw,stem,result});return result;
@@ -69,6 +71,16 @@
  function premiseKey(q){
   const text=String(q.stem||q.q||'').trim();if(!text)return null;
   let premise=normalizePremise(text);
+  if(/^已知某檔案中僅包含 6 個字元/.test(text)){
+   const marker=/字元 [a-f]+ 最終霍夫曼編碼/.exec(text);
+   const tail=marker&&normalizePremise(text.slice(marker.index));
+   if(marker&&/^(?:字元 [a-f]+ 最終霍夫曼編碼 ____\s*)+用二進位表示$/.test(tail))premise='huffman-input:'+normalizePremise(text.slice(0,marker.index));
+  }
+  if(/^活動選擇問題/.test(text)&&/開始時間/.test(text)){
+   const marker=/寫出最終最優解集合/.exec(text);
+   const tail=marker&&normalizePremise(text.slice(marker.index));
+   if(marker&&/^寫出最終最優解集合(?:中 沒有被選中的項目)? ____ \(請由編號小的寫到大的 EX a1a2a3a10a11\)$/.test(tail))premise='activity-input:'+normalizePremise(text.slice(0,marker.index));
+  }
   const assembly=window.courseAssemblyLine?.parse(q);
   if(assembly){const {query,...input}=assembly;premise='assembly-input:'+JSON.stringify(input);}
   // The full input table stays in the key. Only recognized requests for output
@@ -103,7 +115,7 @@
   const ordered=[],byUnit=new Map();
   for(const item of decorated){const id=item.entry.unit.id;if(!byUnit.has(id))byUnit.set(id,[]);byUnit.get(id).push(item);}
   for(const [unitId,items]of byUnit){
-   if(course==='os'&&['synchronization','deadlocks','L9','L10'].includes(unitId)||course==='algorithms'&&unitId==='L10'){
+   if(course==='os'&&['synchronization','deadlocks','L9','L10'].includes(unitId)||course==='algorithms'&&['L10','L11'].includes(unitId)){
     const blocks=new Map();
     items.forEach((item,position)=>{
      const premise=premiseKey(item.entry.q),key=premise===null?item:JSON.stringify([item.topic.label,premise]);
