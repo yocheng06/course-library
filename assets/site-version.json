@@ -1,4 +1,4 @@
 {
-  "version": "2026.11.27-read-protection-1",
-  "description": "異常讀取冷卻、題庫版本快取與管理者官方用量提醒"
+  "version": "2026.12.02-fill-word-spacing-1",
+  "description": "修正英文填空與舊題庫比對時遺失單字空格，保留原題與答案"
 }
