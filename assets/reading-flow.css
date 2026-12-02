@@ -206,12 +206,6 @@ body[data-course="algorithms"] { --control-line:#8a7780; --rail-focus:#f2bdd0; -
   .mobile-navigation-panel .site-nav a:first-child { flex:1; }
 }
 
-@media (max-width:1000px) {
-  .mobile-navigation-panel .site-nav { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
-  .mobile-navigation-panel .site-nav a { grid-column:span 2; }
-  .mobile-navigation-panel .site-nav .site-tool-link { grid-column:span 3; }
-}
-
 /* A modal keeps zoomed diagrams separate from the page and its fixed controls. */
 .image-viewer { width:min(1100px,calc(100vw - 32px)); height:min(900px,calc(100dvh - 32px)); max-width:none; max-height:none; padding:16px; border:1px solid var(--ui-line); border-radius:12px; background:var(--surface); color:var(--ink); overflow:hidden; }
 .image-viewer[open] { display:flex; flex-direction:column; gap:12px; }
