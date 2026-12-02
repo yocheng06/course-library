@@ -13,9 +13,9 @@ import {
   applyBuiltinOverrides,
   MAX_TEXT,
   normalizeText,
-} from "./batch-model.mjs?v=warning-answer-20261201";
-import { parseBatchInput } from "./batch-import.mjs?v=warning-answer-20261201";
-import { setupBatchImport } from "./batch-import-ui.mjs?v=warning-answer-20261201";
+} from "./batch-model.mjs?v=fill-word-spacing-20261202";
+import { parseBatchInput } from "./batch-import.mjs?v=fill-word-spacing-20261202";
+import { setupBatchImport } from "./batch-import-ui.mjs?v=fill-word-spacing-20261202";
 import {checkResponse,responseKey} from './batch-response.mjs?v=response-check-20261125';
 import { stageUnmatched } from "./submission-inbox.mjs?v=draft-transfer-20261020";
 const $ = (id) => document.getElementById(id);

@@ -643,12 +643,12 @@ function fillBlankCount(value) {
     ),
   ].length;
 }
-function withoutFillBlanks(value) {
+function withoutFillBlanks(value, replacement = "") {
   return normalizeStem(
     normalizeStem(value).replace(
       /___|(?<![A-Za-z0-9_])\[\d+\](?![A-Za-z0-9_])/gu,
       "___",
-    ).replace(/\s*___\s*/g, ""),
+    ).replace(/\s*___\s*/g, replacement),
   );
 }
 function splitTopLevelAnswer(text, separator) {
@@ -889,11 +889,19 @@ export function matchQuestion(question, index, { course, unit = "all", completeO
   let repeatedFillStem = false;
   if (blankCount) {
     const blankless = withoutFillBlanks(question.stem);
+    // Old HTML imports omitted inputs but retained the spaces between English
+    // words. Recover that form only for unmarked legacy entries with explicit
+    // answer instructions; marked versions still retain their slot checks.
+    const spacedBlankless = answerFormat(question.stem).hint
+      ? withoutFillBlanks(question.stem, " ") : null;
     const candidates = index.entries.filter(
       (entry) =>
         eligible(entry) &&
         !entry.options.length &&
-        withoutFillBlanks(entry.stem) === blankless &&
+        (withoutFillBlanks(entry.stem) === blankless ||
+          (spacedBlankless !== null && !fillBlankCount(entry.stem) &&
+            answerFormat(entry.stem).hint &&
+            withoutFillBlanks(entry.stem) === spacedBlankless)) &&
         (!completeOnly || completeStem(entry.stem) === completeStem(question.stem) ||
           // Older imported records lost their placeholders. Recover only the
           // exact remaining text with explicit fill instructions on both sides;
