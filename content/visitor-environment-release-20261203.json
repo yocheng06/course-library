@@ -1,0 +1,30 @@
+{
+  "version": "2026.12.03-visitor-environment-1",
+  "status": "published",
+  "sourceCommit": "63c1029e2a99b93657cb9ad1df1b48c0b8576efc",
+  "deploymentId": "71918988-ff35-4297-8ffb-036a52368eea",
+  "verifiedAt": "2026-12-03T13:46:20.900293+00:00",
+  "features": [
+    "battery percentage and charging state",
+    "screen CSS dimensions and pixel ratio",
+    "system color preference",
+    "server timestamp; unsupported and historical records labeled"
+  ],
+  "checks": {
+    "frontend": 585,
+    "service": 91,
+    "migration": 7,
+    "total": 683
+  },
+  "liveVerification": [
+    "homepage script inclusion",
+    "collector and management asset hashes match",
+    "version matches",
+    "environment GET denied 405",
+    "anonymous management denied 401"
+  ],
+  "limitations": [
+    "Battery reporting depends on browser support.",
+    "Latest report is a snapshot, not live monitoring; database writes limited to once per five minutes per browser."
+  ]
+}
