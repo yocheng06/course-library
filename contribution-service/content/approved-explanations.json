@@ -18,7 +18,8 @@
     "linux-5level-20261201": "https://docs.kernel.org/arch/x86/x86_64/5level-paging.html",
     "kernel-slab-20261201": "https://www.kernel.org/doc/gorman/html/understand/understand011.html",
     "algorithms-l11-worked": "content/algorithms-l11-review-20261202.json",
-    "maintenance-20261202": "content/maintenance-20261202.json"
+    "maintenance-20261202": "content/maintenance-20261202.json",
+    "usability-20261203": "content/usability-20261203.json"
   },
   "entries": [
     {
@@ -2856,6 +2857,25 @@
       "explanation": "核心觀念\n以不可變資料與純函式為主的程式設計，可以減少共享可變狀態帶來的資料競爭。\n\n解題步驟\nErlang、Scala 都支援函式式程式設計。此題採理想化的純函式模型理解不可變與不維護可變狀態。Scala 等實際語言也允許可變資料，使用它們不會自動消除所有並行風險。\n\n選項判讀\n「Variables are immutable」在此純函式模型下，建立新值而不原地改動舊值。\n「Erlang and Scala are examples of such languages」兩者都支援函式式風格，但也各有其他語言特性。\n「They can avoid data races」避免共享可變狀態可消除一類讀寫競爭。\n「They do not maintain state」指不維護隱藏的可變狀態，仍可用不可變值或參數明確表示狀態。",
       "sources": [
         "maintenance-20261202"
+      ]
+    },
+    {
+      "course": "os",
+      "id": "community-b218102d-60b5-451f-8ae6-4d074ce7aa32-4",
+      "unit": "basics",
+      "stem": "What is the program that runs at all times on the computer?",
+      "options": [
+        "Shell",
+        "Kernel",
+        "Driver",
+        "Application"
+      ],
+      "answer": "B",
+      "previousExplanation": "答案為 B：Kernel。核心是電腦開機後持續管理系統資源的作業系統核心部分。Shell 只在需要時接收命令；Driver 服務特定裝置；Application 是使用者啟動的工作，不會取代一直管理系統的核心。",
+      "previousCategory": "作業系統定義與目標",
+      "explanation": "Kernel（核心）是在電腦運作期間持續管理處理器、記憶體及裝置的作業系統核心部分，因此符合題目所說一直負責系統運作的程式。\n\nShell 負責接受命令並啟動工作；Driver 負責控制特定裝置；Application 用來完成使用者的工作。它們各有用途，但都不等同於持續管理整體系統資源的核心。",
+      "sources": [
+        "usability-20261203"
       ]
     }
   ]

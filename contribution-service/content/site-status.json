@@ -1,12 +1,12 @@
 {
-  "version": "2026.12.03-maintenance-1",
-  "description": "補齊解析、解除舊核對標記並統一快照與版本時間",
+  "version": "2026.12.03-usability-1",
+  "description": "修正主題分類與解析，新增改題差異預覽、查題文字來源及快取",
   "snapshots": {
     "os": {
-      "generatedAt": "2026-12-02T16:44:22.548Z"
+      "generatedAt": "2026-12-03T01:15:05.820Z"
     },
     "algorithms": {
-      "generatedAt": "2026-12-02T16:44:22.538Z"
+      "generatedAt": "2026-12-03T01:15:05.810Z"
     }
   }
 }

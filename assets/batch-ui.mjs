@@ -1,4 +1,5 @@
 import "./question-sync.js?v=consistency-20261126";
+import {loadLookupBundle} from './batch-library-cache.mjs?v=usability-20261203';
 import {choiceAnswerMarkup} from './batch-answer.mjs?v=choice-columns-20261127';
 import {resultNextStep} from './batch-next-step.mjs?v=source-error-row-20261130';
 import './sync-summary.js?v=flow-clarity-20261103';
@@ -138,6 +139,7 @@ function libraryStatus() {
   const course = $("course").value;
   if (course === "auto") {
     if(!publicFlights.size&&[...readRetryAt.values()].some(time=>Date.now()<time)){$('libraryStatus').textContent='讀取過於頻繁，請稍候 60 秒再同步。目前可用已載入題庫比對；尚未確認最新修改及下架狀態。';$('libraryStatus').dataset.syncState='failed';return;}
+    if(!publicFlights.size&&syncFailures.size){$('libraryStatus').textContent='題庫同步失敗，目前仍可使用已載入資料；最新修改及下架狀態尚未確認。請按「重新同步題庫」重試。';$('libraryStatus').dataset.syncState='failed';return;}
     $("libraryStatus").textContent = publicFlights.size
       ? "正在同步這次查詢所需的題庫。"
       : "查詢時會依題目判斷科目，並比對全部單元。";
@@ -244,10 +246,7 @@ function rebuildLibraryIndex() {
 }
 async function getBaseLibrary() {
   if (baseLibrary) return baseLibrary;
-  if (!basePromise) basePromise = fetch("assets/batch-library.json?v=complete-batch-snapshot-20261120", {signal:AbortSignal.timeout(12000)})
-    .then(async response => {
-      if (!response.ok) throw Error("library");
-      const data = await response.json();
+  const install = data => {
       if (data.schemaVersion !== 1 || !Array.isArray(data.entries) || !data.courses?.os || !data.courses?.algorithms) throw Error("library");
       for (const course of courses) {
         restorePublicCache(course);
@@ -261,7 +260,11 @@ async function getBaseLibrary() {
         }
       }
       return baseLibrary = data;
-    }).catch(error => { basePromise = null; throw error; });
+  };
+  if (!basePromise) basePromise = loadLookupBundle({url:'assets/batch-library.json?v=complete-batch-snapshot-20261120',fetch,cacheStorage:globalThis.caches,
+    validate(data){if(data?.schemaVersion!==1||!Array.isArray(data.entries)||!Array.isArray(data.courses?.os?.units)||!Array.isArray(data.courses?.algorithms?.units))throw Error('library');buildIndex(data.entries);},
+    onRefresh(data){install(data);rebuildLibraryIndex();if(results.length)$('staleNotice').textContent='題庫比對資料已更新，請重新比對。下方保留的是上一批結果。';markChanged();libraryStatus();},
+  }).then(install).catch(error => { basePromise = null; throw error; });
   return basePromise;
 }
 async function loadLibrary(course = $("course").value, force = false) {
@@ -694,6 +697,7 @@ try {
     draft.text.length <= MAX_TEXT
   ) {
     $("batchText").value = draft.text;
+    if(draft.text.trim())$('batchFileNames').textContent='已恢復上次文字（未重新選取檔案）';
     imageQuestions = Array.isArray(draft.imageQuestions) ? draft.imageQuestions.filter(q=>validImageHashes(q.imageHashes) || q.savedResponse).slice(0,30) : [];
     importedCourse = Object.hasOwn(names, draft.importedCourse) ? draft.importedCourse : null;
     if (!Object.hasOwn(names, selectedCourse) && draft.scopePreference === 1 && Object.hasOwn(names, draft.course))

@@ -17,12 +17,12 @@
         {
           "identity": "[\"單選題\",\"What is the program that runs at all times on the computer?\",[\"Shell\",\"Kernel\",\"Driver\",\"Application\"],\"B\",[]]",
           "sourceExplanation": "答案為 B：Kernel。核心是電腦開機後持續管理系統資源的作業系統核心部分。Shell 只在需要時接收命令；Driver 服務特定裝置；Application 是使用者啟動的工作，不會取代一直管理系統的核心。",
-          "explanation": "答案為 「Kernel」：Kernel。核心是電腦開機後持續管理系統資源的作業系統核心部分。Shell 只在需要時接收命令；Driver 服務特定裝置；Application 是使用者啟動的工作，不會取代一直管理系統的核心。"
+          "explanation": "Kernel（核心）是在電腦運作期間持續管理處理器、記憶體及裝置的作業系統核心部分，因此符合題目所說一直負責系統運作的程式。\n\nShell 負責接受命令並啟動工作；Driver 負責控制特定裝置；Application 用來完成使用者的工作。它們各有用途，但都不等同於持續管理整體系統資源的核心。"
         },
         {
           "identity": "[\"單選題\",\"What is the program that runs at all times on the computer?\",[\"Shell\",\"Kernel\",\"Driver\",\"Application\"],\"B\",[]]",
           "sourceExplanation": "",
-          "explanation": "答案為 「Kernel」：Kernel。核心是電腦開機後持續管理系統資源的作業系統核心部分。Shell 只在需要時接收命令；Driver 服務特定裝置；Application 是使用者啟動的工作，不會取代一直管理系統的核心。"
+          "explanation": "Kernel（核心）是在電腦運作期間持續管理處理器、記憶體及裝置的作業系統核心部分，因此符合題目所說一直負責系統運作的程式。\n\nShell 負責接受命令並啟動工作；Driver 負責控制特定裝置；Application 用來完成使用者的工作。它們各有用途，但都不等同於持續管理整體系統資源的核心。"
         }
       ]
     },
@@ -8615,6 +8615,24 @@
           "identity": "[\"多選題\",\"Regarding functional programming languages, which of the following statements are correct?\",[\"Variables are immutable\",\"Erlang and Scala are examples of such languages\",\"They can avoid data races\",\"They do not maintain state\"],\"A、B、C、D\",[]]",
           "sourceExplanation": "",
           "explanation": "核心觀念\n以不可變資料與純函式為主的程式設計，可以減少共享可變狀態帶來的資料競爭。\n\n解題步驟\nErlang、Scala 都支援函式式程式設計。此題採理想化的純函式模型理解不可變與不維護可變狀態。Scala 等實際語言也允許可變資料，使用它們不會自動消除所有並行風險。\n\n選項判讀\n「Variables are immutable」在此純函式模型下，建立新值而不原地改動舊值。\n「Erlang and Scala are examples of such languages」兩者都支援函式式風格，但也各有其他語言特性。\n「They can avoid data races」避免共享可變狀態可消除一類讀寫競爭。\n「They do not maintain state」指不維護隱藏的可變狀態，仍可用不可變值或參數明確表示狀態。"
+        }
+      ]
+    },
+    "basics-5": {
+      "versions": [
+        {
+          "identity": "[\"多選題\",\"硬體資源包含？\",[\"A. CPU\",\"B. System calls\",\"C. Memory\",\"D. I/O devices\"],\"A、C、D\",[]]",
+          "sourceExplanation": "CPU 執行指令，記憶體保存目前資料，I/O 裝置負責與外界交換資訊，這些是實體硬體資源。System call 是程式要求系統服務的軟體介面；Interrupt vector 則是用來找中斷處理入口的對照資料。判斷時要分清裝置本體、軟體介面與管理資料。",
+          "explanation": "CPU 負責執行指令，Memory 保存執行中的程式與資料，I/O devices 負責輸入輸出，三者都是實體硬體資源，因此都符合。System calls 是程式向作業系統請求服務的軟體介面，不是硬體資源。\n\n判斷方法是看它是否為能執行運算、保存資料或進行輸入輸出的實體裝置；不要把使用硬體的服務介面當成硬體本體。"
+        }
+      ]
+    },
+    "basics-55": {
+      "versions": [
+        {
+          "identity": "[\"多選題\",\"硬體資源包含？\",[\"A. System calls\",\"B. I/O devices\",\"C. Interrupt vectors\",\"D. CPU\"],\"B、D\",[]]",
+          "sourceExplanation": "CPU 執行指令，記憶體保存目前資料，I/O 裝置負責與外界交換資訊，這些是實體硬體資源。System call 是程式要求系統服務的軟體介面；Interrupt vector 則是用來找中斷處理入口的對照資料。判斷時要分清裝置本體、軟體介面與管理資料。",
+          "explanation": "I/O devices 是輸入輸出的實體裝置，CPU 是執行指令的處理器，兩者都屬於硬體資源。\n\nSystem calls 是應用程式請求核心服務的軟體介面；Interrupt vectors 是用來尋找中斷處理入口的對照資訊。後兩者屬於介面或管理資料，不是這題要選的實體硬體資源。"
         }
       ]
     }

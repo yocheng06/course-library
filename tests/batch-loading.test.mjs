@@ -461,3 +461,6 @@ test('missing controls still display a verified bank answer with a warning in ro
  ui.fire('copyAnswers','click');await tick();assert.match(ui.copied[0],/22｜page replacement ⚠ 原頁面缺少作答欄位｜已收錄 ⚠/);
  ui.$('answerMode').value='check';ui.fire('answerMode','change');assert.match(ui.$('resultRows').textContent,/page replacement/);assert.match(ui.$('resultRows').textContent,/⚠ 原頁面缺少作答欄位/);
 });
+
+ test('restored text is identified without claiming a newly selected file',async()=>{const storage=new Map([['course-library.batch-draft.v1',JSON.stringify({course:'os',scopePreference:1,text:'1. '+stem})]]);const ui=await page(async url=>String(url).startsWith('assets/')?{ok:true,json:async()=>base}:response(),{storage});assert.match(ui.$('batchFileNames').textContent,/已恢復上次文字/);ui.fire('clearInput','click');assert.equal(ui.$('batchFileNames').textContent,'尚未選檔');});
+ test('automatic-course sync failure shows a retry explanation while retaining usable results',async()=>{const ui=await page(async url=>String(url).startsWith('assets/')?{ok:true,json:async()=>base}:{ok:false},{automatic:true});await tick();ui.fire('reloadLibrary','click');await tick();await tick();assert.equal(ui.$('compare').disabled,false);assert.match(ui.$('libraryStatus').textContent,/同步失敗/);assert.equal(ui.$('reloadLibrary').disabled,false);});

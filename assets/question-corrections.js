@@ -31,6 +31,7 @@
         <label>建議修正與參考來源（選填）<textarea name="suggestion" maxlength="4000" rows="3"></textarea></label>
       </div>
       <label hidden>網站<input name="website" tabindex="-1" autocomplete="off"></label>
+      <section data-edit-preview hidden aria-label="確認修改內容"><h3>修改前後比較</h3><div data-edit-diff></div><p data-publish-help></p></section>
       <button type="submit" class="plain"></button>
     </form>
     <button type="button" data-delete-question class="plain danger" hidden>建議移除此題</button>
@@ -126,6 +127,40 @@
     } catch { return undefined; }
   }
   const labels = {pending:'待站主審核',confirmed:'已確認需更正',resolved:'已處理',rejected:'不採納'};
+  let previewToken = null;
+  function editValues() {
+    return Object.fromEntries(['category','type','stem','options','answer','explanation','questionNote','translation','optionTranslations','answerProvided','note'].map(key => [key,key==='answerProvided'?!!form.elements[key].checked:form.elements[key].value]));
+  }
+  function resetPreview() {
+    previewToken = null;
+    dialog.querySelector('[data-edit-preview]').hidden = true;
+    if(mode==='edit')submitButton.textContent='預覽修改';
+  }
+  function previewEdit() {
+    const values=editValues(), token=JSON.stringify(values);
+    if(previewToken===token)return true;
+    const old=currentItem.originalQuestion||currentItem.question, fields=dialog.querySelector('[data-edit-diff]');
+    fields.replaceChildren();
+    const names={category:'分類',type:'題型',stem:'題目',options:'選項',answer:'答案',explanation:'解析',questionNote:'題目備註',translation:'題目翻譯',optionTranslations:'選項翻譯',answerProvided:'已確定答案',note:'修正說明'};
+    for(const [key,label] of Object.entries(names)) {
+      const prior=key==='questionNote'?old.note||'':key==='note'?'':key==='answerProvided'?old.answerProvided!==false:old[key]??'';
+      const before=Array.isArray(prior)?prior.join('\n'):prior, after=values[key];
+      if(String(before)===String(after))continue;
+      const row=document.createElement('section'), heading=document.createElement('h4');heading.textContent=label;row.append(heading);
+      for(const [name,value] of [['修改前',before],['修改後',after]]) {
+        const title=document.createElement('strong'),body=document.createElement('pre');title.textContent=name;body.textContent=typeof value==='boolean'?(value?'是':'否'):String(value)||'（空白）';body.style.whiteSpace='pre-wrap';body.style.overflowWrap='anywhere';row.append(title,body);
+      }
+      fields.append(row);
+    }
+    if(!fields.childNodes.length){status.textContent='尚未修改內容。';return false;}
+    dialog.querySelector('[data-edit-preview]').hidden=false;
+    dialog.querySelector('[data-publish-help]').textContent=editPolicy==='review'?'確認後送交站主審核，尚不會更改公開內容。':'確認儲存後立即公開；修改前版本會保留。';
+    previewToken=token;
+    submitButton.textContent=editPolicy==='review'?'確認送交站主審核':'確認儲存並公開';
+    status.textContent='請核對修改前後內容；再次按確認才會送出。';
+    dialog.querySelector('[data-edit-preview]').scrollIntoView?.({block:'nearest'});
+    return false;
+  }
 
   async function api(path, options = {}) {
     const response = await fetch(window.courseContributions.apiOrigin + path, {
@@ -147,7 +182,7 @@
     const editing = mode === 'edit';
     dialog.querySelector('#correction-title').textContent = editing ? '修改題目' : '回報題目問題';
     dialog.querySelector('[data-help]').textContent = editing
-      ? '可免登入提出修正。改題時會記錄連線 IP 與瀏覽器代號，僅站主可查閱，保留 30 天。'
+      ? (editPolicy==='review'?'可免登入提出修正，確認後送交站主審核。':'可免登入修改。確認儲存後立即公開，修改前版本會保留。')
       : '免登入回報原有題庫題目，由站主處理；回報不會直接更改公開內容。請勿填寫個人資料。';
     dialog.querySelector('[data-edit-fields]').hidden = !editing;
     dialog.querySelector('[data-report-fields]').hidden = editing;
@@ -157,16 +192,18 @@
     form.elements.answer.required = editing;
     form.elements.detail.required = !editing;
     form.elements.detail.minLength = editing ? 0 : 5;
-    submitButton.textContent = editing ? (editPolicy === 'review' ? '送交站主審核' : '直接儲存並公開') : '送出勘誤';
+    resetPreview();
+    submitButton.textContent = editing ? '預覽修改' : '送出勘誤';
     reportButton.hidden = !editing;
     deleteButton.hidden = !editing || !currentItem || currentItem.deleted === true;
   }
   function fillEdit(item) {
+    resetPreview();
     const shown = config.questionForEdit?.(active), raw = item.question;
     const fields = ['category','type','stem','options','answer','explanation'];
     const sameSource = shown?.editSource && fields.every(key => JSON.stringify(shown.editSource[key]) === JSON.stringify(raw[key] ?? (key === 'options' ? [] : '')));
     const q = sameSource ? {...raw,...Object.fromEntries(fields.map(key=>[key,shown[key]]))} : raw;
-    currentItem = {...item,question:q};
+    currentItem = {...item,question:q,originalQuestion:raw};
     form.elements.category.value = q.category || '其他';
     form.elements.type.value = q.type || (q.options?.length ? '單選題' : '填空題');
     form.elements.stem.value = q.stem || '';
@@ -242,6 +279,7 @@
     }
   });
   form.addEventListener('input', () => {
+    resetPreview();
     form.elements.answer.required = communityId(active) || form.elements.answerProvided.checked;
     rememberDraft();
   });
@@ -283,6 +321,7 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending || conflictLatest || !active || !form.reportValidity()) return;
+    if(mode==='edit'&&(!currentItem||!previewEdit()))return;
     rememberDraft();
     pending = true;
     submitButton.disabled = true;
