@@ -116,6 +116,8 @@ const paths = [
   "assets/admin-security.mjs",
   "assets/edit-moderation.mjs",
   "assets/visitor-access.mjs",
+  "assets/visitor-activity.mjs",
+  "assets/visitor-activity.css",
   "assets/management-menu.mjs",
   "assets/library-manager.mjs",
   "assets/unit-manager.mjs",
@@ -127,7 +129,7 @@ const assets = {};
 for (const path of paths) {
   const body = await readFile(resolve(library, path), "utf8");
   assets["/" + path] = {
-    body,
+    body: path.endsWith('.html') ? body.replace('</head>', '<link rel="stylesheet" href="/assets/visitor-activity.css"><script type="module" src="/assets/visitor-activity.mjs"></script></head>') : body,
     type: path.endsWith(".html")
       ? "text/html;charset=utf-8"
       : path.endsWith(".css")
@@ -152,8 +154,9 @@ const readFileSecurity=await readFile(resolve(root,'worker/admin-security.js'),'
 worker=worker.replace('/* ADMIN_SECURITY */',()=>readFileSecurity);
 const editModeration=await readFile(resolve(root,'worker/edit-moderation.js'),'utf8');
 worker=worker.replace('/* EDIT_MODERATION */',()=>editModeration);
+const visitorActivity=await readFile(resolve(root,'worker/visitor-activity.js'),'utf8');
 const visitorAccess=await readFile(resolve(root,'worker/visitor-access.js'),'utf8');
-worker=worker.replace('/* VISITOR_ACCESS */',()=>visitorAccess);
+worker=worker.replace('/* VISITOR_ACCESS */',()=>visitorAccess+'\n'+visitorActivity);
 const libraryDelivery=await readFile(resolve(root,'worker/library-delivery.js'),'utf8');
 worker=worker.replace('/* LIBRARY_DELIVERY */',()=>libraryDelivery);
 const searchModel=(await readFile(resolve(root,"worker/batch-model.js"),"utf8")).replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");

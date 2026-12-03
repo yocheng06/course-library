@@ -1921,6 +1921,8 @@ async function route(request, env) {
     return Response.redirect(SITE_ORIGIN + libraryPrefix, 308);
   if (path.startsWith(libraryPrefix)) return serveProtectedLibrary(request, env, url);
   if (path === '/api/manage/visitor-access') return manageVisitorAccess(request, env);
+  if (path === '/api/visitor-activity') return recordVisitorActivity(request, env);
+  if (path === '/api/manage/visitor-activity') return manageVisitorActivity(request, env);
   if (path === '/api/visitor-environment') return recordVisitorEnvironment(request, env);
   if (env.LIBRARY_ASSETS && (path === '/api/questions' || path.startsWith('/api/image/') || path.startsWith('/api/community/') || path === '/api/submissions')) {
     await ensureVisitorTables(env);
@@ -2116,8 +2118,8 @@ async function route(request, env) {
           ? "/review.html"
           : path;
     const asset = STATIC_ASSETS[key];
-    if (asset)
-      return new Response(
+    if (asset) {
+      const staticResponse = new Response(
         asset.base64
           ? Uint8Array.from(atob(asset.body), (c) => c.charCodeAt(0))
           : asset.body,
@@ -2125,6 +2127,8 @@ async function route(request, env) {
           headers: { "content-type": asset.type, "cache-control": "no-cache" },
         },
       );
+      return ['/submit.html','/review.html'].includes(key) ? serviceVisitorDocument(request,env,staticResponse,key.slice(1)) : staticResponse;
+    }
   }
   throw new HttpError(404, "找不到這個頁面。");
 }

@@ -37,6 +37,14 @@ const pageNames = {
   'music-player.html': '音樂播放器',
 };
 const durationOptions = '<option value="1">1 小時</option><option value="24">24 小時</option><option value="168">7 天</option><option value="720">30 天</option>';
+const activityLabels={page:'瀏覽頁面',search:'搜尋',answer:'作答',edit:'編輯題目',copy:'複製',paste:'貼上',submit:'送出操作'};
+const activityFieldLabels={query:'搜尋文字',answer:'答案',choice:'選項',category:'主題',type:'題型',stem:'題幹',options:'選項',option:'選項',translation:'題幹翻譯',optionTranslations:'選項翻譯',optionTranslation:'選項翻譯',explanation:'解析',note:'備註',questionNote:'題目備註',editNote:'修改說明',answerProvided:'已提供答案'};
+export function visitorActivityMarkup(row){
+ const page=String(row.path||'').split('/').pop()||'index.html';
+ const context=[pageNames[page]||({'submit':'投稿題庫','submit.html':'投稿題庫','review':'題庫管理','review.html':'題庫管理'}[page])||page,row.unit,row.question,activityFieldLabels[row.field],/^\d{1,3}$/.test(row.part||'')?`第 ${Number(row.part)+1} 格`:''].filter(Boolean).join(' · ');
+ const content=row.content_allowed?`<details><summary>查看當時內容${row.truncated?'（已截短）':''}</summary><pre>${esc(row.value||'（已清空）')}</pre></details>`:['page','copy','paste'].includes(row.kind)?'':'<p class="muted">只記錄操作，未記錄輸入內容。</p>';
+ return `<li><strong>${esc(activityLabels[row.kind]||'操作')}</strong> · ${esc(timestamp(row.event_at))}<p>${esc(context)}</p>${row.kind==='page'?`<p>前景停留約 ${Math.max(0,Math.floor(Number(row.seconds)||0))} 秒 · 頁面載入約 ${Math.max(0,Math.round(Number(row.load_ms)||0))} ms</p>`:''}${content}</li>`;
+}
 
 function groupVisitors(records) {
   const byBrowser = new Map();
@@ -75,6 +83,7 @@ export function setupVisitorAccess({container, api}) {
   let archiveRequest = 0;
   let history = {offset: 0, events: [], hasMore: false};
   let historyRequest = 0;
+  let activityRequest=0,activityBrowser='',activityCursor=null,activityRows=[];
 
   const $ = selector => container.querySelector(selector);
   const activeBlocks = () => blocks.filter(block => block.expires_at > Date.now());
@@ -128,7 +137,7 @@ export function setupVisitorAccess({container, api}) {
       <dialog class="visitor-dialog" aria-labelledby="visitorDialogTitle" data-visitor-dialog></dialog>`;
     $('[data-visitor-dialog]').addEventListener('cancel', event => {
       if (saving) event.preventDefault();
-      else pending = null;
+      else {pending = null;activityRequest++;}
     });
     timer = setInterval(() => {
       for (const time of container.querySelectorAll('[data-expires-at]')) {
@@ -198,6 +207,7 @@ export function setupVisitorAccess({container, api}) {
         <div class="visitor-row-actions">
           ${status ? `<span class="state-badge pending">${esc(status)}</span>` : '<span class="state-badge">未封鎖</span>'}
           <button type="button" class="text-button" data-visitor-action="nickname" data-index="${index}">${latest.nickname ? '改名' : '命名'}</button>
+          <button type="button" class="button secondary" data-visitor-action="activity" data-index="${index}">活動紀錄</button>
           ${canBlock ? `<button type="button" class="button secondary" data-visitor-action="block" data-index="${index}">封鎖…</button>` : ''}
           ${status ? '<button type="button" class="text-button" data-visitor-action="tab" data-tab="blocks">查看封鎖</button>' : ''}
         </div>
@@ -328,8 +338,34 @@ export function setupVisitorAccess({container, api}) {
     $('[data-ip-warning]').hidden = !selectingIP;
   }
 
+  async function loadActivity(more=false){
+    const request=++activityRequest,dialog=$('[data-visitor-dialog]');
+    const button=dialog.querySelector('[data-activity-more]');
+    if(button)button.disabled=true;
+    const status=dialog.querySelector('[data-activity-status]');if(!status)return;
+    status.textContent='正在載入活動紀錄…';
+    try{
+      const data=await api('/api/manage/visitor-activity',{method:'POST',body:JSON.stringify({browser:activityBrowser,...(more?{before:activityCursor}:{})})});
+      if(request!==activityRequest||!dialog.open)return;
+      activityRows=more?[...activityRows,...data.events]:data.events;activityCursor=data.nextCursor;
+      dialog.querySelector('[data-activity-list]').innerHTML=activityRows.map(visitorActivityMarkup).join('');
+      status.textContent=activityRows.length?`已顯示 ${activityRows.length} 筆。`:'尚無活動紀錄；功能啟用後的新造訪才會記錄。';
+      button.hidden=!activityCursor;
+    }catch(error){if(request===activityRequest&&dialog.open)status.textContent=error.message;}
+    finally{if(request===activityRequest&&button)button.disabled=false;}
+  }
+
+  function openActivity(index){
+    const visitor=listedVisitors()[index];if(!visitor)return;
+    pending=null;activityBrowser=visitor.browser;activityCursor=null;activityRows=[];
+    const dialog=$('[data-visitor-dialog]');dialog.classList.add('visitor-activity-dialog');
+    dialog.innerHTML=`<h3 id="visitorDialogTitle">${esc(visitor.latest.nickname||'瀏覽器')} ${esc(visitor.code)} · 活動紀錄</h3><p>最近 30 天，每個瀏覽器最多保留 1,000 筆。輸入為停頓後的快照，不是逐字紀錄；內容須由訪客開啟分享。停留時間僅計算前景，仍可能因斷線而低估。送出操作不代表儲存成功。</p><p data-activity-status role="status"></p><ol class="visitor-activity-timeline" data-activity-list></ol><div class="actions"><button type="button" class="button secondary" data-activity-more data-visitor-action="activity-more" hidden>載入更早紀錄</button><button type="button" class="button secondary" data-visitor-action="cancel">關閉</button></div>`;
+    dialog.showModal();void loadActivity();
+  }
+
   function openDialog(action, index) {
     const dialog = $('[data-visitor-dialog]');
+    dialog.classList.remove('visitor-activity-dialog');
     if (action === 'nickname') {
       const visitor = listedVisitors()[index];
       if (!visitor) return;
@@ -416,7 +452,10 @@ export function setupVisitorAccess({container, api}) {
       $('[data-access-status]').textContent = '';
       return render();
     }
+    if (action === 'activity') return openActivity(Number(index));
+    if (action === 'activity-more') return loadActivity(true);
     if (action === 'cancel') {
+      activityRequest++;
       pending = null;
       return $('[data-visitor-dialog]').close();
     }
@@ -456,6 +495,7 @@ export function setupVisitorAccess({container, api}) {
       generation++;
       archiveRequest++;
       historyRequest++;
+      activityRequest++;
       clearInterval(timer);
       container.replaceChildren();
       visitors = [];

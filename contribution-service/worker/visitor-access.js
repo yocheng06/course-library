@@ -19,6 +19,9 @@ function ensureVisitorTables(env) {
       env.DB.prepare("CREATE INDEX IF NOT EXISTS library_visitors_recent ON library_visitors(last_at)"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_visitor_devices (browser TEXT PRIMARY KEY, device TEXT NOT NULL, browser_name TEXT NOT NULL, model TEXT NOT NULL)"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_visitor_environment (browser TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at INTEGER NOT NULL)"),
+      env.DB.prepare("CREATE TABLE IF NOT EXISTS library_visitor_activity (id TEXT PRIMARY KEY, browser TEXT NOT NULL, kind TEXT NOT NULL, path TEXT NOT NULL, scope TEXT NOT NULL, field TEXT NOT NULL, question TEXT NOT NULL, unit TEXT NOT NULL, value TEXT NOT NULL, content_allowed INTEGER NOT NULL, truncated INTEGER NOT NULL, seconds INTEGER NOT NULL, load_ms INTEGER NOT NULL, event_at INTEGER NOT NULL, received_at INTEGER NOT NULL, part TEXT NOT NULL)"),
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS library_visitor_activity_browser ON library_visitor_activity(browser,event_at DESC,id DESC)"),
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS library_visitor_activity_retention ON library_visitor_activity(received_at)"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_visitor_aliases (browser TEXT PRIMARY KEY, nickname TEXT NOT NULL)"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_blocks (kind TEXT NOT NULL, target TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, PRIMARY KEY(kind,target))"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_block_notes (kind TEXT NOT NULL, target TEXT NOT NULL, note TEXT NOT NULL, PRIMARY KEY(kind,target))"),
@@ -104,33 +107,7 @@ async function serveProtectedLibrary(request, env, url) {
   headers.set("cache-control", "private, no-store");
   headers.delete("etag");
   if (isDocument && asset.ok && request.method === "GET" && (headers.get("content-type") || "").includes("text/html")) {
-    if (!identity.browser) {
-      identity.token = crypto.randomUUID();
-      identity.browser = await hash("library-visitor:" + env.RATE_HASH_KEY + ":" + identity.token);
-      headers.append("set-cookie", visitorCookie + "=" + identity.token + "; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax");
-    }
-    const now = Date.now();
-    const visit = env.DB.prepare("INSERT INTO library_visitors (browser,ip,last_path,last_at) VALUES (?,?,?,?) ON CONFLICT(browser,ip) DO UPDATE SET last_path=excluded.last_path,last_at=excluded.last_at WHERE excluded.last_at-library_visitors.last_at>=300000 OR excluded.last_path<>library_visitors.last_path")
-      .bind(identity.browser, identity.ip, path || "index.html", now);
-    const { device, browserName, model } = visitorDevice(request.headers);
-    if (device.startsWith('Android')) headers.append("accept-ch", "Sec-CH-UA-Model");
-    if (device || browserName || model) {
-      // Later requests may omit optional hints, so keep the last usable value.
-      await env.DB.batch([
-        visit,
-        env.DB.prepare(
-          "INSERT INTO library_visitor_devices (browser,device,browser_name,model) VALUES (?,?,?,?) " +
-          "ON CONFLICT(browser) DO UPDATE SET device=COALESCE(NULLIF(excluded.device,''),library_visitor_devices.device), " +
-          "browser_name=COALESCE(NULLIF(excluded.browser_name,''),library_visitor_devices.browser_name), " +
-          "model=COALESCE(NULLIF(excluded.model,''),library_visitor_devices.model) " +
-          "WHERE (excluded.device<>'' AND excluded.device<>library_visitor_devices.device) " +
-          "OR (excluded.browser_name<>'' AND excluded.browser_name<>library_visitor_devices.browser_name) " +
-          "OR (excluded.model<>'' AND excluded.model<>library_visitor_devices.model)"
-        ).bind(identity.browser, device, browserName, model),
-      ]);
-    } else {
-      await visit.run();
-    }
+    await recordVisitorDocument(request, env, headers, path, identity);
   }
   if ((headers.get("content-type") || "").includes("text/html")) {
     const hashes = env.LIBRARY_SCRIPT_HASHES?.[path] || "";
@@ -145,6 +122,7 @@ async function purgeVisitorRecords(env) {
   await ensureVisitorTables(env);
   const now = Date.now();
   await env.DB.batch([
+    env.DB.prepare("DELETE FROM library_visitor_activity WHERE received_at<=?").bind(now - visitorRetention),
     env.DB.prepare("DELETE FROM library_visitors WHERE last_at<=?").bind(now - visitorRetention),
     env.DB.prepare("DELETE FROM library_visitor_devices WHERE NOT EXISTS (SELECT 1 FROM library_visitors v WHERE v.browser=library_visitor_devices.browser)"),
     env.DB.prepare("DELETE FROM library_visitor_environment WHERE NOT EXISTS (SELECT 1 FROM library_visitors v WHERE v.browser=library_visitor_environment.browser)"),
@@ -318,4 +296,34 @@ async function manageVisitorAccess(request, env) {
   statements.push(visitorBlockHistory(env, "block", "?", "b.expires_at", "b.kind=? AND b.target=?", now, kind, target));
   await env.DB.batch(statements);
   return json({ ok: true, expires_at: expiresAt });
+}
+
+async function recordVisitorDocument(request, env, headers, path, identity) {
+    if (!identity.browser) {
+      identity.token = crypto.randomUUID();
+      identity.browser = await hash("library-visitor:" + env.RATE_HASH_KEY + ":" + identity.token);
+      headers.append("set-cookie", visitorCookie + "=" + identity.token + "; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax");
+    }
+    const now = Date.now();
+    const visit = env.DB.prepare("INSERT INTO library_visitors (browser,ip,last_path,last_at) VALUES (?,?,?,?) ON CONFLICT(browser,ip) DO UPDATE SET last_path=excluded.last_path,last_at=excluded.last_at WHERE excluded.last_at-library_visitors.last_at>=300000 OR excluded.last_path<>library_visitors.last_path")
+      .bind(identity.browser, identity.ip, path || "index.html", now);
+    const { device, browserName, model } = visitorDevice(request.headers);
+    if (device.startsWith('Android')) headers.append("accept-ch", "Sec-CH-UA-Model");
+    if (device || browserName || model) {
+      // Later requests may omit optional hints, so keep the last usable value.
+      await env.DB.batch([
+        visit,
+        env.DB.prepare(
+          "INSERT INTO library_visitor_devices (browser,device,browser_name,model) VALUES (?,?,?,?) " +
+          "ON CONFLICT(browser) DO UPDATE SET device=COALESCE(NULLIF(excluded.device,''),library_visitor_devices.device), " +
+          "browser_name=COALESCE(NULLIF(excluded.browser_name,''),library_visitor_devices.browser_name), " +
+          "model=COALESCE(NULLIF(excluded.model,''),library_visitor_devices.model) " +
+          "WHERE (excluded.device<>'' AND excluded.device<>library_visitor_devices.device) " +
+          "OR (excluded.browser_name<>'' AND excluded.browser_name<>library_visitor_devices.browser_name) " +
+          "OR (excluded.model<>'' AND excluded.model<>library_visitor_devices.model)"
+        ).bind(identity.browser, device, browserName, model),
+      ]);
+    } else {
+      await visit.run();
+    }
 }

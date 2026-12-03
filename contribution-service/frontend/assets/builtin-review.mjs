@@ -221,7 +221,7 @@ function open(row, restore = true) {
   current = row;
   panel.historyRows = [];
   $("[data-editor]").innerHTML =
-    `<form class="panel" data-edit><h2>${esc(row.id)} · 編輯題目</h2><p>版本 ${row.revision}${row.sourceChanged ? " · 內建原稿已更新，請核對目前內容。" : ""}</p><div data-fields></div><label>本次修改說明（必填）<textarea name="editNote" required maxlength="2000" rows="2"></textarea></label><div class="actions"><button type="submit" class="button">儲存並同步題庫</button><button type="button" class="button secondary" data-action="history">修改歷史</button><button type="button" class="text-button" data-action="reset">還原內建內容</button><button type="button" class="text-button" data-action="discard">捨棄本機草稿</button></div><p role="status" aria-live="polite" data-editor-status></p><div data-history></div></form>`;
+    `<form class="panel" data-edit data-activity-question="${esc(row.id)}"><h2>${esc(row.id)} · 編輯題目</h2><p>版本 ${row.revision}${row.sourceChanged ? " · 內建原稿已更新，請核對目前內容。" : ""}</p><div data-fields></div><label>本次修改說明（必填）<textarea name="editNote" required maxlength="2000" rows="2"></textarea></label><div class="actions"><button type="submit" class="button">儲存並同步題庫</button><button type="button" class="button secondary" data-action="history">修改歷史</button><button type="button" class="text-button" data-action="reset">還原內建內容</button><button type="button" class="text-button" data-action="discard">捨棄本機草稿</button></div><p role="status" aria-live="polite" data-editor-status></p><div data-history></div></form>`;
   const draft = drafts[key(row)],
     usable =
       restore &&

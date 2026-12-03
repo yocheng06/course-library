@@ -10,7 +10,7 @@ export async function buildProtectedLibrary(project, out, origin) {
   await cp(resolve(project, 'assets'), resolve(folder, 'assets'), {recursive: true});
   const hashes = {};
   for (const page of pages) {
-    const html = (await readFile(resolve(project, page), 'utf8')).replace('</head>', '<script type="module" src="/course-library/assets/visitor-environment.mjs"></script></head>');
+    const html = (await readFile(resolve(project, page), 'utf8')).replace('</head>', '<link rel="stylesheet" href="/course-library/assets/visitor-activity.css"><script type="module" src="/course-library/assets/visitor-activity.mjs"></script><script type="module" src="/course-library/assets/visitor-environment.mjs"></script></head>');
     const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
       .filter(([, attributes, text]) => text.trim() && !/\bsrc\s*=|application\/json/i.test(attributes))
       .map(([, , text]) => "'sha256-" + createHash('sha256').update(text.replace(/\r\n?/g, '\n')).digest('base64') + "'");

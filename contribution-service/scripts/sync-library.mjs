@@ -10,6 +10,8 @@ const paths = [
   "submit.html",
   // review.html is service-owned: the GitHub Pages copy redirects back here.
   "assets/theme.js",
+  "assets/visitor-activity.mjs",
+  "assets/visitor-activity.css",
   "assets/theme.css",
   "assets/submission-palette.css",
   "assets/ui-consistency.css",

@@ -38,6 +38,7 @@ test('filters recent visits and uses the selected record to block, extend and un
   const historyEvents = [];
   const requests = [];
   const manager = setupVisitorAccess({container, api: async (_endpoint, options) => {
+    if(_endpoint==='/api/manage/visitor-activity')return {events:[{kind:'edit',path:'/review',scope:'edit',field:'explanation',question:'q1',value:'解析 <img>',content_allowed:1,event_at:Date.now()}],nextCursor:null};
     if (!options) return {visitors, blocks};
     const body = JSON.parse(options.body);
     requests.push(body);
@@ -138,6 +139,12 @@ test('filters recent visits and uses the selected record to block, extend and un
     assert.deepEqual(requests[3], {action:'history', offset:0});
     assert.match($('[data-history-list]').textContent, /我的手機 <img>.*已解除/s);
     assert.equal($('[data-history-list] img'), null);
+    $('[data-visitor-action=tab][data-tab=visitors]').click();
+    $('[data-visitor-action=activity]').click();await settle();
+    assert.match($('[data-activity-list]').textContent,/編輯題目.*解析 <img>/s);
+    assert.equal($('[data-activity-list] img'),null);
+    assert.equal($('[data-activity-more]').hidden,true);
+    $('[data-visitor-action=cancel]').click();assert.equal($('[data-visitor-dialog]').open,false);
   } finally {
     manager.clear();
     delete globalThis.window;

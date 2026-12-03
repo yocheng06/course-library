@@ -2942,6 +2942,58 @@ test('visitor environment uses same-origin cookie identity, validates snapshots 
  assert.equal(env.sql.prepare('SELECT COUNT(*) AS total FROM library_visitor_environment').get().total,0);
 });
 
+test('activity snapshots require same-origin visitor cookies, minimize content and stay owner-only',async()=>{
+ const env=await setup();env.LIBRARY_ASSETS={fetch:async()=>new Response('library',{headers:{'content-type':'text/html'}})};
+ const visit=(await call(env,'/course-library/')).response;
+ const cookie=visit.headers.get('set-cookie').split(';')[0];
+ const event=(extra={})=>({id:crypto.randomUUID(),kind:'edit',path:'/course-library/os.html',scope:'edit',field:'explanation',question:'q1',unit:'L2',value:'<img src=x>',seconds:0,loadMs:0,at:Date.now(),...extra});
+ const post=(body,opts={})=>call(env,'/api/visitor-activity',{method:'POST',cookie,body,...opts});
+ const row=event();
+ assert.equal((await post({contentAllowed:true,events:[row]},{cookie:''})).response.status,403);
+ assert.equal((await post({contentAllowed:true,events:[row]},{siteOrigin:'https://evil.example'})).response.status,403);
+ assert.equal((await post({events:[row]})).response.status,200);
+ let saved=env.sql.prepare('SELECT * FROM library_visitor_activity').get();assert.equal(saved.value,'');assert.equal(saved.content_allowed,0);
+ assert.equal((await post({contentAllowed:true,events:[event(),event({kind:'paste',value:'clipboard secret'})]})).response.status,200);
+ const data=env.sql.prepare('SELECT * FROM library_visitor_activity').all();assert.ok(data.some(r=>r.value==='<img src=x>'&&r.content_allowed===1));assert.equal(data.find(r=>r.kind==='paste').value,'');
+ for(const extra of [{field:'password'},{path:'/review?password=secret'},{value:'x'.repeat(16001)},{at:0},{seconds:-1}])assert.equal((await post({contentAllowed:true,events:[event(extra)]})).response.status,400);
+ const browser=saved.browser;
+ assert.equal((await call(env,'/api/manage/visitor-activity',{method:'POST',body:{browser}})).response.status,401);
+ const managed=await call(env,'/api/manage/visitor-activity',{method:'POST',reviewer:true,body:{browser}});assert.equal(managed.response.status,200);assert.equal(managed.data.events.length,3);
+ assert.equal((await call(env,'/api/manage/visitor-activity',{method:'POST',reviewer:true,body:{browser,before:'bad'}})).response.status,400);
+ env.sql.exec('UPDATE library_visitor_activity SET received_at=0');await call(env,'/api/manage/visitor-access',{reviewer:true});assert.equal(env.sql.prepare('SELECT COUNT(*) AS total FROM library_visitor_activity').get().total,0);
+});
+
+test('page activity updates are idempotent, cannot overwrite another visitor, and paginate without repeats',async()=>{
+ const env=await setup();env.LIBRARY_ASSETS={fetch:async()=>new Response('library',{headers:{'content-type':'text/html'}})};
+ const cookie=(await call(env,'/course-library/')).response.headers.get('set-cookie').split(';')[0];
+ const page={id:crypto.randomUUID(),kind:'page',path:'/course-library/os.html',scope:'page',field:'',question:'',unit:'',value:'',seconds:10,loadMs:200,at:Date.now()};
+ const post=(events,using=cookie)=>call(env,'/api/visitor-activity',{method:'POST',cookie:using,body:{events}});
+ await post([page]);await post([{...page,seconds:20}]);await post([{...page,seconds:5}]);
+ let row=env.sql.prepare('SELECT * FROM library_visitor_activity').get();assert.equal(row.seconds,20);assert.equal(row.load_ms,200);
+ const other=(await call(env,'/course-library/',{ip:'192.0.2.100'})).response.headers.get('set-cookie').split(';')[0];await post([{...page,seconds:100}],other);
+ assert.equal(env.sql.prepare('SELECT seconds FROM library_visitor_activity WHERE id=?').get(page.id).seconds,20);
+ for(let i=0;i<5;i++)await post(Array.from({length:8},()=>({...page,id:crypto.randomUUID()})));
+ const query=before=>call(env,'/api/manage/visitor-activity',{method:'POST',reviewer:true,body:{browser:row.browser,...(before?{before}:{})}});
+ const first=(await query()).data;assert.equal(first.events.length,30);assert.ok(first.nextCursor);
+ const second=(await query(first.nextCursor)).data;assert.equal(second.events.length,11);assert.ok(second.events.every(r=>!first.events.some(a=>a.id===r.id)));
+ assert.equal(env.sql.prepare('SELECT COUNT(*) AS total FROM library_visitor_activity').get().total,41);
+ const clone=env.sql.prepare('INSERT INTO library_visitor_activity SELECT ?,browser,kind,path,scope,field,question,unit,value,content_allowed,truncated,seconds,load_ms,event_at,received_at,part FROM library_visitor_activity WHERE id=?');
+ for(let i=0;i<1001;i++)clone.run(crypto.randomUUID(),page.id);
+ await post([{...page,id:crypto.randomUUID()}]);
+ assert.equal(env.sql.prepare('SELECT COUNT(*) AS total FROM library_visitor_activity WHERE browser=?').get(row.browser).total,1000);
+ env.sql.prepare("INSERT INTO library_blocks (kind,target,created_at,expires_at) VALUES ('browser',?,?,?)").run(row.browser,Date.now(),Date.now()+60000);
+ assert.equal((await post([{...page,id:crypto.randomUUID()}])).response.status,403);
+});
+
+test('submission and management documents establish visitor identity without collecting login credentials',async()=>{
+ const env=await setup();env.LIBRARY_ASSETS={fetch:async()=>new Response('library',{headers:{'content-type':'text/html'}})};
+ for(const path of ['/submit','/review.html']){
+  const response=(await call(env,path)).response;assert.equal(response.status,200);assert.match(response.headers.get('set-cookie'),/__Host-course-visitor=.*HttpOnly/);
+  const body=await response.text();assert.match(body,/visitor-activity.mjs/);assert.match(body,/visitor-activity.css/);
+ }
+ assert.equal(env.sql.prepare('SELECT COUNT(*) AS total FROM library_visitor_activity').get().total,0);
+});
+
 test('visitor nicknames, retained search and block history stay scoped to the owner', async () => {
   const env=await setup();
   env.LIBRARY_ASSETS={fetch:async()=>new Response('library asset',{headers:{'content-type':'text/html'}})};

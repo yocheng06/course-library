@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03-visitor-environment-1",
-  "description": "訪客詳細資料加入電量、充電狀態、螢幕尺寸、像素倍率與系統深色模式，顯示最後回報時間",
+  "version": "2026.12.03-visitor-activity-1",
+  "description": "新增訪客站內活動時間軸、前景停留與載入耗時，以及訪客主動開啟的搜尋作答編輯內容分享",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-03T04:34:47.085Z"
