@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03-flow-polish-1",
-  "description": "修正改題差異判斷、手動投稿提示及送出區，補強選項解析並更新說明",
+  "version": "2026.12.03-algorithm-walkthroughs-1",
+  "description": "演算法 L10 矩陣鏈與 L11 霍夫曼、活動選擇及背包逐步圖解",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-03T04:34:47.085Z"

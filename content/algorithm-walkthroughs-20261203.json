@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03",
+  "status": "verified-local",
+  "version": "2026.12.03-algorithm-walkthroughs-1",
+  "changes": {
+    "L10": {"matrixChain": 8},
+    "L11": {"huffman": 5, "activitySelection": 3, "knapsack": 2}
+  },
+  "preserved": ["question IDs", "stems", "options", "answers", "ordering", "source discrepancy notes", "complete text explanations"],
+  "verification": {
+    "frontend": 579,
+    "service": 90,
+    "migration": 7,
+    "failed": 0,
+    "calculationChecks": "Matrix parenthesizations, Huffman merge costs, activity subsets and knapsack subsets exhaustively checked",
+    "browser": "Step controls, completion results, mobile layout and light/dark modes checked locally"
+  }
+}
