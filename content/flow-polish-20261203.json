@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-03",
+  "status": "draft",
+  "changes": [
+    {
+      "course": "os",
+      "id": "basics-2",
+      "unit": "basics",
+      "stem": "下列何者為作業系統的常見目標？",
+      "options": [
+        "A. 僅僅執行程式",
+        "B. 最小化記憶體",
+        "C. 便利性與效率",
+        "D. 僅僅保護硬體"
+      ],
+      "answer": "C",
+      "previousExplanation": "作業系統把載入程式、使用裝置和檔案等複雜操作封裝成服務，讓使用者方便解決問題；同時協調 CPU、記憶體與 I/O，避免資源閒置或衝突，提升整體效率。便利性與效率是設計目標，實務上也可能取捨，例如較嚴格保護能提高安全性，但會增加檢查成本。",
+      "explanation": "作業系統的常見目標是便利性與效率：讓使用者容易執行工作，同時協調 CPU、記憶體及 I/O 等資源。\n\n逐項判斷：\n「僅僅執行程式」：執行程式是功能之一，但「僅僅」忽略資源管理、保護與其他服務，不能概括設計目標。\n「最小化記憶體」：效率不等於一味減少記憶體使用；例如快取可能多占一些空間，卻能縮短等待時間，因此不是一般性的首要目標。\n「便利性與效率」：同時涵蓋方便使用與有效運用硬體，符合題目所問的常見目標。\n「僅僅保護硬體」：保護是系統責任的一部分，但作業系統也要提供服務及分配資源，不能只用保護概括全部目標。"
+    },
+    {
+      "course": "os",
+      "id": "basics-3",
+      "unit": "basics",
+      "stem": "作業系統定義的目標包含？",
+      "options": [
+        "A. Execute user programs",
+        "B. Solve user problems",
+        "C. Make computer convenient",
+        "D. Use hardware efficiently"
+      ],
+      "answer": "A、B、C、D",
+      "previousExplanation": "作業系統把載入程式、使用裝置和檔案等複雜操作封裝成服務，讓使用者方便解決問題；同時協調 CPU、記憶體與 I/O，避免資源閒置或衝突，提升整體效率。便利性與效率是設計目標，實務上也可能取捨，例如較嚴格保護能提高安全性，但會增加檢查成本。",
+      "explanation": "這四項從不同角度描述作業系統的目標，皆符合，不需要排除任何一項。\n\n「Execute user programs」：提供載入、執行及結束程式的環境，使使用者程式能運作。\n「Solve user problems」：讓使用者透過應用程式與系統服務完成工作，例如讀寫檔案及使用裝置。\n「Make computer convenient」：以一致介面封裝複雜的硬體操作，使電腦容易使用。\n「Use hardware efficiently」：協調處理器、記憶體及 I/O，降低資源閒置與衝突。\n\n前幾項偏向使用者需求與便利性，最後一項偏向資源效率；這些目標可同時成立，實務上也可能需要取捨。"
+    }
+  ],
+  "interfaceChanges": [
+    "以表單顯示基準判斷實際編輯，未更動欄位不隨其他修改送出",
+    "手動新增與匯入的分類提示分開，空投稿清單不顯示送出確認區",
+    "README 更新為目前同步流程與版本入口"
+  ],
+  "verification": {
+    "frontend": 568,
+    "service": 90,
+    "migration": 7,
+    "failed": 0,
+    "questions": {
+      "os": 1374,
+      "algorithms": 612
+    },
+    "sourceContent": "Question stems, choices, answers and ordering retained; live explanations reread",
+    "testNote": "An initial backup timing test failed, passed in isolation and passed in the final complete suite."
+  }
+}

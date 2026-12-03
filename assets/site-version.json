@@ -1,12 +1,12 @@
 {
-  "version": "2026.12.03-usability-1",
-  "description": "修正主題分類與解析，新增改題差異預覽、查題文字來源及快取",
+  "version": "2026.12.03-flow-polish-1",
+  "description": "修正改題差異判斷、手動投稿提示及送出區，補強選項解析並更新說明",
   "snapshots": {
     "os": {
-      "generatedAt": "2026-12-03T01:15:05.820Z"
+      "generatedAt": "2026-12-03T04:34:47.085Z"
     },
     "algorithms": {
-      "generatedAt": "2026-12-03T01:15:05.810Z"
+      "generatedAt": "2026-12-03T04:34:47.074Z"
     }
   }
 }

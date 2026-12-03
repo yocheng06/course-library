@@ -110,6 +110,7 @@ function scheduleDraftSave() {
 window.addEventListener("pagehide", save);
 document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
 function ready() {
+  $("manualPublishControls").hidden = !questions.length;
   $("submitBatch").textContent=submitPending?"正在匯入題庫…":questions.length?`匯入這 ${questions.length} 題`:"匯入題目";
   $("submitBatch").disabled =
     !questions.length ||
@@ -928,6 +929,14 @@ function setSubmissionMode(mode) {
   if (!importing) importIssuesPanel.hidden = true;
   $("draftHeading").closest("section").hidden = importing;
   const grouped = document.querySelector(".group-preview");
+  if (!importing) {
+    if (!$("detectedScope").dataset.manual) $("detectedScope").dataset.importHint = $("detectedScope").textContent;
+    $("detectedScope").dataset.manual = 'true';
+    $("detectedScope").textContent = '選擇這份題目的科目與單元，加入清單後再核對送出。';
+  } else if ($("detectedScope").dataset.manual) {
+    $("detectedScope").textContent = $("detectedScope").dataset.importHint || '檔案有提供分類時會自動帶入；請核對後再公開。';
+    delete $("detectedScope").dataset.manual;
+  }
   if (grouped) grouped.hidden = !importing || grouped.dataset.hasGroups !== 'true';
   for (const [id, active] of [["showHtmlImport", importing], ["showManualEntry", !importing]]) {
     $(id).setAttribute("aria-pressed", String(active));

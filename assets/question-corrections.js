@@ -127,7 +127,7 @@
     } catch { return undefined; }
   }
   const labels = {pending:'待站主審核',confirmed:'已確認需更正',resolved:'已處理',rejected:'不採納'};
-  let previewToken = null;
+  let previewToken = null, editBaseline = null;
   function editValues() {
     return Object.fromEntries(['category','type','stem','options','answer','explanation','questionNote','translation','optionTranslations','answerProvided','note'].map(key => [key,key==='answerProvided'?!!form.elements[key].checked:form.elements[key].value]));
   }
@@ -139,12 +139,11 @@
   function previewEdit() {
     const values=editValues(), token=JSON.stringify(values);
     if(previewToken===token)return true;
-    const old=currentItem.originalQuestion||currentItem.question, fields=dialog.querySelector('[data-edit-diff]');
+    const fields=dialog.querySelector('[data-edit-diff]');
     fields.replaceChildren();
     const names={category:'分類',type:'題型',stem:'題目',options:'選項',answer:'答案',explanation:'解析',questionNote:'題目備註',translation:'題目翻譯',optionTranslations:'選項翻譯',answerProvided:'已確定答案',note:'修正說明'};
     for(const [key,label] of Object.entries(names)) {
-      const prior=key==='questionNote'?old.note||'':key==='note'?'':key==='answerProvided'?old.answerProvided!==false:old[key]??'';
-      const before=Array.isArray(prior)?prior.join('\n'):prior, after=values[key];
+      const before=editBaseline?.[key]??'', after=values[key];
       if(String(before)===String(after))continue;
       const row=document.createElement('section'), heading=document.createElement('h4');heading.textContent=label;row.append(heading);
       for(const [name,value] of [['修改前',before],['修改後',after]]) {
@@ -218,6 +217,7 @@
     form.elements.answerProvided.checked = q.answerProvided !== false;
     dialog.querySelector('[data-answer-state]').hidden = communityId(active);
     dialog.querySelector('[data-builtin-fields]').hidden = communityId(active);
+    editBaseline = editValues();
     const savedDraft = drafts.get(active);
     const draft = matchesVersion(savedDraft,item) ? savedDraft.edit : null;
     if (draft) {
@@ -284,16 +284,17 @@
     rememberDraft();
   });
   async function saveCommunityEdit(confirmSimilar = false) {
-    const item = currentItem, old = item.question;
+    const item = currentItem, old = item.originalQuestion || item.question;
+    const question = {...old}, values = editValues();
+    for(const key of ['category','type','stem','options','answer','explanation','questionNote','translation','optionTranslations','answerProvided']) {
+      if(values[key]===editBaseline?.[key])continue;
+      const target=key==='questionNote'?'note':key;
+      const lines=String(values[key]).split(/\r?\n/).map(value=>value.trim());
+      question[target]=key==='options'?lines.filter(Boolean):key==='optionTranslations'?(String(values[key]).trim()?lines:[]):values[key];
+    }
     if (!communityId(active)) {
       return api('/api/community/builtin-questions/' + config.course + '/' + encodeURIComponent(active), {
-        method:'POST',body:JSON.stringify({action:'update',revision:item.revision,sourceHash:item.sourceHash,browserId:browserId(),note:form.elements.note.value,question:{
-          ...old,category:form.elements.category.value,type:form.elements.type.value,stem:form.elements.stem.value,
-          options:form.elements.options.value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean),
-          answer:form.elements.answer.value,explanation:form.elements.explanation.value,images:old.images || [],
-          answerProvided:form.elements.answerProvided.checked,translation:form.elements.translation.value,
-          optionTranslations:form.elements.optionTranslations.value.trim()?form.elements.optionTranslations.value.split(/\r?\n/).map(value=>value.trim()):[],note:form.elements.questionNote.value,
-        }}),
+        method:'POST',body:JSON.stringify({action:'update',revision:item.revision,sourceHash:item.sourceHash,browserId:browserId(),note:form.elements.note.value,question}),
       });
     }
     const payload = {
@@ -303,14 +304,14 @@
       title: '投稿題目修正',
       source: '公開題目直接修正',
       questions: [{
-        category: form.elements.category.value,
-        type: form.elements.type.value,
-        stem: form.elements.stem.value,
-        options: form.elements.options.value.split(/\r?\n/).map(value => value.trim()).filter(Boolean),
-        answer: form.elements.answer.value,
-        explanation: form.elements.explanation.value,
+        category: question.category,
+        type: question.type,
+        stem: question.stem,
+        options: question.options || [],
+        answer: question.answer,
+        explanation: question.explanation,
         images: old.images || [],
-        note: form.elements.questionNote.value,
+        note: question.note || '',
       }],
     };
     return api('/api/community/questions/' + encodeURIComponent(active), {

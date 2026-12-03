@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {parseHTML} from 'linkedom';
 const source=await readFile(new URL('../assets/question-corrections.js',import.meta.url),'utf8');
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
-async function page({id='basics-1',course='os',server,shown,failPost=false,storage=new Map(),session=new Map(),conflict=false}={}) {
+async function page({id='basics-1',course='os',server,shown,failPost=false,storage=new Map(),session=new Map(),conflict=false,displayExplanation}={}) {
  const {document,window}=parseHTML('<html><body><div id="cards"><article><button data-correction="'+id+'">修改題目</button></article></div></body></html>');
  window.confirm=()=>true;
  Object.defineProperty(window.HTMLSelectElement.prototype,'value',{configurable:true,get(){return this.querySelector('option[selected]')?.textContent||this.querySelector('option')?.textContent||''},set(value){for(const option of this.querySelectorAll('option'))option.toggleAttribute('selected',option.textContent===value)}});
@@ -13,6 +13,7 @@ async function page({id='basics-1',course='os',server,shown,failPost=false,stora
  window.addEventListener('course-question-deleted',event=>deletions.push(event.detail));
  window.courseLearning={course,list:document.getElementById('cards'),questionDetails:()=>({unit:'測試單元',number:1}),questionForEdit:()=>shown};
  window.courseContributions={apiOrigin:'https://example.com'};
+ if(displayExplanation!==undefined)window.courseExplanationContent={text:()=>displayExplanation};
  window.addEventListener('online',()=>online++);
  const context=vm.createContext({localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},sessionStorage:{getItem:k=>session.get(k)||null,setItem:(k,v)=>session.set(k,v)},crypto:globalThis.crypto,document,window,URL,URLSearchParams,AbortSignal,Event:window.Event,Blob,setTimeout,fetch:async(url,opts={})=>{
   requests.push({url,opts});if(conflict&&opts.method==='POST'){server.revision++;server.sourceHash='new-hash';server.question={...server.question,stem:'其他人的新題目',explanation:'<img src=x onerror=alert(1)>'};return {ok:false,status:409,json:async()=>({error:'版本衝突'})};}if(failPost&&opts.method==='POST')return {ok:false,json:async()=>({error:'Conflict'})};return {ok:true,json:async()=>opts.method==='POST'&&JSON.parse(opts.body).action==='request-delete'?{queued:true}:{item:structuredClone(server)}};
@@ -58,16 +59,18 @@ test('removal controls submit suggestions for either question type',async()=>{
   assert.equal(ui.online(),0);
  }
 });
-test('community editor retains source-checked display blanks and explanation, but never overwrites a newer server version',async()=>{
+test('community editor distinguishes display-only formatting and preserves untouched server fields',async()=>{
  const raw={...question,category:'HTML 匯入',stem:'在頁表中，每筆對應一個物理。',explanation:''};
  const editSource=Object.fromEntries(['category','type','stem','options','answer','explanation'].map(k=>[k,raw[k]]));
  const shown={...raw,category:'頁表結構',stem:'在 ____________ 頁表中，每筆對應一個物理 ____________ 。',explanation:'原檔核對後的解析',editSource};
  const id='community-11111111-1111-4111-8111-111111111111-1',server={revision:1,unit:'L9',unitTitle:'第9單元',question:raw};
  const ui=await page({id,server,shown});
  assert.equal(ui.form.elements.stem.value,shown.stem);assert.equal(ui.form.elements.explanation.value,shown.explanation);
+ ui.fire(ui.form,'submit');await tick();assert.equal(ui.requests.filter(r=>r.opts.method==='POST').length,0);assert.match(ui.document.querySelector('[data-status]').textContent,/尚未修改/);
+ ui.form.elements.questionNote.value='僅修改備註';ui.fire(ui.form,'input');
  ui.fire(ui.form,'submit');ui.fire(ui.form,'submit');await tick();
  const body=JSON.parse(ui.requests.find(r=>r.opts.method==='POST').opts.body);
- assert.equal(body.payload.questions[0].stem,shown.stem);assert.equal(body.payload.questions[0].explanation,shown.explanation);
+ assert.equal(body.payload.questions[0].stem,raw.stem);assert.equal(body.payload.questions[0].explanation,raw.explanation);assert.equal(body.payload.questions[0].note,'僅修改備註');
  const newer=await page({id,shown,server:{...server,revision:2,question:{...raw,stem:'別人已修改的新題目'}}});
  assert.equal(newer.form.elements.stem.value,'別人已修改的新題目');
 });
@@ -148,3 +151,11 @@ test('reader drafts survive reload, isolate two tabs and detect source changes e
  ui.fire(ui.form,'submit');await tick();assert.equal(ui.requests.filter(r=>r.opts.method==='POST').length,1);const body=JSON.parse(ui.requests.find(r=>r.opts.method==='POST').opts.body);assert.equal(body.revision,7);assert.equal(body.question.answer,'changed');
  });
  test('unchanged editor does not publish an empty revision',async()=>{const ui=await page({server:{id:'sample-1',unit:'L2',revision:1,question}});ui.fire(ui.form,'submit');await tick();assert.equal(ui.requests.filter(r=>r.opts.method==='POST').length,0);assert.match(ui.document.querySelector('[data-status]').textContent,/尚未修改/);});
+
+
+ test('display-only formatting does not count as an edit and is not silently saved with a changed note',async()=>{
+ const server={id:'sample-1',unit:'L2',revision:2,sourceHash:'hash',question:{...question,explanation:'選 A。'}};
+ const ui=await page({server,displayExplanation:'選「內容」'});ui.fire(ui.form,'submit');await tick();assert.equal(ui.requests.filter(r=>r.opts.method==='POST').length,0);assert.match(ui.document.querySelector('[data-status]').textContent,/尚未修改/);
+ ui.form.elements.questionNote.value='只改備註';ui.fire(ui.form,'input');ui.fire(ui.form,'submit');await tick();assert.doesNotMatch(ui.document.querySelector('[data-edit-diff]').textContent,/解析/);ui.fire(ui.form,'submit');await tick();const saved=JSON.parse(ui.requests.find(r=>r.opts.method==='POST').opts.body).question;assert.equal(saved.note,'只改備註');assert.equal(saved.explanation,'選 A。');
+ });
+ test('restored user edits remain real changes after reloading the editor',async()=>{const ui=await page({server:{id:'sample-1',unit:'L2',revision:2,question:{...question}}});ui.form.elements.explanation.value='真正修改的解析';ui.fire(ui.form,'input');await ui.open();ui.fire(ui.form,'submit');await tick();assert.match(ui.document.querySelector('[data-edit-diff]').textContent,/真正修改的解析/);});

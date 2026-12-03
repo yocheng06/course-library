@@ -4,9 +4,9 @@
 
 **[開啟網站](https://course-library-submissions.orange06.workers.dev/course-library/)** · [批次查題](https://course-library-submissions.orange06.workers.dev/course-library/batch.html) · [投稿題庫](https://course-library-submissions.orange06.workers.dev/submit.html) · [題庫管理](https://course-library-submissions.orange06.workers.dev/review)
 
-最近正式 Release：**[v1.3.0](https://github.com/yocheng06/course-library/releases/tag/v1.3.0)** · [所有 Releases](https://github.com/yocheng06/course-library/releases) · [本版更新說明](docs/releases/v1.3.0.md)
+正式 Release：**[v1.3.0](https://github.com/yocheng06/course-library/releases/tag/v1.3.0)** · [所有 Releases](https://github.com/yocheng06/course-library/releases) · [本版更新說明](docs/releases/v1.3.0.md)
 
-目前原始碼與公開題庫快照已更新至 **2026-11-27**。main 包含 v1.3.0 之後的更新，最新進度見 [11 月 27 日同步整理](docs/updates/2026-11-27-github-sync.md)、[系統架構](docs/architecture.md)，或 [v1.3.0 以後的完整提交差異](https://github.com/yocheng06/course-library/compare/v1.3.0...main)。
+原始碼與公開題庫快照已同步至 **2026-12-03**。目前網站版本見 [公開版本檔](assets/site-version.json)，近期修改見 [main 提交紀錄](https://github.com/yocheng06/course-library/commits/main/)；部署架構與資料位置見 [系統架構](docs/architecture.md)。正式 Release 與 main 的更新進度可能不同。
 
 [測驗、備份與發布檢查改進](docs/improvements-20261104.md)：測驗語言與可調比例、手機篩選、完整備份、版本狀態及發布檢查。
 
@@ -18,10 +18,10 @@
 - 遮答練習與單元測驗支援選項隨機排列；相依選項保留原序，閱讀模式維持原有選項順序。
 - 測驗作答自動暫存，重新整理後可繼續；每科保留最近一次已交卷結果，可查看錯題並直接重練。
 - 批次查題支援 TXT、Markdown、JSON、CSV／TSV、HTML；完整符合才顯示已收錄與答案，未收錄可並排核對候選版本。
-- 題目與答案 HTML 可配對匯入；自動建議主題，並支援勾選題目整批調整。
-- 任何人可投稿及修正題目，修改後立即公開；保留歷史，管理者可還原修改與已移除題目。
+- 題目與答案 HTML 可配對匯入；自動建議主題，並支援勾選題目整批調整。手動新增使用獨立提示，清單有題目後才顯示送出確認區。
+- 任何人可投稿及修正題目。改題先預覽實際修改欄位，確認後立即公開；顯示格式整理不算使用者修改，未修改欄位不會一併覆蓋。保留歷史，管理者可還原。
 - 管理區提供題庫健檢、缺解析與疑似重複清單、題圖連結檢查及版本比較。
-- 完整題庫快照與瀏覽器快取可先顯示內容，背景同步最新投稿、修改及下架狀態。
+- 閱讀頁與批次查題可先使用有效快取，背景同步最新題庫；首次使用仍須下載。恢復舊查題文字時明確標示來源，未完成同步的未命中結果標為待同步，失敗時可重試。
 - 支援深色模式、手機閱讀、字級調整、待複習標記及學習設定備份。
 - 閱讀與遮答練習可勾選「隱藏英文題目」；只屏蔽純英文題，中英雙語與中文含英文術語的題目保留，來源資料及批次查題不變。
 - 考後可自行勾選，將錯題與未答題整批加入待複習；預設不勾選，上次測驗也能使用。取消時只撤回本次新增標記。
@@ -81,6 +81,6 @@ flowchart LR
 
 共同編輯、21 題解析與歷史備份保留：見 [2026-11-26 更新及備份操作](docs/updates/2026-11-26-edit-backup.md)。
 
-投稿 HTML 可明確跳過缺少作答欄位的題目，其餘題目仍按內容配對正解：見 [匯入跳過操作說明](docs/updates/2026-11-27-import-skip.md)。
+原頁面缺少作答欄位時，保留題號與位置並標示 ⚠，避免後續答案錯位；若能確認正解，仍顯示答案。匯入時可依交卷結果恢復可確認的題型與答案。
 
 演算法 L10「動態規劃」目前 60 題均有解析，依主題及單選／多選／填空排序：見 [新增六題解析與單元名稱整理](docs/updates/2026-11-27-l10-completion.md)。原有 54 題核算保存在 [首次整理記錄](docs/updates/2026-11-27-algorithms-l10.md)。
