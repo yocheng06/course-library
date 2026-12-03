@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03-exam-backdrop-1",
-  "description": "兩科單元測驗外圍遮罩改為固定深灰黑色 #0D1117",
+  "version": "2026.12.03-exam-backdrop-2",
+  "description": "測驗遮罩以 #0D1117 搭配原本透明度，保留後方頁面文字可見",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-03T04:34:47.085Z"

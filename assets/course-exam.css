@@ -1,5 +1,5 @@
 .course-exam{width:min(940px,calc(100vw - 24px));max-width:none;height:min(92dvh,1000px);max-height:94dvh;padding:0;border:1px solid var(--line,#bac6d0);border-radius:18px;background:var(--surface,#f5f7fa);color:var(--ink,#213347);box-shadow:0 20px 80px #14283f55;overflow:hidden}
-.course-exam::backdrop{background:#0d1117}
+.course-exam::backdrop{background:#0d1117a6}
 .course-exam[open]{display:flex;flex-direction:column}
 .course-exam [hidden]{display:none!important}
 .exam-header,.exam-footer{padding:16px 22px;background:var(--surface,#f5f7fa);flex:none}
