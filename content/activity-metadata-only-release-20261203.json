@@ -1,0 +1,25 @@
+{
+  "version": "2026.12.03-activity-metadata-only-1",
+  "status": "published",
+  "sourceCommit": "b21b825ff129228bbe5e828aceca7b3dfb812d2a",
+  "deploymentId": "8a6d32ee-7f39-4123-8f76-10d77fd92bea",
+  "verifiedAt": "2026-12-03T14:23:07.522769+00:00",
+  "changes": [
+    "Removed content sharing notice and toggle",
+    "Client does not read input values",
+    "Server discards all new input contents, including previously opted-in clients",
+    "Retains metadata-only operations and previously consented history under existing retention"
+  ],
+  "checks": {
+    "frontend": 590,
+    "service": 94,
+    "migration": 7,
+    "total": 691
+  },
+  "liveVerification": [
+    "Asset hashes matched",
+    "Notice and input-value reader absent",
+    "Version matched",
+    "Anonymous timeline read denied 401"
+  ]
+}
