@@ -117,6 +117,10 @@
       if (meta.clearSubmissionReview) delete question.submissionReview;
       return { ...row, question };
     });
+    // The following L9 curation uses the OS schema (id/stem/options).
+    // Algorithm questions use bookmarkId/q/opts; adding stem:'' hides their
+    // real q field in exams and other readers that prefer the stem schema.
+    if (config.course !== 'os') return curatedTreasureRows;
     const presentIds = new Set(curatedTreasureRows.map(row=>row.question?.id));
     const aliasTargets = new Map((curation?.aliases || []).map(alias=>[alias.id,alias.target]));
     const aliases = new Set((curation?.aliases || []).filter(alias=>presentIds.has(alias.target)).map(alias=>alias.id));

@@ -6,6 +6,8 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const options = q => q.options ?? q.opts ?? [];
   const answer = q => q.answer ?? q.a ?? '';
+  // Older saved exams may contain an empty stem alongside a complete q field.
+  const stem = q => typeof q.stem === 'string' && q.stem.trim() ? q.stem : typeof q.q === 'string' ? q.q : '';
   const key = q => q.choiceKey || window.coursePractice.expectedChoiceKey(answer(q), options(q));
   const topicName = entry => entry.topicLabel || entry.q.category || '其他主題';
   const questionType = q => options(q).length ? (key(q)?.length > 1 || tools.answerType(q) === '多選題' ? '多選題' : '單選題') : '填空題';
@@ -326,7 +328,7 @@
   function questionMarkup(entry, index) {
     const q = entry.q, opts = options(q), type=questionType(q), multiple=type==='多選題';
     const content = opts.length ? `<div class="options">${opts.map((option, i) => `<label class="option"><input type="${multiple ? 'checkbox' : 'radio'}" name="exam-${index}" data-exam-index="${index}" data-original-index="${q.optionOrder?.[i]??i}" value="${i}"><span>${/^[A-H][.、．:：]/i.test(String(option).trim()) ? esc(option) : String.fromCharCode(65+i)+'. '+esc(option)}${q.optionTranslations?.[i] ? `<small class="option-translation">${esc(q.optionTranslations[i])}</small>` : ''}</span></label>`).join('')}</div>` : window.coursePractice.entryMarkup(q, entry.id, "", {className:"",icon:""}).replaceAll("<textarea", `<textarea data-exam-index="${index}"`);
-    return `<article class="exam-card" data-exam-card="${index}" data-exam-question-id="${esc(entry.id)}"><div class="exam-badges"><span>${index+1} / ${entries.length}</span><span>${esc(entry.unit)} · ${esc(topicName(entry))}</span><span>${type}</span><button type="button" class="plain exam-flag" data-exam-flag="${index}" aria-pressed="false">標記待檢查</button></div><h3 id="exam-question-${index}" tabindex="-1">${esc(q.stem ?? q.q)}</h3>${q.translation ? `<p class="exam-translation">${esc(q.translation)}</p>` : ''}${tools.questionImagesMarkup(q)}<div role="group" aria-labelledby="exam-question-${index}">${content}</div><div data-exam-review hidden></div></article>`;
+    return `<article class="exam-card" data-exam-card="${index}" data-exam-question-id="${esc(entry.id)}"><div class="exam-badges"><span>${index+1} / ${entries.length}</span><span>${esc(entry.unit)} · ${esc(topicName(entry))}</span><span>${type}</span><button type="button" class="plain exam-flag" data-exam-flag="${index}" aria-pressed="false">標記待檢查</button></div><h3 id="exam-question-${index}" tabindex="-1">${esc(stem(q))}</h3>${q.translation ? `<p class="exam-translation">${esc(q.translation)}</p>` : ''}${tools.questionImagesMarkup(q)}<div role="group" aria-labelledby="exam-question-${index}">${content}</div><div data-exam-review hidden></div></article>`;
   }
   function start() {
     if(pendingExam && !window.confirm('開始新測驗將取代未交卷的暫存；上次已交卷結果仍保留。確定開始？'))return;

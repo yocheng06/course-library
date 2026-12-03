@@ -27,6 +27,20 @@ const fixture=[
  {id:'fill',unit:'測試單元',q:{stem:'填空測試',type:'填空題',answer:'safe state',options:[],answerProvided:true,explanation:'填空解析'}},
  {id:'extra',unit:'其他單元',q:{stem:'其他題目',answer:'extra',options:[],answerProvided:true}}
 ];
+
+test('algorithm L9 legacy empty stems fall back to full q text in new, resumed and completed exams',()=>{
+ const storage=new Map(),stem='考慮將鍵值 10、22、31 插入長度 m = 11 的雜湊表。使用雙重雜湊，哪些項目正確？';
+ const entry={id:'legacy-l9',unit:'雜湊表',q:{stem:'',q:stem,opts:['A[6]=28','A[7]=88'],a:'A、B',answerProvided:true,type:'多選題'}};
+ const h=harness('algorithms',[entry],storage);h.click('#examMode');h.click('[data-exam-start]');assert.equal(h.document.querySelector('.exam-card h3').textContent,stem);
+ const reload=harness('algorithms',[entry],storage);reload.click('#examMode');reload.click('[data-exam-resume]');assert.equal(reload.document.querySelector('.exam-card h3').textContent,stem);
+ answerCard(reload,stem,[0,1]);reload.click('[data-exam-submit]');assert.match(reload.document.querySelector('[data-exam-results]').textContent,/100 分/);
+ const last=harness('algorithms',[entry],storage);last.click('#examMode');last.click('[data-exam-last]');assert.equal(last.document.querySelector('.exam-card h3').textContent,stem);assert.match(last.document.querySelector('[data-exam-results]').textContent,/100 分/);
+});
+
+test('exam prefers a nonblank explicit stem and handles whitespace-only legacy stems',()=>{
+ const entries=[{id:'whitespace',unit:'雜湊表',q:{stem:'  \n',q:'完整的原題',opts:[],a:'answer',answerProvided:true}},{id:'explicit',unit:'雜湊表',q:{stem:'已修訂題幹',q:'原題備份',opts:[],a:'answer',answerProvided:true}}];
+ const h=harness('algorithms',entries);h.click('#examMode');h.click('[data-exam-start]');assert.deepEqual([...h.document.querySelectorAll('.exam-card h3')].map(el=>el.textContent).sort(),['完整的原題','已修訂題幹'].sort());
+});
 for(const course of ['os','algorithms'])test(course+' exam uses current unit or entire course independently of bank filters',()=>{
  const h=harness(course);h.click('#examMode');const bankIds=h.window.courseLearning.unitIds();
  assert.equal(h.window.courseLearning.examEntries(false).length,bankIds.length);

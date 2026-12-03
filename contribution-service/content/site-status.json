@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03-algorithm-walkthroughs-1",
-  "description": "演算法 L10 矩陣鏈與 L11 霍夫曼、活動選擇及背包逐步圖解",
+  "version": "2026.12.03-exam-stem-fix-1",
+  "description": "修正演算法第九章測驗題幹空白，並支援舊測驗紀錄讀回完整題目",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-03T04:34:47.085Z"

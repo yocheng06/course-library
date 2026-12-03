@@ -15,6 +15,12 @@ const question = (course,n,stem='測試題目 ___') => course === 'os'
 const row = (course,n,unit='L10',stem) => ({unit,question:question(course,n,stem)});
 const response = data => ({ok:true,headers:{get:()=>new Date().toUTCString()},json:async()=>data});
 
+test('algorithm L9 bootstrap preserves q-schema stems instead of injecting an empty OS stem',async()=>{
+  const h=await page('algorithms');h.boot();
+  const verify=()=>{const entries=h.config.examEntries(['L9']);assert.equal(entries.length,60);for(const e of entries){const original=h.snapshot.data.questions.find(r=>r.question.bookmarkId===e.id)?.question;assert(original,e.id);assert.equal(e.q.q,original.q);assert.equal(e.q.stem,original.stem);assert.equal(e.q.a,original.a);assert.equal(JSON.stringify(e.q.opts),JSON.stringify(original.opts));}};
+  verify();await h.complete(h.snapshot.data);verify();
+});
+
 async function page(course, {storage=new Map(), online=true, search='', failStorage=false}={}) {
   const {window,document}=parseHTML(await read(course==='os'?'os.html':'algorithms.html'));
   Object.defineProperty(window.HTMLSelectElement.prototype,'value',{
