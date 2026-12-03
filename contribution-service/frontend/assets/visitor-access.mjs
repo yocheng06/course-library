@@ -8,6 +8,16 @@ const timestamp = time => new Date(time).toLocaleString('zh-TW');
 const browserCode = (browser, length = 8) => browser.slice(0, length).toUpperCase();
 const modelNames = new Map([['SM-S9260', 'Galaxy S24+'], ['SM-S926B', 'Galaxy S24+']]);
 const modelLabel = model => modelNames.has(model.toUpperCase()) ? `${modelNames.get(model.toUpperCase())}（${model}）` : model;
+export function visitorEnvironmentMarkup(visitor) {
+ let info;
+ try { info = typeof visitor.environment === 'string' ? JSON.parse(visitor.environment) : visitor.environment; } catch {}
+ if (!info || !visitor.environment_at) return '<p class="muted">電量與顯示環境：尚未回報（新造訪後才會提供）。</p>';
+ const battery=Number.isInteger(info.batteryLevel)&&info.batteryLevel>=0&&info.batteryLevel<=100
+   ? `剩 ${info.batteryLevel}%${info.charging===true?'，正在充電':info.charging===false?'，未充電':''}` : '瀏覽器未提供';
+ const screen=Number.isFinite(info.screenWidth)&&Number.isFinite(info.screenHeight)
+   ? `${info.screenWidth}×${info.screenHeight}${Number.isFinite(info.pixelRatio)?`，${info.pixelRatio} 倍像素`:''}` : '瀏覽器未提供';
+ return `<p>電量 ${esc(battery)}</p><p>螢幕 ${esc(screen)}</p><p>系統深色模式 ${info.darkMode===true?'有開':info.darkMode===false?'未開':'瀏覽器未提供'}</p><p class="muted">最後回報 ${esc(timestamp(visitor.environment_at))}。以上是當時的瀏覽器回報，並非即時監看；螢幕尺寸為 CSS 像素，深色模式依系統／瀏覽器偏好。</p>`;
+}
 export function visitorDeviceInfo(visitor){
  const device=visitor.device||'',model=visitor.model||'';
  const phone=/iPhone|Android 手機/.test(device),tablet=/iPad/.test(device);
@@ -179,6 +189,7 @@ export function setupVisitorAccess({container, api}) {
             <p>設備類型 ${esc(deviceInfo.type)}</p>
             <p>系統 ${esc(latest.device || '瀏覽器未提供')} · 瀏覽器 ${esc(latest.browser_name || '未辨識')}</p>
             <p>設備型號 ${esc(deviceInfo.modelText)}</p>
+            ${visitorEnvironmentMarkup(latest)}
             ${deviceInfo.note?`<p class="muted">${esc(deviceInfo.note)}</p>`:''}
             <p class="muted">以上依瀏覽器回報，不能保證是實際硬體或同一個人。可用「命名」自行註記，例如「自己的筆電」。</p>
             <ul>${visitor.connections.map(connection => `<li>${esc(connection.ip || '無 IP 資料')} · 最後出現 ${esc(timestamp(connection.last_at))}</li>`).join('')}</ul>

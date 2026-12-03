@@ -5,8 +5,8 @@ const visitorRetention = 30 * 86400000;
 const visitorBlockHour = 3600000;
 const visitorBlockDurations = new Set([1, 24, 168, 720]);
 const visitorPageSize = 25;
-const visitSelect = "v.browser,v.ip,v.last_path,v.last_at,d.device,d.browser_name,d.model,a.nickname";
-const visitDetails = " LEFT JOIN library_visitor_devices d ON d.browser=v.browser LEFT JOIN library_visitor_aliases a ON a.browser=v.browser";
+const visitSelect = "v.browser,v.ip,v.last_path,v.last_at,d.device,d.browser_name,d.model,a.nickname,e.data AS environment,e.updated_at AS environment_at";
+const visitDetails = " LEFT JOIN library_visitor_devices d ON d.browser=v.browser LEFT JOIN library_visitor_aliases a ON a.browser=v.browser LEFT JOIN library_visitor_environment e ON e.browser=v.browser";
 const visitPageNames = "CASE v.last_path WHEN 'index.html' THEN '課程首頁' WHEN 'os.html' THEN '作業系統' WHEN 'algorithms.html' THEN '演算法' WHEN 'batch.html' THEN '批次查題' WHEN 'music-player.html' THEN '音樂播放器' ELSE '' END";
 const visitModelNames = "CASE upper(d.model) WHEN 'SM-S9260' THEN 'galaxy s24+' WHEN 'SM-S926B' THEN 'galaxy s24+' ELSE '' END";
 const studyDocuments = new Set(["", "index.html", "os.html", "algorithms.html", "batch.html", "music-player.html"]);
@@ -18,6 +18,7 @@ function ensureVisitorTables(env) {
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_visitors (browser TEXT NOT NULL, ip TEXT NOT NULL, last_path TEXT NOT NULL, last_at INTEGER NOT NULL, PRIMARY KEY(browser,ip))"),
       env.DB.prepare("CREATE INDEX IF NOT EXISTS library_visitors_recent ON library_visitors(last_at)"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_visitor_devices (browser TEXT PRIMARY KEY, device TEXT NOT NULL, browser_name TEXT NOT NULL, model TEXT NOT NULL)"),
+      env.DB.prepare("CREATE TABLE IF NOT EXISTS library_visitor_environment (browser TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at INTEGER NOT NULL)"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_visitor_aliases (browser TEXT PRIMARY KEY, nickname TEXT NOT NULL)"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_blocks (kind TEXT NOT NULL, target TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, PRIMARY KEY(kind,target))"),
       env.DB.prepare("CREATE TABLE IF NOT EXISTS library_block_notes (kind TEXT NOT NULL, target TEXT NOT NULL, note TEXT NOT NULL, PRIMARY KEY(kind,target))"),
@@ -146,6 +147,7 @@ async function purgeVisitorRecords(env) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM library_visitors WHERE last_at<=?").bind(now - visitorRetention),
     env.DB.prepare("DELETE FROM library_visitor_devices WHERE NOT EXISTS (SELECT 1 FROM library_visitors v WHERE v.browser=library_visitor_devices.browser)"),
+    env.DB.prepare("DELETE FROM library_visitor_environment WHERE NOT EXISTS (SELECT 1 FROM library_visitors v WHERE v.browser=library_visitor_environment.browser)"),
     env.DB.prepare("DELETE FROM library_block_history WHERE event_at<=?").bind(now - visitorRetention),
     visitorBlockHistory(env, "expire", "b.expires_at", "b.expires_at",
       "b.expires_at>? AND b.expires_at<=?", now - visitorRetention, now),
@@ -207,6 +209,41 @@ async function saveVisitorNickname(env, {target, nickname}) {
   ).bind(target, nickname.trim(), target).first();
   if (!saved) throw new HttpError(404, "找不到這筆訪客紀錄，請重新載入。");
   return json({ok: true});
+}
+
+async function recordVisitorEnvironment(request, env) {
+  if (!env.LIBRARY_ASSETS) throw new HttpError(404, '此入口尚未啟用。');
+  if (request.method !== 'POST') throw new HttpError(405, '不支援此操作。');
+  requireOrigin(request, true);
+  const body = await readBody(request, 1024);
+  if (!body || Array.isArray(body)) throw new HttpError(400, '裝置資訊格式不正確。');
+  const number = (key, min, max, integer = false) => {
+    const value = body[key];
+    return Number.isFinite(value) && value >= min && value <= max && (!integer || Number.isInteger(value)) ? value : null;
+  };
+  const data = {
+    batteryLevel: number('batteryLevel', 0, 100, true),
+    charging: typeof body.charging === 'boolean' ? body.charging : null,
+    screenWidth: number('screenWidth', 1, 32768, true),
+    screenHeight: number('screenHeight', 1, 32768, true),
+    pixelRatio: number('pixelRatio', 0.1, 16),
+    darkMode: typeof body.darkMode === 'boolean' ? body.darkMode : null,
+  };
+  if (data.batteryLevel === null) data.charging = null;
+  const identity = await visitorIdentity(request, env);
+  if (!identity.browser) throw new HttpError(403, '請先開啟課程頁面。');
+  if (!localReadLimit(env, 'visitor-environment', identity.browser, 12))
+    throw new HttpError(429, '回報過於頻繁，請稍後再試。', {retryAfter:60});
+  await ensureVisitorTables(env);
+  await enforceVisitorBlock(env, identity);
+  // Only the HttpOnly visitor cookie selects a record; no client-supplied ID is accepted.
+  await env.DB.prepare(
+    'INSERT INTO library_visitor_environment (browser,data,updated_at) SELECT ?,?,? ' +
+    'WHERE EXISTS (SELECT 1 FROM library_visitors WHERE browser=? AND last_at>?) ' +
+    'ON CONFLICT(browser) DO UPDATE SET data=excluded.data,updated_at=excluded.updated_at ' +
+    'WHERE excluded.updated_at-library_visitor_environment.updated_at>=300000'
+  ).bind(identity.browser, JSON.stringify(data), Date.now(), identity.browser, Date.now()-visitorRetention).run();
+  return json({ok:true});
 }
 
 async function manageVisitorAccess(request, env) {

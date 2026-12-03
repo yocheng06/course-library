@@ -1921,6 +1921,7 @@ async function route(request, env) {
     return Response.redirect(SITE_ORIGIN + libraryPrefix, 308);
   if (path.startsWith(libraryPrefix)) return serveProtectedLibrary(request, env, url);
   if (path === '/api/manage/visitor-access') return manageVisitorAccess(request, env);
+  if (path === '/api/visitor-environment') return recordVisitorEnvironment(request, env);
   if (env.LIBRARY_ASSETS && (path === '/api/questions' || path.startsWith('/api/image/') || path.startsWith('/api/community/') || path === '/api/submissions')) {
     await ensureVisitorTables(env);
     await enforceVisitorBlock(env, await visitorIdentity(request, env));

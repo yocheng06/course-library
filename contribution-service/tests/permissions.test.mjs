@@ -2915,6 +2915,33 @@ test('the controlled library logs visits privately and enforces IP and browser b
   assert.equal(env.sql.prepare('SELECT COUNT(*) AS total FROM library_visitor_devices').get().total,0);
 });
 
+test('visitor environment uses same-origin cookie identity, validates snapshots and restricts reading to owner', async()=>{
+ const env=await setup();env.LIBRARY_ASSETS={fetch:async()=>new Response('library',{headers:{'content-type':'text/html'}})};
+ const home=(await call(env,'/course-library/')).response;
+ const cookie=home.headers.get('set-cookie').split(';')[0];
+ const body={batteryLevel:81,charging:true,screenWidth:960,screenHeight:1707,pixelRatio:2,darkMode:true,browser:'forged',extra:'discard'};
+ const post=options=>call(env,'/api/visitor-environment',{method:'POST',body,cookie,...options});
+ assert.equal((await post({cookie:''})).response.status,403);
+ assert.equal((await post({siteOrigin:'https://evil.example'})).response.status,403);
+ assert.equal((await post()).response.status,200);
+ assert.equal((await call(env,'/api/visitor-environment',{cookie})).response.status,405);
+ assert.equal((await call(env,'/api/manage/visitor-access',{cookie})).response.status,401);
+ let row=(await call(env,'/api/manage/visitor-access',{reviewer:true})).data.visitors[0];
+ const snapshot=JSON.parse(row.environment);
+ assert.equal(snapshot.batteryLevel,81);assert.equal(snapshot.charging,true);assert.equal(snapshot.darkMode,true);
+ assert.equal(snapshot.browser,undefined);assert.equal(snapshot.extra,undefined);assert.ok(row.environment_at);
+ const updated=row.environment_at;
+ await post({body:{batteryLevel:20}});
+ assert.equal(env.sql.prepare('SELECT updated_at FROM library_visitor_environment').get().updated_at,updated);
+ env.sql.exec('UPDATE library_visitor_environment SET updated_at=0');
+ await post({body:{batteryLevel:999,charging:'yes',screenWidth:-1,pixelRatio:Infinity,darkMode:'yes'}});
+ row=env.sql.prepare('SELECT data FROM library_visitor_environment').get();
+ assert.ok(Object.values(JSON.parse(row.data)).every(value=>value===null));
+ env.sql.exec('UPDATE library_visitors SET last_at=0');
+ await call(env,'/api/manage/visitor-access',{reviewer:true});
+ assert.equal(env.sql.prepare('SELECT COUNT(*) AS total FROM library_visitor_environment').get().total,0);
+});
+
 test('visitor nicknames, retained search and block history stay scoped to the owner', async () => {
   const env=await setup();
   env.LIBRARY_ASSETS={fetch:async()=>new Response('library asset',{headers:{'content-type':'text/html'}})};

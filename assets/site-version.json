@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03-program-download-exe-1",
-  "description": "首頁右上方程式下載入口改為直接下載 Cultivator F8 EXE",
+  "version": "2026.12.03-visitor-environment-1",
+  "description": "訪客詳細資料加入電量、充電狀態、螢幕尺寸、像素倍率與系統深色模式，顯示最後回報時間",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-03T04:34:47.085Z"
