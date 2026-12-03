@@ -1,0 +1,20 @@
+{
+  "version": "2026.12.03-exam-backdrop-2",
+  "status": "published",
+  "sourceCommit": "13a470a89c1ff6a868068d20ccbb8f181ecae6de",
+  "deploymentId": "03379e01-a2bc-4718-a4ee-ed287dc3d9f3",
+  "verifiedAt": "2026-12-03T15:10:55.428878+00:00",
+  "change": "Restore original A6 alpha with #0D1117 backdrop so the page underneath remains visible.",
+  "checks": {
+    "frontend": 590,
+    "service": 94,
+    "migration": 7,
+    "total": 691
+  },
+  "liveVerification": [
+    "CSS hash matched",
+    "Both course pages reference updated CSS",
+    "Backdrop #0D1117A6 confirmed",
+    "Version matched"
+  ]
+}
