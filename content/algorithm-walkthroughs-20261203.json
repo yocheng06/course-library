@@ -1,12 +1,26 @@
 {
   "date": "2026-12-03",
-  "status": "verified-local",
+  "status": "published",
   "version": "2026.12.03-algorithm-walkthroughs-1",
   "changes": {
-    "L10": {"matrixChain": 8},
-    "L11": {"huffman": 5, "activitySelection": 3, "knapsack": 2}
+    "L10": {
+      "matrixChain": 8
+    },
+    "L11": {
+      "huffman": 5,
+      "activitySelection": 3,
+      "knapsack": 2
+    }
   },
-  "preserved": ["question IDs", "stems", "options", "answers", "ordering", "source discrepancy notes", "complete text explanations"],
+  "preserved": [
+    "question IDs",
+    "stems",
+    "options",
+    "answers",
+    "ordering",
+    "source discrepancy notes",
+    "complete text explanations"
+  ],
   "verification": {
     "frontend": 579,
     "service": 90,
@@ -14,5 +28,11 @@
     "failed": 0,
     "calculationChecks": "Matrix parenthesizations, Huffman merge costs, activity subsets and knapsack subsets exhaustively checked",
     "browser": "Step controls, completion results, mobile layout and light/dark modes checked locally"
+  },
+  "publishedAt": "2026-12-03T08:06:10.625Z",
+  "publication": {
+    "commit": "cb5aed5",
+    "deploymentId": "dff9a287-1303-44f1-b528-605eb89c3495",
+    "verified": "Public page and six assets match source bytes; L10 and L11 all 120 complete question records unchanged; live step controls and completion results verified"
   }
 }
