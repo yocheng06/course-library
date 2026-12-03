@@ -1,0 +1,27 @@
+{
+  "version": "2026.12.03-visitor-activity-1",
+  "status": "published",
+  "sourceCommit": "18aecab22e7f29cb1b1bec2d79776a8cbcbd12cc",
+  "deploymentId": "207d1fa9-f5f2-48a3-9adb-2b8740c5e6a6",
+  "verifiedAt": "2026-12-03T14:17:18.490766+00:00",
+  "checks": {
+    "frontend": 590,
+    "service": 94,
+    "migration": 7,
+    "total": 691
+  },
+  "liveVerification": [
+    "collector, manager and CSS asset hashes matched",
+    "home, algorithms, review and submit return 200 with collector",
+    "version matched",
+    "activity GET denied 405",
+    "anonymous management activity denied 401"
+  ],
+  "scope": "page visits, foreground dwell, load timing, search, answers, existing-question edits, copy and paste actions",
+  "contentPolicy": "Explicit visitor opt-in required for approved input contents and unsent drafts. No credential fields, file contents or direct clipboard reads.",
+  "retention": {
+    "days": 30,
+    "maximumEventsPerBrowser": 1000,
+    "maximumCharactersPerField": 16000
+  }
+}
