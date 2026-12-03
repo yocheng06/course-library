@@ -1,0 +1,20 @@
+{
+  "version": "2026.12.03-exam-backdrop-1",
+  "status": "published",
+  "sourceCommit": "3ce85064b804eb9e0304601d54d4caeb01a3ad7f",
+  "deploymentId": "4954676b-07af-4d31-a5b3-a0f8263a4656",
+  "verifiedAt": "2026-12-03T15:03:09.945993+00:00",
+  "change": "Opaque #0D1117 backdrop for both course exam dialogs; dialog contents preserved.",
+  "checks": {
+    "frontend": 590,
+    "service": 94,
+    "migration": 7,
+    "total": 691
+  },
+  "liveVerification": [
+    "Stylesheet hash matched",
+    "Both course pages use updated stylesheet URL",
+    "Backdrop color matched supplied swatch",
+    "Version matched"
+  ]
+}
