@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "status": "draft",
+  "status": "published",
   "changes": [
     {
       "course": "os",
@@ -92,6 +92,17 @@
     "failures": 0,
     "browser": "Local reading categories/explanations verified; read-only mock service used to inspect edit preview without publishing; restored batch text and 1/1 answer matched",
     "originalQuestionContent": "Stems, options, answers and ids preserved",
-    "publication": "Not published; 3 community edits and 2 builtin explanations staged in changes"
-  }
+    "publication": {
+      "commit": "f83fb28",
+      "version": "2026.12.03-usability-1",
+      "deploymentId": "24e0d5e9-2533-4dd1-97f9-6db072a43b67",
+      "live": "Nine deployed pages/assets reread and matched local verified release; live source versions and ordering checked",
+      "questionCounts": {
+        "os": 1374,
+        "algorithms": 612
+      },
+      "history": "Three community edits retained prior revisions; two builtin explanations stored as versioned edits"
+    }
+  },
+  "publishedAt": "2026-12-03T01:17:59.028Z"
 }
