@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {parseHTML} from 'linkedom';
 import {randomUUID} from 'node:crypto';
-import {activityField,activityValue,startVisitorActivity} from '../assets/visitor-activity.mjs';
+import {activityField,startVisitorActivity} from '../assets/visitor-activity.mjs';
 import {visitorActivityMarkup} from '../assets/visitor-access.mjs';
 
 function harness(allow=false){
@@ -21,21 +21,19 @@ test('only approved search, answer and question-edit fields can supply content',
   assert.equal(activityField(h.document.querySelector('#search')).scope,'search');
   assert.equal(activityField(h.document.querySelector('[data-draft]')).question,'q1');
   assert.equal(activityField(h.document.querySelector('[name=explanation]')).question,'q2');
-  assert.match(activityValue(h.document.querySelector('[data-choice]')),/已取消.*選項內容/);
+  assert.equal(activityField(h.document.querySelector('[data-choice]')).field,'choice');
  }finally{h.collector.stop();}
 });
 
-test('content defaults off, explicit opt-in includes unsent drafts, revoking strips queued text',async()=>{
- const h=harness();try{
-  await settle();const search=h.document.querySelector('#search');search.value='not sent';h.collector.capture(search);await h.collector.flush();
-  assert.equal(h.sent.at(-1).events[0].value,'');assert.equal(h.sent.at(-1).contentAllowed,false);
-  const toggle=h.document.querySelector('[data-activity-content]');toggle.checked=true;h.event(toggle,'change');
-  search.value='未送出的搜尋';h.collector.capture(search);await h.collector.flush();assert.equal(h.sent.at(-1).events[0].value,'未送出的搜尋');
-  const answer=h.document.querySelector('[data-draft]');answer.value='尚未交卷答案';h.event(answer,'input');
-  h.clock(2000);for(const [fn,ms] of h.timers)if(ms===1000)fn();await h.collector.flush();assert.equal(h.sent.at(-1).events[0].value,'尚未交卷答案');
-  const edit=h.document.querySelector('[name=explanation]');edit.value='尚未儲存解析';h.collector.capture(edit);
-  toggle.checked=false;h.event(toggle,'change');await h.collector.flush();assert.equal(h.sent.at(-1).events[0].value,'');
-  assert.doesNotMatch(JSON.stringify(h.sent),/NEVER|SECRET|PRIVATE/);
+test('no notice or content capture remains, including previously opted-in browsers',async()=>{
+ const h=harness(true);try{
+  await settle();assert.equal(h.document.querySelector('[data-activity-notice]'),null);
+  for(const selector of ['#search','[data-draft]','[name=explanation]']){
+   const field=h.document.querySelector(selector);
+   Object.defineProperty(field,'value',{get(){throw Error('must not read input values')},configurable:true});
+   h.collector.capture(field);await h.collector.flush();
+   assert.equal(h.sent.at(-1).contentAllowed,false);assert.equal(h.sent.at(-1).events[0].value,'');
+  }
  }finally{h.collector.stop();}
 });
 
@@ -49,10 +47,10 @@ test('dwell excludes background time and copy/paste never reads clipboard payloa
  }finally{h.collector.stop();}
 });
 
-test('long field snapshots are bounded and explicitly marked truncated',async()=>{
+test('long input contents are never included in activity snapshots',async()=>{
  const h=harness(true);try{
   await settle();const search=h.document.querySelector('#search');search.value='x'.repeat(17000);h.collector.capture(search);await h.collector.flush();
-  const row=h.sent.at(-1).events[0];assert.equal(row.value.length,16000);assert.equal(row.truncated,true);
+  const row=h.sent.at(-1).events[0];assert.equal(row.value,'');assert.equal(row.truncated,false);
  }finally{h.collector.stop();}
 });
 

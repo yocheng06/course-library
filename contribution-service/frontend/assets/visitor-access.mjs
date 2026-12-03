@@ -359,7 +359,7 @@ export function setupVisitorAccess({container, api}) {
     const visitor=listedVisitors()[index];if(!visitor)return;
     pending=null;activityBrowser=visitor.browser;activityCursor=null;activityRows=[];
     const dialog=$('[data-visitor-dialog]');dialog.classList.add('visitor-activity-dialog');
-    dialog.innerHTML=`<h3 id="visitorDialogTitle">${esc(visitor.latest.nickname||'瀏覽器')} ${esc(visitor.code)} · 活動紀錄</h3><p>最近 30 天，每個瀏覽器最多保留 1,000 筆。輸入為停頓後的快照，不是逐字紀錄；內容須由訪客開啟分享。停留時間僅計算前景，仍可能因斷線而低估。送出操作不代表儲存成功。</p><p data-activity-status role="status"></p><ol class="visitor-activity-timeline" data-activity-list></ol><div class="actions"><button type="button" class="button secondary" data-activity-more data-visitor-action="activity-more" hidden>載入更早紀錄</button><button type="button" class="button secondary" data-visitor-action="cancel">關閉</button></div>`;
+    dialog.innerHTML=`<h3 id="visitorDialogTitle">${esc(visitor.latest.nickname||'瀏覽器')} ${esc(visitor.code)} · 活動紀錄</h3><p>最近 30 天，每個瀏覽器最多保留 1,000 筆。輸入為停頓後的快照，不是逐字紀錄；目前不收集輸入內容；歷史內容僅顯示先前已同意保存的紀錄。停留時間僅計算前景，仍可能因斷線而低估。送出操作不代表儲存成功。</p><p data-activity-status role="status"></p><ol class="visitor-activity-timeline" data-activity-list></ol><div class="actions"><button type="button" class="button secondary" data-activity-more data-visitor-action="activity-more" hidden>載入更早紀錄</button><button type="button" class="button secondary" data-visitor-action="cancel">關閉</button></div>`;
     dialog.showModal();void loadActivity();
   }
 

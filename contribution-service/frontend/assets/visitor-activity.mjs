@@ -1,4 +1,3 @@
-const consentKey='course-library.activity-content.v1';
 const editFields=new Set(['category','type','stem','options','option','translation','optionTranslations','optionTranslation','answer','explanation','note','questionNote','editNote','answerProvided']);
 const clampText=(value,max=16000)=>String(value??'').slice(0,max);
 
@@ -16,22 +15,8 @@ export function activityField(element) {
   return null;
 }
 
-export function activityValue(element) {
-  if (element.matches('[type=checkbox],[type=radio]')) return `${element.checked?'已選取':'已取消'}：${element.closest('label')?.textContent.trim()||element.value}`;
-  return String(element.value??'');
-}
-
 export function startVisitorActivity({win=window,doc=document,send=body=>fetch('/api/visitor-activity',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true})}={}) {
-  if (doc.querySelector('[data-activity-notice]')) return;
-  let contentAllowed=false;
-  try {contentAllowed=win.localStorage.getItem(consentKey)==='yes';} catch {}
-  const notice=doc.createElement('details');notice.className='visitor-activity-notice';notice.dataset.activityNotice='';
-  notice.innerHTML='<summary>本站操作紀錄與內容分享設定</summary><p>本站會記錄頁面、前景停留時間與搜尋、作答、編輯、複製及貼上操作，供站主管理，保留 30 天。啟用下方選項後，會另外保存搜尋、作答及題目編輯內容，包含尚未送出的文字；每筆最多 16,000 字。密碼、驗證碼、備援碼與選取檔案的內容不收集，也不直接讀取剪貼簿。</p><label><input type="checkbox" data-activity-content>允許記錄本站搜尋、作答及題目編輯內容（含未送出）</label><p>貼到上述欄位的文字會依此開關保存。可隨時取消，取消後停止保存後續內容；既有紀錄仍於期限內保留。未啟用時只保存操作，不保存輸入文字。</p>';
-  let noticeSeen=false;try{noticeSeen=win.localStorage.getItem('course-library.activity-notice.v1')==='seen';}catch{}
-  if (!noticeSeen) notice.open=true;
-  doc.body.prepend(notice);
-  const consent=notice.querySelector('[data-activity-content]');consent.checked=contentAllowed;
-  const listeners=[],pending=new Map(),drafts=new Map(),lastValues=new Map();
+  const listeners=[],pending=new Map(),drafts=new Map();
   const listen=(target,type,handler)=>{target.addEventListener(type,handler);listeners.push(()=>target.removeEventListener(type,handler));};
   const now=()=>win.performance?.now?.()??Date.now();
   const pageLoad=()=>win.performance?.getEntriesByType?.('navigation')?.[0]?.loadEventEnd||0;
@@ -50,7 +35,7 @@ export function startVisitorActivity({win=window,doc=document,send=body=>fetch('
     const batch=[];let size=0;
     for (const [key,row] of pending) {const bytes=new TextEncoder().encode(JSON.stringify(row)).length;if(batch.length===8||size+bytes>56000)break;batch.push([key,row]);size+=bytes;}
     if(!batch.length)return;
-    const allow=contentAllowed;
+    const allow=false;
     const rows=batch.map(([,row])=>({...row,value:allow?row.value:'',truncated:allow&&row.truncated===true}));
     sending=true;
     try {const result=await send({contentAllowed:allow,events:rows});if(result?.ok)for(const [key,row] of batch)if(pending.get(key)===row)pending.delete(key);}catch{}finally{sending=false;}
@@ -58,15 +43,10 @@ export function startVisitorActivity({win=window,doc=document,send=body=>fetch('
   function capture(element,kind) {
     const field=activityField(element);if(!field)return;
     const key=field.scope+':'+field.question+':'+field.field+':'+(field.part||'')+':'+(element.dataset.originalIndex||element.dataset.index||element.dataset.choice||'');
-    const value=activityValue(element),signature=value;
-    if(lastValues.get(key)===signature&&kind!=='search'&&kind!=='submit')return;
-    lastValues.set(key,signature);
-    if(lastValues.size>200)lastValues.delete(lastValues.keys().next().value);
-    queue(kind||field.scope,{...field,value:contentAllowed?clampText(value):'',truncated:contentAllowed&&value.length>16000},key);
+    queue(kind||field.scope,{...field,value:'',truncated:false},key);
   }
+
   function settleDrafts(){for(const [element] of drafts){capture(element);drafts.delete(element);}}
-  listen(notice,'toggle',()=>{if(!notice.open)try{win.localStorage.setItem('course-library.activity-notice.v1','seen');}catch{}});
-  listen(consent,'change',()=>{contentAllowed=consent.checked;try{win.localStorage.setItem(consentKey,contentAllowed?'yes':'no');}catch{}lastValues.clear();drafts.clear();if(!contentAllowed)for(const row of pending.values()){row.value='';row.truncated=false;}});
   listen(doc,'input',e=>{if(e.isComposing||!activityField(e.target))return;drafts.set(e.target,now());});
   listen(doc,'change',e=>{if(activityField(e.target)){drafts.delete(e.target);capture(e.target);}});
   listen(doc,'focusout',e=>{if(activityField(e.target)){drafts.delete(e.target);capture(e.target);}});
@@ -93,7 +73,7 @@ export function startVisitorActivity({win=window,doc=document,send=body=>fetch('
   const sendTimer=win.setInterval(()=>{void flush();},15000);
   const pageTimer=win.setInterval(()=>{if(doc.visibilityState!=='hidden'){pageSnapshot();void flush();}},60000);
   pageSnapshot();void flush();
-  return {flush,notice,stop(){destroyed=true;win.clearInterval(draftTimer);win.clearInterval(sendTimer);win.clearInterval(pageTimer);listeners.forEach(fn=>fn());notice.remove();},capture};
+  return {flush,stop(){destroyed=true;win.clearInterval(draftTimer);win.clearInterval(sendTimer);win.clearInterval(pageTimer);listeners.forEach(fn=>fn());},capture};
 }
 
 if(typeof window!=='undefined'&&typeof document!=='undefined'&&!globalThis.__visitorActivityTest) {

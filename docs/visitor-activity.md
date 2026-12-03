@@ -29,3 +29,7 @@
 - API：`contribution-service/worker/visitor-activity.js`；表格初始化／保留清理在 `visitor-access.js`。
 - 請保持 `sync-library.mjs`、`build.mjs` 與受控頁面建置注入一致。
 - 測試：`tests/visitor-activity.test.mjs`、`tests/visitor-access-ui.test.mjs`、`contribution-service/tests/permissions.test.mjs`。
+
+## 2026-12-03 調整
+
+已移除公開頁面的內容分享說明與開關。前端不再讀取輸入值；後端一律丟棄新回報的文字內容，即使舊頁面仍回傳 contentAllowed=true 也不保存。僅保留不含內容的操作與頁面時間紀錄。原已同意保存的歷史內容依原保留期限管理。上方原開關說明僅為先前版本紀錄。

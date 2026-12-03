@@ -27,7 +27,7 @@ async function recordVisitorActivity(request,env) {
         !Number.isFinite(event.seconds) || event.seconds<0 || event.seconds>86400 || !Number.isFinite(event.loadMs) || event.loadMs<0 || event.loadMs>600000 ||
         !Number.isSafeInteger(event.at) || Math.abs(Date.now()-event.at)>86400000) throw new HttpError(400,'活動欄位不正確。');
     // Copy/paste records contain the action only; arbitrary text, URLs and credentials have no accepted field.
-    const hasContent=body.contentAllowed===true && ['search','answer','edit','submit'].includes(event.kind) && event.scope!=='page';
+    const hasContent=false; // Contents are disabled, including previously opted-in or stale clients.
     return {...event,part:event.part??'',value:hasContent?(event.value||''):'',contentAllowed:hasContent,truncated:hasContent&&event.truncated===true};
   });
   const identity=await activityVisitor(request,env),now=Date.now();

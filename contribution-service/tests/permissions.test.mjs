@@ -2954,7 +2954,7 @@ test('activity snapshots require same-origin visitor cookies, minimize content a
  assert.equal((await post({events:[row]})).response.status,200);
  let saved=env.sql.prepare('SELECT * FROM library_visitor_activity').get();assert.equal(saved.value,'');assert.equal(saved.content_allowed,0);
  assert.equal((await post({contentAllowed:true,events:[event(),event({kind:'paste',value:'clipboard secret'})]})).response.status,200);
- const data=env.sql.prepare('SELECT * FROM library_visitor_activity').all();assert.ok(data.some(r=>r.value==='<img src=x>'&&r.content_allowed===1));assert.equal(data.find(r=>r.kind==='paste').value,'');
+ const data=env.sql.prepare('SELECT * FROM library_visitor_activity').all();assert.ok(data.every(r=>r.value===''&&r.content_allowed===0));assert.equal(data.find(r=>r.kind==='paste').value,'');
  for(const extra of [{field:'password'},{path:'/review?password=secret'},{value:'x'.repeat(16001)},{at:0},{seconds:-1}])assert.equal((await post({contentAllowed:true,events:[event(extra)]})).response.status,400);
  const browser=saved.browser;
  assert.equal((await call(env,'/api/manage/visitor-activity',{method:'POST',body:{browser}})).response.status,401);

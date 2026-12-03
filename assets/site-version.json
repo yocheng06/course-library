@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03-visitor-activity-1",
-  "description": "新增訪客站內活動時間軸、前景停留與載入耗時，以及訪客主動開啟的搜尋作答編輯內容分享",
+  "version": "2026.12.03-activity-metadata-only-1",
+  "description": "移除內容分享說明與開關，停用輸入與未送出草稿收集，保留不含內容的操作紀錄",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-03T04:34:47.085Z"
