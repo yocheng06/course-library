@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03-exam-stem-fix-1",
-  "description": "修正演算法第九章測驗題幹空白，並支援舊測驗紀錄讀回完整題目",
+  "version": "2026.12.03-program-download-1",
+  "description": "首頁右上方新增程式下載入口，提供 Cultivator F8 Windows ZIP",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-03T04:34:47.085Z"

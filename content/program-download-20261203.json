@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "title": "程式下載入口",
+  "program": "Cultivator F8",
+  "platform": "Windows",
+  "location": "Homepage upper right, next to theme toggle; right aligned below the toggle on narrow screens",
+  "status": "release-published-site-prepared",
+  "downloadUrl": "https://github.com/yocheng06/course-library/releases/download/v2026.12.03-cultivator-f8/Cultivator_F8_Windows.zip",
+  "releaseId": 467717200,
+  "assetId": 827111566,
+  "sizeBytes": 23931520,
+  "zipSha256": "3c5ffd66490282d30961eb5a61b27054f97ebd83438004f09e32321b5cce936e",
+  "exeSha256": "28d8b857c03fb0e11de454336cfeb4974dd2a60eab28091b1621847e6e82242b",
+  "verified": [
+    "Anonymous public download matches packaged ZIP",
+    "ZIP contains exactly one unchanged Cultivator_F8.exe",
+    "Executable was not run",
+    "Desktop and 320px mobile layout checked",
+    "582 frontend, 90 service and 7 migration checks passed"
+  ]
+}
