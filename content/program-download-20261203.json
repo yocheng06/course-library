@@ -4,7 +4,7 @@
   "program": "Cultivator F8",
   "platform": "Windows",
   "location": "Homepage upper right, next to theme toggle; right aligned below the toggle on narrow screens",
-  "status": "release-published-site-prepared",
+  "status": "published",
   "downloadUrl": "https://github.com/yocheng06/course-library/releases/download/v2026.12.03-cultivator-f8/Cultivator_F8_Windows.zip",
   "releaseId": 467717200,
   "assetId": 827111566,
@@ -17,5 +17,11 @@
     "Executable was not run",
     "Desktop and 320px mobile layout checked",
     "582 frontend, 90 service and 7 migration checks passed"
-  ]
+  ],
+  "publishedAt": "2026-12-03T12:42:13.755Z",
+  "publication": {
+    "commit": "8508867",
+    "deploymentId": "3f848c0b-d140-4d3e-9ea8-eeac37a2d7d3",
+    "verified": "Public homepage matches source; header download link visible and points to anonymously verified release asset"
+  }
 }
