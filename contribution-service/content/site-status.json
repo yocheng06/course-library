@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.04-management-polish-1",
-  "description": "訪客分頁、更新活動說明與實際 Git 提交版本",
+  "version": "2026.12.04-management-polish-2",
+  "description": "系統狀態摘要、查詢目前文字與明確測驗範圍提示",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-04T09:34:34.646Z"

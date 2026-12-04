@@ -442,8 +442,9 @@
   const scopeNotice=document.createElement('p');scopeNotice.className='exam-hint';scopeNotice.hidden=true;
   const useCurrent=document.createElement('button');useCurrent.type='button';useCurrent.className='plain';useCurrent.textContent='改用目前單元';
   useCurrent.addEventListener('click',()=>{scope.value='unit';refreshPool();saveSettings();scopeNotice.hidden=true;});
-  scopeNotice.append('目前沿用先前的測驗範圍，可能與正在閱讀的單元不同。 ',useCurrent);find('[data-exam-setup]').prepend(scopeNotice);
-  trigger.addEventListener('click',()=>{scopeNotice.hidden=scope.value==='unit';});
+  const scopeDescription=document.createTextNode('');
+  scopeNotice.append(scopeDescription,useCurrent);find('[data-exam-setup]').prepend(scopeNotice);
+  trigger.addEventListener('click',()=>{scopeNotice.hidden=scope.value==='unit';scopeDescription.textContent='目前閱讀 '+config.examUnitLabel()+'，測驗沿用 '+(scope.value==='all'?'全部單元':selectedRange().map(unit=>unit.label).join('、')||'尚未選定的範圍')+'。 ';});
   trigger.addEventListener('click', () => { if (!entries.length) refreshPool(); else if(deadline&&!submitted)tickClock(); dialog.showModal(); });
   find('[data-exam-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => trigger.focus());

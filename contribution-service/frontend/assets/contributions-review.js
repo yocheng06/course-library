@@ -1,7 +1,7 @@
 import {setupVisitorAccess} from './visitor-access.mjs?v=device-info-20261127';
 import {setupEditModeration} from './edit-moderation.mjs?v=public-edit-rollback-20261120';
 import {setupAdminSecurity} from './admin-security.mjs?v=security-20261118';
-import {setupSystemPanel,usageBannerText} from './system-backup.mjs?v=traffic-protection-20261127';
+import {setupSystemPanel,usageBannerText} from './system-backup.mjs?v=summary-20261204';
 import {setupUnitManager} from './unit-manager.mjs?v=unit-english-20261127';
 import {setupLibraryHealth} from './library-health.mjs?v=admin-workspace-20261128';
 import { api, message, downloadJSON } from './contributions-ui.js?v=treasure-unit-20261030';

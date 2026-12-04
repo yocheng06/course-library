@@ -93,13 +93,20 @@ export function renderTrafficStatus(container,data){
 }
 export function setupSystemPanel({container,api,downloadJSON,userId='owner'}){
   const recordKey='course-library.owner-backup.v1.'+userId;
-  container.innerHTML='<h2>版本、流量與備份</h2><button type="button" class="plain" data-system-refresh>重新檢查</button><dl data-system-facts></dl><h3>完整管理備份</h3><p>包含題目、修改歷史、單元設定與實際題圖；不含管理密碼、金鑰與個人學習紀錄。下載後可在此檢查完整性及復原步驟。</p><button type="button" class="plain" data-system-export>建立完整備份（含題圖）</button><button type="button" class="plain" data-system-check>檢查備份與復原準備</button><input type="file" accept=".json,application/json" hidden><p data-system-status role="status" aria-live="polite"></p><pre data-system-report></pre>';
+  container.innerHTML='<h2>版本、流量與備份</h2><button type="button" class="plain" data-system-refresh>重新檢查</button><p data-system-summary role="status"></p><h3>完整管理備份</h3><p>包含題目、修改歷史、單元設定與實際題圖；不含管理密碼、金鑰與個人學習紀錄。下載後可在此檢查完整性及復原步驟。</p><button type="button" class="plain" data-system-export>建立完整備份（含題圖）</button><button type="button" class="plain" data-system-check>檢查備份與復原準備</button><input type="file" accept=".json,application/json" hidden><p data-system-status role="status" aria-live="polite"></p><details><summary>版本、用量與備份技術細節</summary><dl data-system-facts></dl><pre data-system-report></pre></details>';
   const find=s=>container.querySelector(s),status=find('[data-system-status]'),facts=find('[data-system-facts]');let busy=false;
   const fact=(label,value)=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;facts.append(dt,dd);};
   async function show(){facts.replaceChildren();status.textContent='正在檢查版本與 API…';
     const results=await Promise.allSettled([api('/api/manage/system'),fetch('/course-library/assets/site-version.json',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}),api('/api/manage/traffic')]);
     let traffic=find('[data-system-traffic]');if(!traffic){traffic=document.createElement('section');traffic.dataset.systemTraffic='';facts.after(traffic);}renderTrafficStatus(traffic,results[2].status==='fulfilled'?results[2].value:null);
     const server=results[0].status==='fulfilled'?results[0].value:null,site=results[1].status==='fulfilled'?results[1].value:null;
+    const trafficData=results[2].status==='fulfilled'?results[2].value:null;
+    const sameVersion=site?.sourceRevision && server?.build?.sourceRevision===site.sourceRevision;
+    find('[data-system-summary]').textContent=[
+      server&&site?(sameVersion?'主站與 API 版本一致':'主站與 API 版本尚待確認'):'版本檢查未完成',
+      trafficData?.usage?.state==='ready'?(usageBannerText(trafficData)||'用量已取得，無額度警示'):'用量尚未取得',
+      server?.backupRestore?.ok===true?'獨立還原驗證通過':server?.backupRestore?.ok===false?'獨立還原驗證未通過':'獨立還原驗證尚未完成'
+    ].join(' · ');
     fact('主站版本',site?.version||'無法取得主站版本');fact('主站提交版本',site?.sourceRevision||'未提供（可能為分支式發布）');fact('API 版本',server?.build?.version||'無法連線');fact('API 建置指紋',server?.build?.sourceHash||'未提供');
     fact('獨立還原驗證',server?.backupRestore?.configured ? server.backupRestore.ok===true ? '通過 · '+server.backupRestore.checkedAt : server.backupRestore.ok===false ? '未通過 · '+server.backupRestore.checkedAt : '尚未執行' : '尚未設定');
     const archive=server?.backupRestore?.archive;
