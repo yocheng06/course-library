@@ -19,6 +19,7 @@
   const anchor=[...config.list.querySelectorAll('article[data-id]')].find(card=>card.dataset.id===stored.anchor);
   if(found||document.documentElement.dataset.questionSync==='synced'||document.documentElement.dataset.questionSync==='failed'){
    finished=true;
+   if(!found){const message=document.createElement('p');message.className='notice';message.setAttribute('role','status');message.textContent='原閱讀題目或篩選條件目前無法恢復，已回到原單元可用的位置。';config.list.before(message);}
    requestAnimationFrame(()=>{scrollTo(0,anchor?scrollY+anchor.getBoundingClientRect().top-(Number(stored.offset)||0):Number(stored.y)||0);restoring=false;});
   }else restoring=false;
  }

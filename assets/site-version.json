@@ -1,12 +1,12 @@
 {
-  "version": "2026.12.04-reading-state-1",
+  "version": "2026.12.04-site-audit-1",
   "description": "閱讀頁重新整理後恢復單元、篩選及題目位置，指定題目連結優先",
   "snapshots": {
     "os": {
-      "generatedAt": "2026-12-03T04:34:47.085Z"
+      "generatedAt": "2026-12-04T09:34:34.646Z"
     },
     "algorithms": {
-      "generatedAt": "2026-12-03T04:34:47.074Z"
+      "generatedAt": "2026-12-04T09:34:34.638Z"
     }
   }
 }

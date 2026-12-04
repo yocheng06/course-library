@@ -15,8 +15,8 @@ function optimalMerge(f,memo=new Map()){
 }
 function subsets(items){return Array.from({length:2**items.length},(_,mask)=>items.filter((_,i)=>mask>>i&1));}
 
-test('five Huffman versions retain leading zeros, produce prefix-free optimal codes and merge the true two minima each step',()=>{
- const {api}=component(),rows=questions.filter(q=>api.parse(q)?.kind==='huffman');assert.equal(rows.length,5);
+test('four retained Huffman versions retain leading zeros, produce prefix-free optimal codes and merge the true two minima each step',()=>{
+ const {api}=component(),rows=questions.filter(q=>api.parse(q)?.kind==='huffman');assert.equal(rows.length,4);
  for(const q of rows){const before=JSON.stringify(q),input=api.parse(q),d=api.trace(input);assert.equal(d.states.length,6);
   for(let i=1;i<d.states.length;i++){const s=d.states[i],old=d.states[i-1].forest;assert.equal(s.left.frequency,old[0].frequency);assert.equal(s.right.frequency,old[1].frequency);assert.equal(s.parent.frequency,s.left.frequency+s.right.frequency);assert.equal(s.forest.length,6-i);}
   const codes=Object.values(d.codes);assert.equal(codes.length,6);for(const a of codes)for(const b of codes)if(a!==b)assert(!b.startsWith(a));
@@ -56,7 +56,7 @@ test('step controls reveal one operation, undo and restart exactly restore state
 });
 
 test('extra conditions and malformed tables never receive a fabricated walkthrough',()=>{
- const {api}=component();assert.equal(questions.length,10);
+ const {api}=component();assert.equal(questions.length,9);
  for(const q of questions){assert(api.parse(q),q.bookmarkId);assert.equal(api.parse({...q,q:q.q+' 另有額外限制'}),null);assert.equal(api.parse({...q,images:['condition.png']}),null);}
  const h=questions[0];assert.equal(api.parse({...h,q:h.q.replace('35','0')}),null);
  const a=questions.find(q=>api.parse(q)?.kind==='activity');assert.equal(api.parse({...a,q:a.q.replace('2  1  4','200  1  4')}),null);

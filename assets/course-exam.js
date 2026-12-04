@@ -439,6 +439,11 @@
     questionList.replaceChildren(); find('[data-exam-session]').hidden = true; find('.exam-footer').hidden = true;
     find('[data-exam-setup]').hidden = false; lastInfo(); refreshPool(); scope.focus();
   }
+  const scopeNotice=document.createElement('p');scopeNotice.className='exam-hint';scopeNotice.hidden=true;
+  const useCurrent=document.createElement('button');useCurrent.type='button';useCurrent.className='plain';useCurrent.textContent='改用目前單元';
+  useCurrent.addEventListener('click',()=>{scope.value='unit';refreshPool();saveSettings();scopeNotice.hidden=true;});
+  scopeNotice.append('目前沿用先前的測驗範圍，可能與正在閱讀的單元不同。 ',useCurrent);find('[data-exam-setup]').prepend(scopeNotice);
+  trigger.addEventListener('click',()=>{scopeNotice.hidden=scope.value==='unit';});
   trigger.addEventListener('click', () => { if (!entries.length) refreshPool(); else if(deadline&&!submitted)tickClock(); dialog.showModal(); });
   find('[data-exam-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => trigger.focus());
