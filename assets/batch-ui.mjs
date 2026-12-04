@@ -747,5 +747,3 @@ window.courseQuestionSync?.subscribe(course => {
   void loadLibrary(course,true);
 });
 window.addEventListener?.('focus', () => { void loadLibrary($("course").value, true); });
-
-$("queryCurrentText").addEventListener("click", () => { if (!$("compare").disabled) $("compare").click(); });

@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.04-management-polish-2",
-  "description": "系統狀態摘要、查詢目前文字與明確測驗範圍提示",
+  "version": "2026.12.04-management-polish-3",
+  "description": "撤回批次查題上方的查詢目前文字按鈕",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-04T09:34:34.646Z"
