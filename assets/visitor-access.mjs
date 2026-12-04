@@ -72,6 +72,7 @@ function remainingTime(expiresAt) {
 
 export function setupVisitorAccess({container, api}) {
   let generation = 0;
+  let recentOffset=0;
   let tab = 'visitors';
   let visitors = [];
   let blocks = [];
@@ -175,10 +176,12 @@ export function setupVisitorAccess({container, api}) {
       ? `30 天紀錄 · ${periodLabels[archive.period]}${archive.query ? ' · '+archive.query : ''} · 本頁 ${matches.length} 個瀏覽器`
       : `顯示 ${matches.length}／${visitors.length} 個瀏覽器`;
     const archivePager = $('[data-visitor-pager]');
-    archivePager.hidden = !archive || (!archive.offset && !archive.hasMore);
+    recentOffset=Math.min(recentOffset,Math.max(0,Math.floor((matches.length-1)/pageSize)*pageSize));
+    archivePager.hidden = archive ? (!archive.offset && !archive.hasMore) : matches.length<=pageSize;
     if (archive) archivePager.innerHTML = pager('archive', archive.offset, archive.hasMore);
+    else {archivePager.innerHTML=pager('recent',recentOffset,recentOffset+pageSize<matches.length);$('[data-visitor-results]').textContent=`符合 ${matches.length} 個瀏覽器，顯示 ${matches.length?recentOffset+1:0}–${Math.min(recentOffset+pageSize,matches.length)} 個。`;}
     $('[data-visitor-empty]').hidden = matches.length > 0 || loading;
-    $('[data-visitor-list]').innerHTML = matches.map(({visitor, index}) => {
+    $('[data-visitor-list]').innerHTML = (archive?matches:matches.slice(recentOffset,recentOffset+pageSize)).map(({visitor, index}) => {
       const browserBlock = blockFor('browser', visitor.browser);
       const ips = visitor.connections.filter(connection => connection.ip);
       const blockedIPs = ips.filter(connection => blockFor('ip', connection.ip)).length;
@@ -359,7 +362,7 @@ export function setupVisitorAccess({container, api}) {
     const visitor=listedVisitors()[index];if(!visitor)return;
     pending=null;activityBrowser=visitor.browser;activityCursor=null;activityRows=[];
     const dialog=$('[data-visitor-dialog]');dialog.classList.add('visitor-activity-dialog');
-    dialog.innerHTML=`<h3 id="visitorDialogTitle">${esc(visitor.latest.nickname||'瀏覽器')} ${esc(visitor.code)} · 活動紀錄</h3><p>最近 30 天，每個瀏覽器最多保留 1,000 筆。輸入為停頓後的快照，不是逐字紀錄；目前不收集輸入內容；歷史內容僅顯示先前已同意保存的紀錄。停留時間僅計算前景，仍可能因斷線而低估。送出操作不代表儲存成功。</p><p data-activity-status role="status"></p><ol class="visitor-activity-timeline" data-activity-list></ol><div class="actions"><button type="button" class="button secondary" data-activity-more data-visitor-action="activity-more" hidden>載入更早紀錄</button><button type="button" class="button secondary" data-visitor-action="cancel">關閉</button></div>`;
+    dialog.innerHTML=`<h3 id="visitorDialogTitle">${esc(visitor.latest.nickname||'瀏覽器')} ${esc(visitor.code)} · 活動紀錄</h3><p>最近 30 天，每個瀏覽器最多保留 1,000 筆。目前僅記錄頁面與操作，不收集輸入文字；如有歷史內容，僅為先前已同意保存的紀錄。停留時間僅計算前景，仍可能因斷線而低估。送出操作不代表儲存成功。</p><p data-activity-status role="status"></p><ol class="visitor-activity-timeline" data-activity-list></ol><div class="actions"><button type="button" class="button secondary" data-activity-more data-visitor-action="activity-more" hidden>載入更早紀錄</button><button type="button" class="button secondary" data-visitor-action="cancel">關閉</button></div>`;
     dialog.showModal();void loadActivity();
   }
 
@@ -444,6 +447,7 @@ export function setupVisitorAccess({container, api}) {
     const {visitorAction: action, tab: next, index} = button.dataset;
     if (action === 'refresh') return show();
     if (action === 'tab') return selectTab(next);
+    if (action === 'page-recent') {recentOffset=Number(button.dataset.offset);return render();}
     if (action === 'page-archive') return loadArchive({...archive, offset:Number(button.dataset.offset)});
     if (action === 'page-history') return loadHistory(Number(button.dataset.offset));
     if (action === 'recent') {
@@ -467,10 +471,10 @@ export function setupVisitorAccess({container, api}) {
     openDialog(action, Number(index));
   });
   container.addEventListener('input', event => {
-    if (event.target.matches('[data-visitor-search]')) render();
+    if (event.target.matches('[data-visitor-search]')) {recentOffset=0;render();}
   });
   container.addEventListener('change', event => {
-    if (event.target.matches('[data-visitor-period]')) render();
+    if (event.target.matches('[data-visitor-period]')) {recentOffset=0;render();}
     if (event.target.matches('[data-block-kind]') && pending) updateTarget();
   });
   container.addEventListener('submit', event => {

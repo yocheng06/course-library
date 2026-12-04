@@ -1994,7 +1994,7 @@ async function route(request, env) {
   if (path === '/api/manage/system' && request.method === 'GET') {
     await owner(request,env);
     await ensureReviewedContent(env);
-    return json({backupRestore:await backupRestoreStatus(env),checkedAt:new Date().toISOString(),build:{version:BUILD_META.version,sourceHash:BUILD_META.sourceHash,builtAt:BUILD_META.builtAt},snapshots:BUILD_META.snapshots,api:{os:await publicLibraryEtag(env,'os'),algorithms:await publicLibraryEtag(env,'algorithms')}});
+    return json({backupRestore:await backupRestoreStatus(env),checkedAt:new Date().toISOString(),build:{sourceRevision:BUILD_META.sourceRevision,version:BUILD_META.version,sourceHash:BUILD_META.sourceHash,builtAt:BUILD_META.builtAt},snapshots:BUILD_META.snapshots,api:{os:await publicLibraryEtag(env,'os'),algorithms:await publicLibraryEtag(env,'algorithms')}});
   }
   if(path==='/api/manage/traffic'&&request.method==='GET'){
     await owner(request,env);
