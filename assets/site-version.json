@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03-exam-backdrop-2",
-  "description": "測驗遮罩以 #0D1117 搭配原本透明度，保留後方頁面文字可見",
+  "version": "2026.12.04-reading-state-1",
+  "description": "閱讀頁重新整理後恢復單元、篩選及題目位置，指定題目連結優先",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-03T04:34:47.085Z"

@@ -369,6 +369,16 @@ function mergeCommunityQuestions(entries, {openLinkedQuestion = false, aliases =
   return {added, openedLinkedQuestion:openLinkedQuestion && openQuestionById(linkedQuestion)};
 }
 window.courseLearning={
+ getReadingState:()=>({unit:UNITS[active].id,page,filters:Object.fromEntries(['search','chapter','typeSelect','searchScopeSelect','qualitySelect'].map(id=>[id,$(id)?.value||''])),hideEnglish:$('hideEnglish').checked}),
+ restoreReadingState(state){const index=UNITS.findIndex(u=>u.id===state.unit);if(index<0)return false;switchUnit(index);
+  if(['unit','all'].includes(state.filters?.searchScopeSelect))$('searchScopeSelect').value=state.filters.searchScopeSelect;
+  refreshFilters();
+  for(const id of ['search','chapter','typeSelect','qualitySelect']){const el=$(id),value=state.filters?.[id];if(el&&typeof value==='string'&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===value)))el.value=value;}
+  $('hideEnglish').checked=state.hideEnglish===true;
+  const position=matches().findIndex(item=>item.q.id===state.anchor);
+  page=position>=0?Math.floor(position/pageSize)+1:Math.max(1,Number(state.page)||1);render(true);return !state.anchor||position>=0;
+ },
+
   setUnitQuestionOrder:(unitId,ids)=>{
     if(!UNITS.some(unit=>unit.id===unitId)||!Array.isArray(ids)||ids.some(id=>typeof id!=='string')||new Set(ids).size!==ids.length)return false;
     unitQuestionOrders.set(unitId,new Map(ids.map((id,index)=>[id,index])));

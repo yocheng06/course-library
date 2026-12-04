@@ -170,6 +170,16 @@ function mergeCommunityQuestions(entries,{openLinkedQuestion=false,aliases=[],ov
  return {added,openedLinkedQuestion:openLinkedQuestion && openQuestionById(linkedQuestion)};
 }
 window.courseLearning={
+ getReadingState:()=>({unit:lesson,page,filters:Object.fromEntries(['search','chapterSelect','typeSelect','searchScopeSelect','qualitySelect'].map(id=>[id,$(id)?.value||''])),hideEnglish:$('hideEnglish').checked}),
+ restoreReadingState(state){if(!COURSES.some(u=>u.id===state.unit))return false;lesson=state.unit;setupLesson();
+  if(['unit','all'].includes(state.filters?.searchScopeSelect))$('searchScopeSelect').value=state.filters.searchScopeSelect;
+  refreshFilters();
+  for(const id of ['search','chapterSelect','typeSelect','qualitySelect']){const el=$(id),value=state.filters?.[id];if(el&&typeof value==='string'&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===value)))el.value=value;}
+  $('hideEnglish').checked=state.hideEnglish===true;chapter=$('chapterSelect').value;type=$('typeSelect').value;
+  const position=selectedItems().findIndex(item=>item.id===state.anchor);
+  page=position>=0?Math.floor(position/PAGE_SIZE)+1:Math.max(1,Number(state.page)||1);render(true);return !state.anchor||position>=0;
+ },
+
  examUnits:()=>COURSES.map(unit=>({id:unit.id,label:`${unit.id} · ${meta[unit.id].short}`})),
  examUnitId:()=>lesson,
  examEntries:selection=>{const ids=Array.isArray(selection)?new Set(selection):null;return orderEntries(questionEntries.filter(e=>!builtinDeletedIds.has(e.id)&&(ids?ids.has(e.unit.id):selection===true||e.unit.id===lesson))).map(e=>({id:e.id,q:e.q,unit:meta[e.unit.id].short,unitId:e.unit.id,topicLabel:e.topicLabel}));},
