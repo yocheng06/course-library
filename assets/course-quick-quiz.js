@@ -25,7 +25,7 @@
   setup.append(settings);
   const panel=document.createElement('section');panel.className='quick-panel';panel.hidden=true;panel.setAttribute('data-quick-panel','');body.append(panel);
   const storeKey='course-quick-quiz-v1:'+config.course,lastKey=storeKey+':last',settingKey=storeKey+':seconds';
-  let state=null,last=null,timer=null,blocked=false;
+  let state=null,last=null,timer=null,autoAdvance=null,blocked=false;
   const clock=()=>Date.now(),visible=()=>dialog.hasAttribute('open')&&!document.hidden;
   const secondsControl=settings.querySelector('[data-quick-seconds]'),message=settings.querySelector('[data-quick-message]');
   const validResponse=r=>r&&Array.isArray(r.chosen)&&r.chosen.every(n=>Number.isInteger(n)&&n>=0&&n<8)&&typeof r.text==='string'&&Array.isArray(r.fields)&&r.fields.every(s=>typeof s==='string');
@@ -50,18 +50,20 @@
     window.localStorage.setItem(storeKey,JSON.stringify(state));return true;
    }catch{message.textContent='此瀏覽器無法保存小考紀錄，請勿重新整理或關閉頁面。';return true;}
   }
-  function stop(){if(timer!==null)window.clearInterval?.(timer);timer=null;}
+  function stop(){if(timer!==null)window.clearInterval?.(timer);if(autoAdvance!==null)window.clearTimeout?.(autoAdvance);timer=null;autoAdvance=null;}
   function currentSession(){
    try{const current=JSON.parse(window.localStorage.getItem(storeKey)||'null');if(current&&(current.session!==state.session||current.index!==state.index)){blocked=true;stop();panel.innerHTML='<p role="alert">其他分頁已更新小考，本頁已停止計時與作答，避免覆蓋。請回到正在作答的分頁。</p>';return false;}}catch{}
    return !blocked;
   }
-  function mode(on){panel.hidden=!on;setup.hidden=on;find('[data-exam-session]').hidden=true;find('.exam-footer').hidden=true;find('[data-exam-nav-panel]').hidden=true;title.textContent=on?'單元測驗 · 小考模式':'單元測驗';}
+  function mode(on){panel.hidden=!on;setup.hidden=on;dialog.classList.toggle('quick-mode',on);find('[data-exam-session]').hidden=true;find('.exam-footer').hidden=true;find('[data-exam-nav-panel]').hidden=true;const unit=String(state?.label||'').match(/\bL\d+\s*[^·]*/i)?.[0]?.trim();title.textContent=on?`${unit?unit+' ':''}限時小考模擬`:'單元測驗';}
   function beginQuestion(){if(state.complete||state.started)return;if(!visible())return;state.started=clock();state.deadline=state.started+state.seconds*1000;state.response={chosen:[],text:'',fields:[]};save();}
   function draw(){
    mode(true);if(state.complete){result();return;}
    beginQuestion();const e=state.entries[state.index],q=e.q,multiple=tools.answerType(q)==='多選題';
+   const single=!multiple&&opts(q).length>0;
    const inputs=opts(q).length?`<div class="options">${opts(q).map((o,i)=>`<label class="option"><input type="${multiple?'checkbox':'radio'}" name="quick-choice" value="${i}"><span>${esc(o)}${q.optionTranslations?.[i]?`<small>${esc(q.optionTranslations[i])}</small>`:''}</span></label>`).join('')}</div>`:practice.entryMarkup(q,e.id,'',{className:'',icon:''});
-   panel.innerHTML=`<div class="quick-status"><strong>第 ${state.index+1}／15 題 · 已錯 ${state.records.filter(r=>!r.correct).length}／4 題</strong><span data-quick-clock role="timer" aria-label="本題剩餘秒數"></span></div><p>${esc(state.label)} · 每題 ${state.seconds} 秒 · ${calculation(q)?'計算應用':'觀念練習'} · ${esc(tools.answerType(q))}</p><article class="exam-card"><h3 tabindex="-1">${esc(stem(q))}</h3>${q.translation?`<p>${esc(q.translation)}</p>`:''}${tools.questionImagesMarkup(q)}<div data-quick-input>${inputs}</div></article><p data-quick-hint role="status"></p><div class="quick-actions"><button type="button" class="reveal" data-quick-next>${state.index===14?'確認作答並交卷':'確認作答，下一題'}</button></div>`;
+   const left=state.started?Math.max(0,Math.ceil((state.deadline-clock())/1000)):state.seconds;
+   panel.innerHTML=`<div class="quick-status"><span>第 ${state.index+1}／15 題</span><strong data-quick-clock role="timer" aria-label="本題剩餘秒數">${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</strong></div><div class="quick-timebar" role="progressbar" aria-label="本題剩餘時間" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span data-quick-timebar></span></div><article class="exam-card"><h3 tabindex="-1">${esc(stem(q))}</h3>${q.translation?`<p class="quick-translation">${esc(q.translation)}</p>`:''}${tools.questionImagesMarkup(q)}<div data-quick-input>${inputs}</div></article><p class="quick-no-answer">作答期間不顯示正解；單選題作答後自動換題，多選與填空請按「完成作答」，超時會鎖定並算錯。</p><p data-quick-hint role="status"></p><div class="quick-actions"><button type="button" class="reveal" data-quick-next ${single?'hidden':''}>${state.index===14?'確認作答並交卷':'完成作答，下一題'}</button></div>`;
    const response=state.response??{chosen:[],text:'',fields:[]};panel.querySelectorAll('input[type="radio"],input[type="checkbox"]').forEach(el=>{el.checked=response.chosen?.includes(Number(el.value))??false;});
    panel.querySelectorAll('[data-fill-index]').forEach((el,i)=>el.value=response.fields?.[i]??'');const draft=panel.querySelector('[data-draft]');if(draft)draft.value=response.text??'';
    body.scrollTop=0;panel.querySelector('h3')?.focus();tick();
@@ -74,6 +76,7 @@
    if(!state.started)return;
    const response=state.response??{chosen:[],text:'',fields:[]},q=state.entries[state.index].q;
    if(reason==='answer'&&!response.chosen.length&&!response.text.trim()){panel.querySelector('[data-quick-hint]').textContent='請先作答再確認。';return;}
+   if(autoAdvance!==null)window.clearTimeout?.(autoAdvance);autoAdvance=null;
    const correct=reason==='answer'&&practice.evaluate(answer(q),opts(q),response.chosen,q,response.text).correct===true;
    state.records.push({index:state.index,response:JSON.parse(JSON.stringify(response)),elapsed:reason==='timeout'?state.seconds:Math.min(state.seconds,Math.max(0,(clock()-state.started)/1000)),correct,reason:reason==='timeout'?'timeout':correct?'correct':'wrong'});
    state.index++;state.complete=state.index===15||state.records.filter(r=>!r.correct).length>=4;state.started=0;state.deadline=0;state.response={chosen:[],text:'',fields:[]};
@@ -84,7 +87,7 @@
   function tick(){
    if(!state||state.complete||blocked||!currentSession())return;
    if(!state.started){if(visible())draw();return;}
-   const left=Math.max(0,Math.ceil((state.deadline-clock())/1000)),el=panel.querySelector('[data-quick-clock]');if(el)el.textContent=`剩餘 ${left} 秒`;
+   const remaining=Math.max(0,state.deadline-clock()),left=Math.ceil(remaining/1000),el=panel.querySelector('[data-quick-clock]');if(el)el.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;const bar=panel.querySelector('[data-quick-timebar]'),progress=panel.querySelector('.quick-timebar');if(bar)bar.style.width=`${Math.max(0,remaining/(state.seconds*1000)*100)}%`;if(progress)progress.setAttribute('aria-valuenow',String(Math.max(0,Math.ceil(remaining/(state.seconds*1000)*100))));
    if(left===0)completeQuestion('timeout');
   }
   function startTimer(){stop();tick();if(!state.complete&&!blocked)timer=window.setInterval?.(tick,200)??null;}
@@ -105,7 +108,7 @@
   settings.querySelector('[data-quick-resume]').addEventListener('click',()=>{if(state&&!state.complete){blocked=false;draw();startTimer();}});
   settings.querySelector('[data-quick-last]').addEventListener('click',()=>{if(last){state=JSON.parse(JSON.stringify(last));mode(true);result();}});
   panel.addEventListener('input',()=>{if(!state||state.complete||blocked)return;if(state.started&&clock()>=state.deadline){tick();return;}state.response=readResponse();save();});
-  panel.addEventListener('change',event=>{if(event.target.matches('[data-quick-review-all]')){panel.querySelectorAll('[data-quick-result]').forEach((el,i)=>el.hidden=state.records[i].correct&&!event.target.checked);return;}if(!state?.complete&&!blocked){if(clock()>=state.deadline){tick();return;}state.response=readResponse();save();}});
+  panel.addEventListener('change',event=>{if(event.target.matches('[data-quick-review-all]')){panel.querySelectorAll('[data-quick-result]').forEach((el,i)=>el.hidden=state.records[i].correct&&!event.target.checked);return;}if(!state?.complete&&!blocked){if(clock()>=state.deadline){tick();return;}state.response=readResponse();save();if(event.target.matches('input[type="radio"]')){const hint=panel.querySelector('[data-quick-hint]');if(hint)hint.textContent='答案已記錄，前往下一題…';if(autoAdvance!==null)window.clearTimeout?.(autoAdvance);autoAdvance=window.setTimeout(()=>{autoAdvance=null;completeQuestion('answer');},0);}}});
   panel.addEventListener('click',event=>{
    if(event.target.closest('[data-quick-next]'))completeQuestion('answer');
    if(event.target.closest('[data-quick-back]')){stop();mode(false);try{const pending=JSON.parse(window.localStorage.getItem(storeKey)||'null');if(valid(pending)&&!pending.complete)state=pending;}catch{}availability();}

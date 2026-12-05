@@ -1,1 +1,20 @@
-.quick-settings{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}.quick-settings h3{margin:0 0 12px}.quick-settings select{font:inherit;max-width:100%}.quick-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;z-index:1}.quick-status [role=timer]{font-weight:700;font-variant-numeric:tabular-nums}.quick-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.quick-table{overflow-x:auto}.quick-table table{width:100%;border-collapse:collapse}.quick-table td,.quick-table th{padding:8px;border:1px solid var(--line);text-align:left}.quick-panel [hidden]{display:none!important}.quick-panel h3{white-space:pre-wrap;overflow-wrap:anywhere}.quick-settings button,.quick-panel button{min-height:44px}.quick-panel .exam-card{scroll-margin-top:70px}
+.quick-settings{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}.quick-settings h3{margin:0 0 12px}.quick-settings select{font:inherit;max-width:100%}.quick-status{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px;color:inherit;font-size:18px}.quick-status [role=timer]{color:#ff5b63;font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:.02em}.quick-timebar{height:8px;overflow:hidden;background:#363a40;border-radius:99px}.quick-timebar span{display:block;width:100%;height:100%;background:#f12d36;border-radius:inherit;transition:width .18s linear}.quick-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;margin:16px 0}.quick-table{overflow-x:auto}.quick-table table{width:100%;border-collapse:collapse}.quick-table td,.quick-table th{padding:8px;border:1px solid var(--line);text-align:left}.quick-panel [hidden]{display:none!important}.quick-panel h3{white-space:pre-wrap;overflow-wrap:anywhere}.quick-settings button,.quick-panel button{min-height:44px}.quick-panel .exam-card{scroll-margin-top:70px}
+
+/* Mockup-led focused view for the timed quiz; ordinary exams keep their original theme. */
+.course-exam.quick-mode{width:min(1250px,calc(100vw - 24px));background:#0d1117;color:#e6edf3;border-color:#30363d}
+.course-exam.quick-mode .exam-header,.course-exam.quick-mode .exam-body,.course-exam.quick-mode .exam-footer{background:#0d1117;color:#e6edf3}
+.course-exam.quick-mode .exam-header{padding:18px 26px;border-color:#30363d}
+.course-exam.quick-mode .exam-header h2{font-size:23px}
+.course-exam.quick-mode .exam-body{padding:22px 26px}
+.course-exam.quick-mode .exam-card{margin:22px 0 14px;padding:0;border:0;border-radius:0;background:transparent}
+.course-exam.quick-mode .exam-card h3{margin:20px 0 22px;font-size:24px;line-height:1.5}
+.course-exam.quick-mode .quick-translation{margin:-12px 0 20px;color:#9da7b3}
+.course-exam.quick-mode .options{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.course-exam.quick-mode .exam-card .option{position:relative;display:flex;align-items:center;box-sizing:border-box;min-height:84px;padding:18px 20px;border:1px solid #3d444d;border-radius:14px;background:#0d1117;color:#e6edf3;font-size:20px;line-height:1.5;transition:border-color .15s,background .15s}
+.course-exam.quick-mode .exam-card .option input{position:absolute;width:1px;height:1px;opacity:0}
+.course-exam.quick-mode .exam-card .option:has(input:checked){outline:2px solid #f0444e;outline-offset:0;border-color:#f0444e;background:#161b22}
+.course-exam.quick-mode .exam-card .option:focus-within{outline:3px solid #f0444e;outline-offset:2px}
+.course-exam.quick-mode .exam-card .option-translation,.course-exam.quick-mode .exam-card .option small{display:block;margin-top:5px;color:#9da7b3;font-size:15px}
+.quick-no-answer{margin:18px 0;color:#aab2bd;font-size:16px;line-height:1.6}
+.course-exam.quick-mode .quick-actions button{min-width:150px}
+@media(max-width:600px){.course-exam.quick-mode .exam-header{padding:14px 16px}.course-exam.quick-mode .exam-body{padding:16px}.course-exam.quick-mode .exam-card h3{font-size:20px}.course-exam.quick-mode .exam-card .option{min-height:68px;padding:15px;font-size:18px}.quick-status [role=timer]{font-size:24px}.quick-no-answer{font-size:14px}}

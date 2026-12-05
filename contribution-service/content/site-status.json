@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.05-quick-quiz-four-errors-1",
-  "description": "小考累計四錯立即結束，精簡介面與移除略過按鈕",
+  "version": "2026.12.05-quick-quiz-mockup-1",
+  "description": "小考介面依示意圖加入倒數進度條與單選自動換題",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-04T09:34:34.646Z"
