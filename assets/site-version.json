@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.05-knapsack-walkthrough-1",
-  "description": "演算法 L10 水果背包逐格比較與回溯視覺化",
+  "version": "2026.12.05-quick-quiz-1",
+  "description": "單元測驗新增15題逐題限時小考與錯因用時統計",
   "snapshots": {
     "os": {
       "generatedAt": "2026-12-04T09:34:34.646Z"

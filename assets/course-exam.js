@@ -510,4 +510,9 @@
   function applyBackup(data) { lastExam=data.last;pendingExam=data.draft;lastInfo(); }
   window.courseExam = { sample, eligible, languagePlan, exportBackup, prepareBackup, applyBackup,
     backupKeys:{last:storageKey,draft:draftKey,answers:responseKey} };
+  window.courseExam.quickQuiz=window.courseQuickQuiz?.install({dialog,getPlan:()=>{
+    refreshPool();
+    const safe=tools.createOptionSession(),candidates=pool().filter(entry=>!options(entry.q).length||safe.safe(entry.q,options(entry.q)));
+    return {...languagePlan(candidates,language.value==='ratio'?15:maxQuestions),label:poolLabel};
+  }});
 })();
